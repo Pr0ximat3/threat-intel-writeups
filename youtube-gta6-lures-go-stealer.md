@@ -1,10 +1,10 @@
 ---
-title: "YouTube \"GTA 6 PC Download\" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure"
+title: "YouTube \"GTA 6 PC Download\" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure (Published November 29, 2026)"
 date: 2026-11-29
 tags: [stealer, golang, youtube, google-sites, github, gta6, malware-distribution, phishing, threat-intel]
 ---
 
-# YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure
+# YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure (Published November 29, 2026)
 
 **TL;DR:** A YouTube search for "GTA 6 PC download" and "GTA 6 mod menu" returns several videos that link to downloads. The clearest chain starts with a video whose pinned comment links a Google Sites page and gives an archive password. The page passes the visitor to a GitHub release holding `Mono.zip`. Inside is `HOUIDz.exe`, a Go program that **ANY.RUN classifies as a stealer**. In the sandbox it accessed Chrome's history, autofill and cookie files (ANY.RUN flags "possible stealing from browsers"), zipped a browser-extension folder, and sent about 540 KB to `nole07[.]tattoo`. It also contacted `buggergame[.]onl`, **the same domain contacted by the payload of the "GTA 6 Full Build" GitHub lure** covered in an earlier write-up. Other videos in the same search lead to a password-protected 115 MB archive on MediaFire, an executable on SwissTransfer that ANY.RUN tags `loader`, `stealc` and `stealer`, and a sign-in page titled "HAZER MENU – VIP INJECTOR" that ANY.RUN flags as phishing.
 

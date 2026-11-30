@@ -1,10 +1,10 @@
 ---
-title: "Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens)"
+title: "Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens) (Published November 26, 2026)"
 date: 2026-11-26
 tags: [phishing, device-code, oauth, microsoft-365, entra-id, teams, eviltokens, threat-intel]
 ---
 
-# Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens)
+# Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens) (Published November 26, 2026)
 
 **TL;DR:** A link that passes through `cutt[.]ly` and Google's own `share.google` shortener lands on a fake **Microsoft Teams "Sign in to join your meeting"** page hosted on Bunny CDN. The page hands the victim a "verification code" and opens the **real** `microsoft.com/devicelogin` page. When the victim types the code and signs in, they are not joining a meeting. They are approving a sign-in for the attacker's own session, and Microsoft gives the attacker valid tokens for the victim's Microsoft 365 account. No password is typed into a fake site, every Microsoft page involved is genuine, and **MFA does not stop it**, because the victim completes MFA on the attacker's behalf. ANY.RUN attributes the kit to **EvilTokens**.
 

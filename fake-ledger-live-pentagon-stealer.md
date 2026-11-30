@@ -1,10 +1,10 @@
 ---
-title: "Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer"
+title: "Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer (Published November 26, 2026)"
 date: 2026-11-26
 tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 ---
 
-# Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer
+# Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer (Published November 26, 2026)
 
 **TL;DR:** A GitHub repository called `ledger-larp-wallet` hosts a file named `Ledger Live.exe`, advertised as a "Ledger Live LARP wallet" that shows a fake crypto balance and fake transactions. Its README dresses it up as a harmless "Virtual Portfolio Manager" for practicing with demo funds. Running it quietly installs a private copy of Python, downloads a second-stage script from `marsalek[.]cy`, and runs the **Pentagon** information stealer. Pentagon kills your browsers, steals saved credentials and session data, and watches the clipboard. The same server also hosts a control panel that builds **ClickFix** (fake CAPTCHA) and PowerShell lures, so expect this operation to show up through other channels too.
 

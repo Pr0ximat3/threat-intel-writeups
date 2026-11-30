@@ -1,10 +1,10 @@
 ---
-title: "Fake \"GTA 6 Full Build\" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program"
+title: "Fake \"GTA 6 Full Build\" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program (Published November 27, 2026)"
 date: 2026-11-27
 tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, threat-intel]
 ---
 
-# Fake "GTA 6 Full Build" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program
+# Fake "GTA 6 Full Build" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program (Published November 27, 2026)
 
 **TL;DR:** A GitHub organization page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modeling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. The DLL is a Go file that 38 of 67 antivirus engines detect, several of them as a stealer; no specific family is named. In the sandbox, the `install.exe` process accessed the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that is run from the Startup folder.
 

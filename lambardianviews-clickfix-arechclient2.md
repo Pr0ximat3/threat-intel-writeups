@@ -1,10 +1,10 @@
 ---
-title: "Fake Cloudflare \"Verify You Are Human\" ClickFix Page Delivers ArechClient2"
+title: "Fake Cloudflare \"Verify You Are Human\" ClickFix Page Delivers ArechClient2 (Published November 28, 2026)"
 date: 2026-11-28
 tags: [clickfix, arechclient2, sectoprat, rat, stealer, autoit, dll-sideloading, msi, powershell, threat-intel]
 ---
 
-# Fake Cloudflare "Verify You Are Human" ClickFix Page Delivers ArechClient2
+# Fake Cloudflare "Verify You Are Human" ClickFix Page Delivers ArechClient2 (Published November 28, 2026)
 
 **TL;DR:** A web page on `lambardianviews[.]com` imitates a Cloudflare "verify you are human" check and tells the visitor to press **Win+R, Ctrl+V, Enter**. The page has already copied a PowerShell command to the clipboard; the text shown for it is "Cloudflare security check (Ray ID: …)". Running it downloads and executes a one-line script that pulls an MSI, which drops a renamed copy of the legitimate **AutoIt3** interpreter and runs a malicious AutoIt script. ANY.RUN identifies the final payload as **ArechClient2** (also known as SectopRAT), a remote-access trojan and stealer, which opens a hidden headless Chrome and connects to a hard-coded C2 at `185.121.233[.]13`. The delivery domain and the C2 were both live during the November 27, 2026, run, and none of the dropped files is on VirusTotal.
 
