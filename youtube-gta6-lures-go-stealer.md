@@ -1,0 +1,276 @@
+---
+title: "YouTube \"GTA 6 PC Download\" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure"
+date: 2026-11-29
+tags: [stealer, golang, youtube, google-sites, github, gta6, malware-distribution, phishing, threat-intel]
+---
+
+# YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure
+
+**TL;DR:** A YouTube search for "GTA 6 PC download" and "GTA 6 mod menu" returns several videos that link to downloads. The clearest chain starts with a video whose pinned comment links a Google Sites page and gives an archive password. The page passes the visitor to a GitHub release holding `Mono.zip`. Inside is `HOUIDz.exe`, a Go program that **ANY.RUN classifies as a stealer**. In the sandbox it accessed Chrome's history, autofill and cookie files (ANY.RUN flags "possible stealing from browsers"), zipped a browser-extension folder, and sent about 540 KB to `nole07[.]tattoo`. It also contacted `buggergame[.]onl`, **the same domain contacted by the payload of the "GTA 6 Full Build" GitHub lure** covered in an earlier write-up. Other videos in the same search lead to a password-protected 115 MB archive on MediaFire, an executable on SwissTransfer that ANY.RUN tags `loader`, `stealc` and `stealer`, and a sign-in page titled "HAZER MENU – VIP INJECTOR" that ANY.RUN flags as phishing.
+
+> ⚠️ **There is no PC release of GTA 6.** A "PC download", "installer" or "port" of it cannot be the real game.
+
+---
+
+## Summary
+
+| | |
+|---|---|
+| **Lure** | YouTube video `L-Pi0LHQ_Zo`, "GTA 6 PC Download \| How to Get GTA 6 on PC (2026 Tutorial)", channel Phantaso (`@ardaltunel`) |
+| **Landing page** | `sites.google[.]com/view/neoncoree/`, titled "MONO" |
+| **Download** | `github[.]com/SparkGoldsmith/czxczx/releases/download/z/Mono.zip` (repository previously named `iaqhroec`) |
+| **Archive** | `Mono.zip`, password `0926` |
+| **Payload** | `HOUIDz.exe`: Go program, ANY.RUN verdict malicious, tags `golang`, `stealer`, `arch-scr`. No family named |
+| **Domains contacted** | `nole07[.]tattoo` (17 POSTs, ~540 KB sent), `buggergame[.]onl` (10 POSTs); both behind Cloudflare |
+| **Overlap with earlier activity** | the payload of the "GTA 6 CyberLeek Full Build" GitHub lure also contacted `buggergame[.]onl` (ANY.RUN 8b1af66c) |
+| **Sandbox report** | [ANY.RUN task c507c1ff](https://app.any.run/tasks/c507c1ff-a58f-425a-ae6c-23bec3b4e346) (Windows 10 x64, 2026-11-29, verdict: malicious) |
+
+---
+
+## Infection chain
+
+
+![Infection chain with file hashes: YouTube lure to Go stealer](images/youtube-gta6-lures-go-stealer-chain.svg)
+*Infection chain with file hashes. `Mono.zip` is password-protected (`0926`), so antivirus cannot scan it in transit.*
+
+<details>
+<summary>Text version of the chain</summary>
+
+```
+youtube[.]com/watch?v=L-Pi0LHQ_Zo                         lure video (Phantaso, @ardaltunel)
+  └─ pinned comment: sites[.]google[.]com/view/neoncoree/  "Password: 0926"
+       └─ "MONO" page → DOWNLOAD SOFTWARE
+            └─ google.com/url?q=…                        Google redirect wrapper
+                 └─ github[.]com/SparkGoldsmith/iaqhroec/releases/download/z/Mono.zip
+                      └─ 301 → github[.]com/SparkGoldsmith/czxczx/…  (repo renamed)
+                           └─ Mono.zip  (2.5 MB, password 0926, opened in WinRAR)
+                                ├─ Setuuup\HOUIDz.exe     Go program, ANY.RUN: stealer (7.6 MB)
+                                └─ Setuuup\DLL\           Microsoft runtime DLLs
+                                     HOUIDz.exe
+                                       ├─ starts msedge.exe and powershell.exe; Chrome window closes
+                                       ├─ accesses Chrome History, Web Data, Cookies
+                                       ├─ %TEMP%\cfmepkojgnkahbmgablgdahdomjdppgf.zip
+                                       ├─ POST hxxps://nole07[.]tattoo/    (×17, ~540 KB out)
+                                       └─ POST hxxps://buggergame[.]onl/   (×10)
+```
+
+</details>
+
+### 1. The video
+
+The video was uploaded on 24 November 2026 and had about 2,000 views when checked. It shows a "GTA 6" installation. The uploader's pinned comment reads, in full:
+
+> hxxps://sites[.]google[.]com/view/neoncoree/ Password: 0926
+
+The channel, Phantaso (`@ardaltunel`, about 1,100 subscribers), carries YouTube's Official Artist badge.
+
+![The Phantaso "GTA 6 PC Download" video](images/youtube-gta6-05-phantaso-video.jpg)
+*The Phantaso video. Captured muted; viewer account details redacted.*
+
+### 2. The Google Sites page
+
+![The "MONO" Google Sites page, viewed inside the ANY.RUN sandbox](images/youtube-gta6-01-mono-google-site.jpg)
+*The "MONO" Google Sites page, viewed inside the ANY.RUN sandbox.*
+
+The page is titled "MONO" and says "Software that changes the gaming world", with a DOWNLOAD SOFTWARE button and the archive password. The button is a normal Google Sites link, so Google wraps it in its own `google.com/url?q=` redirect. The target is a GitHub release download:
+
+```
+hxxps://github[.]com/SparkGoldsmith/iaqhroec/releases/download/z/Mono.zip
+```
+
+GitHub answers with a 301 redirect to `SparkGoldsmith/czxczx`, because the repository has been renamed. The file itself comes from `release-assets.githubusercontent[.]com`.
+
+### 3. The GitHub account
+
+| Item | Value |
+|---|---|
+| Account | `SparkGoldsmith`, created 2026-06-26 |
+| Repository | `czxczx` (previously `iaqhroec`), created 2026-06-26, contains no code |
+| Release | tag `z`, published 2026-11-28; titled "c" when checked on 29 November |
+| Assets | `Mono.zip`, `w6IErW.rar` and `Rar.exe` (a genuine, signed WinRAR command-line tool) |
+
+Assets were replaced on 29 November, the same day as this analysis, which changed their hashes. The video itself shows an earlier download link on a different GitHub account, `trenchskinkrefinery/bvvmuwbo`, which had already been removed when checked. The archive was replaced once more at 21:47 UTC on 29 November (new SHA-256 `f957ecca…`). The sandbox downloaded the file at about 21:43 UTC. The last release metadata recorded before that time lists `Mono.zip` as 2,616,623 bytes with SHA-256 `35dc40e2…`; the file was not hashed inside the sandbox.
+
+![GitHub release "C" on SparkGoldsmith/czxczx with Mono.zip, Rar.exe and w6IErW.rar](images/youtube-gta6-06-github-release.jpg)
+*The GitHub release, viewed inside ANY.RUN, after the 29 November re-upload.*
+
+### 4. The archive
+
+![Contents of Mono.zip after extraction: HOUIDz.exe and a DLL folder](images/youtube-gta6-02-mono-archive-contents.jpg)
+*Contents of `Mono.zip` after extraction with the password from the Google Sites page.*
+
+The downloaded `Mono.zip` was 2,556 KB and opened with the password `0926`. Antivirus engines cannot scan the contents of a password-protected archive. It unpacks to a folder named `Setuuup` containing:
+
+| File | Size | MD5 |
+|---|---|---|
+| `HOUIDz.exe` | 7.6 MB | `dde97257d6e593c1949cfd546926f49d` |
+| `DLL\msvcp140.dll` | 551 KB | `a9ba9f574c532029f72626398082fce4` |
+| `DLL\msvcp140_1.dll` | 45 KB | `7c4f705ccdaca59c6dec944a2a89eed5` |
+| `DLL\api-ms-win-core-*.dll` (4 files) | 32 KB each | listed in the IOC section |
+
+The DLL folder holds files with the names of Microsoft C++ runtime libraries. They were not compared against the genuine Microsoft files, and whether `HOUIDz.exe` uses them was not tested.
+
+### 5. The payload: HOUIDz.exe
+
+`HOUIDz.exe` is a Go program. ANY.RUN reports its code signature as untrusted and scores it 100/100. In the sandbox, ANY.RUN recorded that it:
+
+- started Microsoft Edge (with a tree of child processes) and PowerShell. The open Chrome window closed shortly afterwards; which process closed it was not identified;
+- **accessed Chrome's data files** `History`, `Web Data` (saved form and autofill data) and `Network\Cookies`. ANY.RUN records all three under the process's file activity and flags "possible stealing from browsers";
+- **created** `%TEMP%\cfmepkojgnkahbmgablgdahdomjdppgf.zip` (62 KB). The name has the format of a Chrome extension ID; its contents were not examined;
+- **wrote `Secure Preferences.bak`** (14 KB) in Chrome's profile folder;
+- searched the installed software and read the computer name and language settings (ANY.RUN indicators);
+- matched a YARA rule for screenshot functionality.
+
+![After HOUIDz.exe ran: Chrome has been closed and is gone from the taskbar](images/youtube-gta6-04-after-execution-chrome-closed.jpg)
+*Shortly after `HOUIDz.exe` started, the Chrome window was gone from the taskbar.*
+
+ANY.RUN also shows the indicators "possible stealing from notes" and "possible stealing of cloud data". No persistence was recorded during the 310-second run.
+
+### 6. Network activity
+
+![HOUIDz.exe HTTP requests to nole07[.]tattoo and buggergame[.]onl](images/youtube-gta6-03-houidz-http-requests.png)
+*HTTPS requests made by `HOUIDz.exe` in the sandbox.*
+
+`HOUIDz.exe` made 27 HTTPS POST requests to two domains, both behind Cloudflare:
+
+| Domain | Requests | IP seen | Traffic | Registered |
+|---|---|---|---|---|
+| `nole07[.]tattoo` | 17 | 104.21.8[.]151 | ~540 KB sent, 235 KB received | 2026-11-21 15:53 UTC, NameSilo |
+| `buggergame[.]onl` | 10 | 104.21.67[.]154 | ~5 KB sent | 2026-11-21 15:10 UTC, Namecheap |
+
+The requests to `nole07[.]tattoo` began about two seconds after the browser files were accessed. Requests to `buggergame[.]onl` were 84–90 bytes each, with 11-byte responses.
+
+A recheck at about 23:10 UTC on 29 November found `nole07[.]tattoo` returning Cloudflare error 521 (origin server down), while `buggergame[.]onl` was still up behind a default nginx page.
+
+![nole07[.]tattoo returning Cloudflare error 521](images/youtube-gta6-07-nole07-cloudflare-521.jpg)
+*`nole07[.]tattoo` at 23:09 UTC: Cloudflare is answering, but the origin is down.*
+
+![buggergame[.]onl serving a default "Welcome to nginx!" page](images/youtube-gta6-08-buggergame-nginx-default.jpg)
+*`buggergame[.]onl` opened in a browser shows a default nginx page; `HOUIDz.exe` sent its POST requests to the same domain.*
+
+### 7. Link to the earlier GitHub lure
+
+The earlier write-up, [Fake "GTA 6 Full Build" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program](gta6-github-lure-go-stealer.md), described a different delivery route: a GitHub organisation page, three redirects and a ZIP that side-loads a malicious DLL into a renamed copy of PotterDraw. The payloads have a lot in common:
+
+| | Earlier GitHub lure (2026-11-23) | This YouTube lure (2026-11-29) |
+|---|---|---|
+| Theme | "GTA 6 Full Build" | "GTA 6 PC Download" |
+| Hosting | GitHub organisation page + GitHub Pages redirect | YouTube → Google Sites → GitHub release |
+| Payload | `d3dx9_26.dll`, side-loaded by `install.exe` | `HOUIDz.exe`, run directly |
+| Language | Go | Go |
+| Behaviour | accesses Chrome cookies, autofill, history | accesses Chrome cookies, autofill, history |
+| Large upload | `vibhe0[.]tattoo`, ~656 KB | `nole07[.]tattoo`, ~540 KB |
+| Second domain | **`buggergame[.]onl`** | **`buggergame[.]onl`** |
+
+Observed overlaps: both payloads are Go programs, both accessed the same Chrome files, both sent the larger upload to a `.tattoo` domain, and both contacted `buggergame[.]onl`. Neither sandbox named a malware family.
+
+---
+
+## Other lures found in the same search
+
+These came from the same YouTube searches on 29 November 2026. The Phantaso chain above and the GTA 6 PORT download have been run in a sandbox to the payload; the others are listed with what is known so far.
+
+| Channel | Video | Where it leads | Status |
+|---|---|---|---|
+| Ash (`@lukesss-w2z`) and Slake Salgger (`@SlakeSlagger`) | `YfKKWJr_3Cw`, `GwB42G_a0xk`: same recording, same description | MediaFire `CosmoLoader.zip` (115 MB, password-protected, 0/58 on VirusTotal because it cannot be scanned, 129 downloads on 29 November); `skillnorequired[.]cc`, a game-cheat store advertising "undetectable" mods (15/94 on VirusTotal) | not yet run (password not recovered) |
+| GTA 6 PORT (`@gta_6_port`) | `oc8EXSeQGtY`, uploaded the same day | `goo[.]su/kjY04U` → SwissTransfer `setup_port.exe` (1.8 MB executable; the transfer page said it expired in one day) | ANY.RUN ([40f629c2](https://app.any.run/tasks/40f629c2-ba13-4f17-a5ff-127107f68172)) verdict malicious, tags `loader`, `stealc`, `stealer`; 9/68 on VirusTotal (`trojan.hyjl/rdml`). It ran for 0.3 s in the sandbox, checked the system language and exited with no network traffic; VirusTotal tags it `detect-debug-environment` |
+| AKINORI MENU (`@akinorimenu705`) | `c8W-gOMo1ig`, `WakU12zg0Bo` | `xhardhempus[.]net` article → rekonise.com "subscribe to unlock" → `xhardhempus[.]net/hazermenu/`, a "HAZER MENU – VIP INJECTOR" sign-in page that ANY.RUN's machine-learning check flags as phishing ([ff3079e3](https://app.any.run/tasks/ff3079e3-46be-4c5b-91d5-27e8b3285826)) | flagged phishing; reported to Cloudflare |
+| `@desertv103` | playlists | a channel with 366K subscribers and 748 videos, mostly older Bengali uploads, now named "GTA 6 Mod Menu" with "mod menu" and software-crack playlists | no download link found |
+
+![Slake Salgger video description linking skillnorequired[.]cc](images/youtube-gta6-09-slake-description.jpg)
+*Slake Salgger's copy of the video: `DOWNLOAD: hxxps://skillnorequired[.]cc` (viewed inside ANY.RUN).*
+
+![MediaFire page for CosmoLoader.zip, 114.94 MB, uploaded 2026-11-24](images/youtube-gta6-10-mediafire-cosmoloader.jpg)
+*The MediaFire file linked from Ash's copy: 114.94 MB, uploaded 24 November.*
+
+![GTA 6 PORT video with goo[.]su link in the description](images/youtube-gta6-11-gta6port-video.jpg)
+*GTA 6 PORT: watermarked gameplay, with `goo[.]su/kjY04U` in the description.*
+
+![Windows Unknown Publisher warning for setup_port.exe](images/youtube-gta6-12-setup_port-unknown-publisher.jpg)
+*`setup_port.exe` in the sandbox: Windows shows "Unknown Publisher".*
+
+![AKINORI video showing xhardhempus[.]net/hazermenu links in a PS5 chat](images/youtube-gta6-13-akinori-hazermenu-link.jpg)
+*AKINORI MENU's video advertises `xhardhempus[.]net/hazermenu` inside a PS5 chat.*
+
+![HAZER MENU VIP INJECTOR sign-in page on xhardhempus[.]net](images/youtube-gta6-14-hazermenu-vip-portal.jpg)
+*The "HAZER MENU – VIP INJECTOR" page that asks visitors to sign in (viewed inside ANY.RUN).*
+
+![@desertv103 channel renamed GTA 6 Mod Menu with crack playlists](images/youtube-gta6-15-desertv103-playlists.jpg)
+*The @desertv103 channel (366K subscribers, mostly older Bengali uploads), now named "GTA 6 Mod Menu".*
+
+The common patterns across these videos:
+
+- **Password-protected archives**, which antivirus engines cannot scan.
+- **Trusted hosting**: Google Sites, GitHub, MediaFire and SwissTransfer rather than attacker-owned domains.
+- **New or renamed channels**, with the link in the description or a pinned comment by the uploader.
+- **Rotating files**: the GitHub assets were replaced while this research was under way.
+
+---
+
+## Status (rechecked 2026-11-30, 00:42–00:49 UTC)
+
+| Item | Status | How checked |
+|---|---|---|
+| YouTube videos `L-Pi0LHQ_Zo`, `YfKKWJr_3Cw`, `GwB42G_a0xk`, `oc8EXSeQGtY`, `c8W-gOMo1ig`, `WakU12zg0Bo` | online | YouTube oEmbed |
+| YouTube channel `@desertv103` | online, still named "GTA 6 Mod Menu" | channel page title |
+| `sites.google[.]com/view/neoncoree/` | online, "MONO" page with DOWNLOAD SOFTWARE | [ANY.RUN 56afb293](https://app.any.run/tasks/56afb293-42c0-4763-9b16-040169f34685) |
+| `github[.]com/SparkGoldsmith/czxczx` | online; release assets unchanged since 21:47 UTC (`Mono.zip` `f957ecca…`, 13 downloads) | GitHub API |
+| `nole07[.]tattoo` | Cloudflare error 521 (origin down) at 00:43:57 UTC, as at 23:09 UTC | [ANY.RUN 734a2095](https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf) |
+| `buggergame[.]onl` | online, default "Welcome to nginx!" page | [ANY.RUN 1560865e](https://app.any.run/tasks/1560865e-821b-43dc-a005-b64849a6ddba) |
+| SwissTransfer `01a226ce-…` (`setup_port.exe`) | online, "Expires in 1 day" | [ANY.RUN 5e0f1c45](https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5) |
+| MediaFire `CosmoLoader.zip` | online | MediaFire API |
+| `xhardhempus[.]net/hazermenu/` | Cloudflare now shows a "Warning: Suspected Phishing" interstitial before the page | [ANY.RUN daaf5422](https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb) |
+
+![Cloudflare "Suspected Phishing" warning on xhardhempus[.]net/hazermenu/](images/youtube-gta6-16-cloudflare-phishing-warning.jpg)
+*`xhardhempus[.]net/hazermenu/` on 30 November at 00:48 UTC: Cloudflare shows "Warning: Suspected Phishing — This website has been reported for potential phishing."*
+
+---
+
+## Indicators of compromise
+
+### URLs and domains
+
+| Indicator | Role |
+|---|---|
+| `hxxps://www.youtube[.]com/watch?v=L-Pi0LHQ_Zo` | lure video |
+| `hxxps://sites.google[.]com/view/neoncoree/` | landing page ("MONO") |
+| `hxxps://github[.]com/SparkGoldsmith/iaqhroec/releases/download/z/Mono.zip` | download (old repository name) |
+| `hxxps://github[.]com/SparkGoldsmith/czxczx/releases/download/z/Mono.zip` | download |
+| `nole07[.]tattoo` | contacted by `HOUIDz.exe` (17 POSTs, ~540 KB sent) |
+| `buggergame[.]onl` | contacted by `HOUIDz.exe` (10 POSTs) and by the earlier GitHub lure's payload |
+| `104.21.8[.]151`, `104.21.67[.]154`, `172.67.139[.]169`, `172.67.177[.]239` | Cloudflare addresses the two contacted domains resolved to (shared hosting; do not block on their own) |
+
+### Files
+
+| File | Hash |
+|---|---|
+| `Mono.zip` | SHA-256 `35dc40e2e537f2b53f2ec31d9ee502b4ce0c96f3280ef4a8d5edd496c7fb5663` (GitHub release metadata, recorded 29 Nov before the sandbox download) |
+| `Mono.zip` (re-upload, 2026-11-29 21:47 UTC) | SHA-256 `f957ecca10df56440df51e5e9b11d28e23a9c3f36662ed7101e89a116746a5d7` |
+| `setup_port.exe` (GTA 6 PORT lure) | SHA-256 `e3d24518a487164eeabdaa8f213438638697bfd2eb5b5d0da9e94a1fe2860a9f`, MD5 `403239f6dde626c670f114874c2efa04` |
+| `w6IErW.rar` | SHA-256 `78b4bfa6b51ba735dedfe79896f4be474149661c351515ef21cd25a513ae3ba0` (same release; not analysed) |
+| `HOUIDz.exe` | MD5 `dde97257d6e593c1949cfd546926f49d` |
+| `DLL\msvcp140.dll` | MD5 `a9ba9f574c532029f72626398082fce4` |
+| `DLL\msvcp140_1.dll` | MD5 `7c4f705ccdaca59c6dec944a2a89eed5` |
+| `DLL\api-ms-win-core-console-l1-1-0.dll` | MD5 `c2e5d8e082306008f0ecda3e7e0a1d1a` |
+| `DLL\api-ms-win-core-console-l1-2-0.dll` | MD5 `c80f59b9139f22c997e0ae627eda8491` |
+| `DLL\api-ms-win-core-datetime-l1-1-0.dll` | MD5 `901ed4adafd0d3e4b33dfbcc32d043c1` |
+| `DLL\api-ms-win-core-debug-l1-1-0.dll` | MD5 `45b9a8e0158569c5ff60e14aad2662c3` |
+| `%TEMP%\cfmepkojgnkahbmgablgdahdomjdppgf.zip` | MD5 `da80845a4f6f2c744e2a619bf777f947` (created in the sandbox) |
+
+The runtime DLLs were not checked against genuine Microsoft files; do not block them by hash alone.
+
+### Accounts
+
+| Platform | Account |
+|---|---|
+| YouTube | Phantaso `@ardaltunel` (`UCgPA_HKTTXfBnPaTUReiX9g`) |
+| GitHub | `SparkGoldsmith` |
+| Google Sites | `neoncoree` |
+
+---
+
+## References
+
+- ANY.RUN, this payload: https://app.any.run/tasks/c507c1ff-a58f-425a-ae6c-23bec3b4e346
+- ANY.RUN, earlier GitHub lure: https://app.any.run/tasks/8b1af66c-f658-4c40-a083-f48488d83e86/
+- ANY.RUN, `xhardhempus[.]net` phishing page: https://app.any.run/tasks/ff3079e3-46be-4c5b-91d5-27e8b3285826
