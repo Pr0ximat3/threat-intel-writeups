@@ -1,10 +1,10 @@
 ---
-title: "Fake Teams Meeting Steals Microsoft 365 Accounts with Device Code Phishing (EvilTokens)"
+title: "Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens)"
 date: 2026-11-26
 tags: [phishing, device-code, oauth, microsoft-365, entra-id, teams, eviltokens, threat-intel]
 ---
 
-# Fake Teams Meeting Steals Microsoft 365 Accounts with Device Code Phishing (EvilTokens)
+# Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens)
 
 **TL;DR:** A link that passes through `cutt[.]ly` and Google's own `share.google` shortener lands on a fake **Microsoft Teams "Sign in to join your meeting"** page hosted on Bunny CDN. The page hands the victim a "verification code" and opens the **real** `microsoft.com/devicelogin` page. When the victim types the code and signs in, they are not joining a meeting. They are approving a sign-in for the attacker's own session, and Microsoft gives the attacker valid tokens for the victim's Microsoft 365 account. No password is typed into a fake site, every Microsoft page involved is genuine, and **MFA does not stop it**, because the victim completes MFA on the attacker's behalf. ANY.RUN attributes the kit to **EvilTokens**.
 
@@ -22,7 +22,7 @@ tags: [phishing, device-code, oauth, microsoft-365, entra-id, teams, eviltokens,
 | **Redirect chain** | `cutt[.]ly` → `share[.]google` → `teammeeting7826371100.b-cdn[.]net` |
 | **Kit backend** | `status.hci-marketingchain[.]net` (Cloudflare) |
 | **Abused Microsoft client** | Microsoft Authentication Broker |
-| **Goal** | Access and refresh tokens for the victim's Microsoft 365 / Entra ID account |
+| **What the flow yields** | If the user completes the sign-in, Microsoft issues access and refresh tokens for their Microsoft 365 / Entra ID account to the device that requested the code (the kit's backend) |
 | **Sandbox report** | [ANY.RUN task 1a30c88f](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/) (Windows 10 x64, Edge, 2026-11-26) |
 
 ---
@@ -115,7 +115,7 @@ The page displays the code, **`DDRSNYRJS`**, with a **"Copy code"** button, a **
 
 ### 4. The victim is sent to the real Microsoft page
 
-"Join meeting" opens a small pop-up window at the genuine `microsoft.com/devicelogin`, which redirects to `login.microsoftonline.com/common/oauth2/deviceauth`. Microsoft's own page asks the victim to *"Enter code to allow access"* and even warns *"Do not enter codes from sources you don't trust."* Victims who just copied the code from what they believe is a Teams page usually don't connect that warning to their situation.
+"Join meeting" opens a small pop-up window at the genuine `microsoft.com/devicelogin`, which redirects to `login.microsoftonline.com/common/oauth2/deviceauth`. Microsoft's own page asks the victim to *"Enter code to allow access"* and even warns *"Do not enter codes from sources you don't trust."*
 
 ![Real Microsoft "Enter code to allow access" page open in a pop-up over the fake Teams page](images/eviltokens-03-enter-code.jpg)
 *Figure 3: The real Microsoft code-entry page, opened by the phishing page in a pop-up. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*

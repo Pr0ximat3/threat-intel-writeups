@@ -1,12 +1,12 @@
 ---
-title: "Fake \"GTA 6 Full Build\" on GitHub Side-Loads a Possible Infostealer"
+title: "Fake \"GTA 6 Full Build\" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program"
 date: 2026-11-27
-tags: [infostealer, golang, dll-sideloading, github, github-pages, gta6, malware-distribution, threat-intel]
+tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, threat-intel]
 ---
 
-# Fake "GTA 6 Full Build" on GitHub Side-Loads a Possible Infostealer
+# Fake "GTA 6 Full Build" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program
 
-**TL;DR:** A GitHub organisation page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modelling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. When `install.exe` runs, it loads the malicious DLL, a **possible infostealer** written in Go (38 of 67 antivirus engines detect it, several as a stealer; no specific family is named). In the sandbox it copied the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that starts with Windows.
+**TL;DR:** A GitHub organisation page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modelling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. The DLL is a Go file that 38 of 67 antivirus engines detect, several of them as a stealer; no specific family is named. In the sandbox, the `install.exe` process accessed the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that is run from the Startup folder.
 
 > ⚠️ **There is no PC download of GTA 6.** Any "full build", "installer" or "launcher" for it is malware or a scam.
 
@@ -20,8 +20,8 @@ tags: [infostealer, golang, dll-sideloading, github, github-pages, gta6, malware
 | **Redirect chain** | `shanxisaide[.]com` → `yiwvywwuxkaz.github[.]io` → `sh-mylike[.]com` |
 | **Download** | `app-V521GGC0.zip` |
 | **Loader** | `install.exe`: legitimate PotterDraw 1.0.8.0 (0/68 on VirusTotal, first seen 2021) |
-| **Payload** | `d3dx9_26.dll`: possible infostealer (Go), 38/67 on VirusTotal; family not identified |
-| **Technique** | DLL side-loading (assessed) |
+| **Detected file** | `d3dx9_26.dll`: Go DLL, 38/67 on VirusTotal (several engines: stealer); no family named |
+| **Technique** | DLL placed beside a legitimate program (the DLL load itself was not confirmed in the module list) |
 | **C2** | `vibhe0[.]tattoo`, `buggergame[.]onl` (both behind Cloudflare) |
 | **Persistence** | Dropped `RNyZi8Ng5asPa9DPaim9s.exe`, run from the Startup folder |
 | **Sandbox report** | [ANY.RUN task 8b1af66c](https://app.any.run/tasks/8b1af66c-f658-4c40-a083-f48488d83e86/) (Windows 10 x64, 2026-11-23, verdict: malicious) |
@@ -59,7 +59,7 @@ The organisation's only repository is `.github`, so its README is shown as the o
 
 > How to install the ready files package: unpack, run install.exe as admin, pick a short path, let the stub stream and verify all 209 GB. Every game file lands now; the executable follows on November 23.
 
-The page shows a "DOWNLOAD INSTALL.EXE" badge and badges reading "BY CYBERLEEK", "ONLINE INSTALLER", "BUILD FULL", "EXE NOV 23" and "PAYLOAD 209 GB". Claiming a small "online installer" for a 209 GB game explains away why the download is so small.
+The page shows a "DOWNLOAD INSTALL.EXE" badge and badges reading "BY CYBERLEEK", "ONLINE INSTALLER", "BUILD FULL", "EXE NOV 23" and "PAYLOAD 209 GB".
 
 ### 2. Redirects
 
@@ -92,18 +92,18 @@ The large `data.bin` makes the package look like real game data and pushes the u
 
 `install.exe` is run from inside WinRAR's temporary folder (`%TEMP%\Rar$EXa6672.26880\install.exe`). It was started twice during the run.
 
-### 4. Side-loading
+### 4. The legitimate program and the DLL
 
 `install.exe` is not malicious on its own. Its file properties are those of **PotterDraw 1.0.8.0**, an open-source pottery modelling program, and VirusTotal has seen this exact file since 2021 under names such as `PotterDraw.exe` and `setup.exe`, with no detections.
 
-PotterDraw uses Direct3D, and Windows looks for a DLL in the program's own folder before the system folders. Shipping a malicious `d3dx9_26.dll` beside the program means the trusted executable loads the attacker's code. We assess this as **DLL side-loading** based on three points: the clean, five-year-old executable; the detected DLL with a Direct3D file name in the same folder; and the malicious behaviour appearing inside the `install.exe` process. We did not confirm the load in the module list.
+Observed: the clean, five-year-old executable; a detected DLL with a Direct3D file name (`d3dx9_26.dll`) in the same folder; and the malicious behaviour recorded inside the `install.exe` process. Windows searches a program's own folder for DLLs before the system folders. The load of `d3dx9_26.dll` was not confirmed in the module list.
 
-The PotterDraw window opens and then stops responding, so the victim sees a program that appears to have crashed.
+The PotterDraw window opened and then stopped responding.
 
-![ANY.RUN: the PotterDraw decoy window and the install.exe process details](images/gta6-lure-02-potterdraw-decoy.jpg)
+![ANY.RUN: the PotterDraw window and the install.exe process details](images/gta6-lure-02-potterdraw-window.jpg)
 *Figure 2: The "PotterDraw (Not Responding)" window on the sandbox desktop, with ANY.RUN's process details for `install.exe` (score 100/100).*
 
-### 5. The possible stealer
+### 5. What the install.exe process did
 
 `d3dx9_26.dll` is detected by 38 of 67 engines on VirusTotal. Several name it a stealer, but only generically:
 
@@ -122,7 +122,7 @@ In the sandbox, the `install.exe` process, running the DLL's code, did the follo
 
 **Observed:**
 
-- copied the Edge profile's `History`, `Web Data` (autofill entries, addresses and saved payment cards) and `Network\Cookies` files. The saved-password store, `Login Data`, does not appear in the list of files it touched, although ANY.RUN still flags "Steals credentials from Web Browsers";
+- accessed the Edge profile's `History`, `Web Data` (autofill entries, addresses and saved payment cards) and `Network\Cookies` files. The saved-password store, `Login Data`, does not appear in the list of files it touched, although ANY.RUN still flags "Steals credentials from Web Browsers";
 - launched Chrome with about ten child processes, a common way for stealers to read cookies through the browser itself;
 - listed installed software through the registry.
 
@@ -143,7 +143,7 @@ The `install.exe` process opened two HTTPS connections:
 | `vibhe0[.]tattoo` | 172.67.140.245 (Cloudflare) | 656 KB |
 | `buggergame[.]onl` | 172.67.177.239 (Cloudflare) | 4 KB |
 
-The traffic is encrypted, so its contents are not visible. A 656 KB upload to a domain registered four days earlier, right after the browser files were copied, is consistent with exfiltration. Both domains sit behind Cloudflare, so the IP addresses are shared and should not be blocked on their own.
+The traffic is encrypted, so its contents are not visible. The 656 KB upload to `vibhe0[.]tattoo`, a domain registered four days earlier, started right after the browser files were accessed. Both domains sit behind Cloudflare, so the IP addresses are shared and should not be blocked on their own.
 
 ### 7. Persistence
 
@@ -183,10 +183,10 @@ Removing the lure page does not break the chain. Any other lure that links to `s
 
 | File | Hash | Verdict |
 |---|---|---|
-| `d3dx9_26.dll` (8.05 MB) | SHA-256 `a9011124354bae6560dfeedd67d661fd1f8aef82ba46c8140e8589b0eb6cb367`<br>MD5 `d284a70a3ec8e18f637feebc66919db4` | **Malicious** (possible infostealer) |
+| `d3dx9_26.dll` (8.05 MB) | SHA-256 `a9011124354bae6560dfeedd67d661fd1f8aef82ba46c8140e8589b0eb6cb367`<br>MD5 `d284a70a3ec8e18f637feebc66919db4` | 38/67 on VirusTotal; several engines detect it as a stealer |
 | `RNyZi8Ng5asPa9DPaim9s.exe` (953 KB) | MD5 `7107adefdc607e8e3a6dfe7102d0e07f` | Malicious (dropped, persists) |
 | `install.exe` (5.35 MB) | SHA-256 `496d1c75257ec33af07d2095084736d71837f5191615ca6b166ca12097e30863`<br>MD5 `8a3871a90593aa3d4e57b33cefe9f070` | **Legitimate** PotterDraw; abused as loader. Do not block by hash alone |
-| `app-V521GGC0.zip` | not recorded | Archive name; likely generated per download |
+| `app-V521GGC0.zip` | not recorded | Archive name in this run |
 
 ### Host
 

@@ -1,7 +1,7 @@
 ---
 title: "Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer"
 date: 2026-11-26
-tags: [malware, infostealer, pentagon, clickfix, crypto, github, threat-intel]
+tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 ---
 
 # Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer
@@ -20,7 +20,7 @@ tags: [malware, infostealer, pentagon, clickfix, crypto, github, threat-intel]
 |---|---|
 | **Lure** | `Ledger Live.exe`, a "Ledger Live LARP wallet" (fake balance tool) hosted at `github[.]com/immemtary/ledger-larp-wallet` |
 | **Status** | Still live as of 2026-11-26 (created 2026-01-03; 34 stars, 9 forks, all of which also host the EXE) |
-| **Malware family** | Pentagon (Python-based infostealer) |
+| **Malware family** | Pentagon, as identified by ANY.RUN (Python-based stealer) |
 | **Loader** | Packed Windows EXE → VBScript → bundled Python + pip |
 | **C2** | `marsalek[.]cy` (185.178.208[.]168, DDoS-Guard) |
 | **Targets** | Chromium-based browser data, credentials and sessions, crypto users (clipboard) |
@@ -65,7 +65,7 @@ wscript.exe %TEMP%\r.vbs  →  python %TEMP%\svc.py      ← Pentagon stealer
 ### 1. Delivery: a "LARP wallet" on GitHub
 The repository borrows the name of Ledger Live, the desktop app for Ledger hardware wallets, but sells something different. Its description is stuffed with the phrase *"ledger live larp wallet … fake ledger balance, transactions"*, repeated over and over to rank in search. It targets people looking for a tool that shows a fake crypto balance, whether to show off or to back up a scam. The README calls it a "Virtual Portfolio Manager", a "risk-free demo environment" in which you "configure your virtual crypto amounts". That lowers the guard of anyone who stops to wonder whether it's safe.
 
-Alongside `Ledger Live.exe` the repository contains decoy files (`LedgersLive.dll`, `Ledgers.pdb`, language folders) to look like a real build. It was created on 2026-01-03 and is **still online as of 2026-11-26**, with 34 stars and 9 forks. All 9 forks also carry `Ledger Live.exe` (a tenth fork has since disappeared), and most were created within days of the original, which suggests the stars and forks may have been planted to make the project look popular. The executable is **unsigned**: Windows shows an *“Unknown Publisher”* warning, and the user has to click **Run**. Network detections fired for *“EXE downloaded from GitHub”* and *“Packed Executable Download”*.
+Alongside `Ledger Live.exe` the repository contains other files (`LedgersLive.dll`, `Ledgers.pdb`, language folders). It was created on 2026-01-03 and is **still online as of 2026-11-26**, with 34 stars and 9 forks. All 9 forks also carry `Ledger Live.exe` (a tenth fork has since disappeared), and most were created within days of the original. The executable is **unsigned**: Windows shows an *“Unknown Publisher”* warning, and the user has to click **Run**. Network detections fired for *“EXE downloaded from GitHub”* and *“Packed Executable Download”*.
 
 Attackers like GitHub because it is trusted and repositories can be recreated in minutes.
 
@@ -76,10 +76,10 @@ Attackers like GitHub because it is trusted and repositories can be recreated in
 *Figure 2: The downloaded file is unsigned. Windows warns "The publisher could not be verified", and the victim has to click **Run**. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 ### 2. Loader: a hidden Python environment
-Instead of shipping the stealer inside the EXE, the loader sets up its own Python interpreter in `%APPDATA%\Google\python\`. The folder name is chosen to look like a harmless Google component. A VBScript (`r.vbs`) run through `wscript.exe` then calls Python again and again to bootstrap `pip` and install the libraries the payload needs.
+Instead of shipping the stealer inside the EXE, the loader sets up its own Python interpreter in `%APPDATA%\Google\python\`. A VBScript (`r.vbs`) run through `wscript.exe` then calls Python again and again to bootstrap `pip` and install the libraries the payload needs.
 
 ### 3. Second stage: fetched and executed in memory
-The loader runs a one-liner that downloads a ~128 KB script from `hxxps://marsalek[.]cy/paste?userid=5&is_exe=1`, strips HTML `<pre>` tags, and passes it straight to `exec()`. The main logic never sits on disk at this stage, which makes static detection harder. The `userid` parameter suggests the backend tracks infections per customer or affiliate.
+The loader runs a one-liner that downloads a ~128 KB script from `hxxps://marsalek[.]cy/paste?userid=5&is_exe=1`, strips HTML `<pre>` tags, and passes it straight to `exec()`. The script is not written to disk at this stage. The URL carries a `userid` parameter (`userid=5`).
 
 ### 4. Payload: Pentagon stealer (`svc.py`)
 The final stage installs `pycryptodome`, `pywin32` and `psutil`, which are the usual toolkit for decrypting Chromium's saved passwords and cookies on Windows. It then:
@@ -117,9 +117,9 @@ Pages from this panel triggered the *“ClickFix PowerShell Delivery Page”* an
 *Figure 6: The FakeCaptcha Builder outputs a ClickFix lure page, and “each build is uniquely linked to your user ID for log tracking”. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 ![EXE Stealer Builder compiling a build](images/07-exe-builder.jpg)
-*Figure 7: The EXE Stealer Builder compiles a Windows executable tied to the customer's ID. This is the kind of file the fake Ledger Live appears to be. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
+*Figure 7: The EXE Stealer Builder compiles a Windows executable tied to the customer's ID. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
-**Assessment:** Pentagon looks like it is sold or rented as a service. Customers can generate EXE, PowerShell and ClickFix payloads, all reporting to the same backend. If you see a *“verify you are human”* page asking you to press **Win + R** and paste a command, that may be the same operation.
+The panel shows builders for EXE, PowerShell and ClickFix payloads, all reporting to the same backend.
 
 ---
 
