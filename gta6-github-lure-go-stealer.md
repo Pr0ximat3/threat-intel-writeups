@@ -6,9 +6,11 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 
 # Fake "GTA 6 Full Build" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program
 
-**TL;DR:** A GitHub organisation page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modelling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. The DLL is a Go file that 38 of 67 antivirus engines detect, several of them as a stealer; no specific family is named. In the sandbox, the `install.exe` process accessed the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that is run from the Startup folder.
+**TL;DR:** A GitHub organization page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modeling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. The DLL is a Go file that 38 of 67 antivirus engines detect, several of them as a stealer; no specific family is named. In the sandbox, the `install.exe` process accessed the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that is run from the Startup folder.
 
 > ⚠️ **There is no PC download of GTA 6.** Any "full build", "installer" or "launcher" for it is malware or a scam.
+
+> **Campaign:** GitHub organization "GTA 6 CyberLeek Full Build" (images in `images/gta6-github-cyberleek/`). This is a separate campaign from the YouTube lures (campaigns A to E) in [YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer](youtube-gta6-lures-go-stealer.md); that write-up compares the two in its section A7.
 
 ---
 
@@ -16,7 +18,7 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 
 | | |
 |---|---|
-| **Lure** | `github.com/GTA-6-CyberLeek-Full-Build` (organisation profile README) |
+| **Lure** | `github.com/GTA-6-CyberLeek-Full-Build` (organization profile README) |
 | **Redirect chain** | `shanxisaide[.]com` → `yiwvywwuxkaz.github[.]io` → `sh-mylike[.]com` |
 | **Download** | `app-V521GGC0.zip` |
 | **Loader** | `install.exe`: legitimate PotterDraw 1.0.8.0 (0/68 on VirusTotal, first seen 2021) |
@@ -31,8 +33,8 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 ## Infection chain
 
 
-![Infection chain with file hashes: GitHub lure to DLL side-loading](images/gta6-github-lure-go-stealer-chain.svg)
-*Infection chain with file hashes. `install.exe` is legitimate PotterDraw (shown in gray) and should not be blocked by hash alone.*
+![GitHub CyberLeek campaign: Infection chain with file hashes: GitHub lure to DLL side-loading](images/gta6-github-cyberleek/cyberleek-00-infection-chain.svg)
+*GitHub CyberLeek campaign: Infection chain with file hashes. `install.exe` is legitimate PotterDraw (shown in gray) and should not be blocked by hash alone.*
 
 <details>
 <summary>Text version of the chain</summary>
@@ -55,7 +57,7 @@ github.com/GTA-6-CyberLeek-Full-Build/.github        lure page
 
 ### 1. The lure
 
-The organisation's only repository is `.github`, so its README is shown as the organisation's profile page. Its description reads:
+The organization's only repository is `.github`, so its README is shown as the organization's profile page. Its description reads:
 
 > How to install the ready files package: unpack, run install.exe as admin, pick a short path, let the stub stream and verify all 209 GB. Every game file lands now; the executable follows on November 23.
 
@@ -73,7 +75,7 @@ const targetUrl = atob(targetUrlBase64)   // aHR0cHM6Ly9zaC1teWxpa2UuY29tL2tsL1d
 window.location.replace(destination)      // hxxps://sh-mylike[.]com/kl/Warrior-Pearl
 ```
 
-It is published from the GitHub organisation `yiwvywwuxkaz`, created on 31 October 2026. The organisation holds two Pages repositories, `warrior` (created 15 Nov) and `huang` (created 14 Nov). Each contains only a README reading "GET YOUR DOWNLOAD HERE" and the same `index.html`, and both decode to the same `sh-mylike[.]com` address. The commit history of `warrior` is three commits in one minute: "Initial commit", "Upload project files" and "Add GitHub Pages download link".
+It is published from the GitHub organization `yiwvywwuxkaz`, created on October 31, 2026. The organization holds two Pages repositories, `warrior` (created Nov 15) and `huang` (created Nov 14). Each contains only a README reading "GET YOUR DOWNLOAD HERE" and the same `index.html`, and both decode to the same `sh-mylike[.]com` address. The commit history of `warrior` is three commits in one minute: "Initial commit", "Upload project files" and "Add GitHub Pages download link".
 
 ### 3. The archive
 
@@ -81,27 +83,27 @@ It is published from the GitHub organisation `yiwvywwuxkaz`, created on 31 Octob
 
 | File | Size | MD5 | VirusTotal |
 |---|---|---|---|
-| `install.exe` | 5.35 MB | `8a3871a90593aa3d4e57b33cefe9f070` | 0/68, first seen 24 May 2021 |
-| `d3dx9_26.dll` | 8.05 MB | `d284a70a3ec8e18f637feebc66919db4` | **38/67**, first seen 22 Nov 2026 |
+| `install.exe` | 5.35 MB | `8a3871a90593aa3d4e57b33cefe9f070` | 0/68, first seen May 24, 2021 |
+| `d3dx9_26.dll` | 8.05 MB | `d284a70a3ec8e18f637feebc66919db4` | **38/67**, first seen Nov 22, 2026 |
 | `data.bin` | ~124.9 MB | not recorded | not checked |
 
 The large `data.bin` makes the package look like real game data and pushes the unpacked size past the upload limits of many scanners.
 
-![ANY.RUN: WinRAR showing the three files, and the browser panel showing the redirect chain](images/gta6-lure-01-archive-and-chain.jpg)
-*Figure 1: WinRAR extracting `app-V521GGC0.zip` (left) and ANY.RUN's browser panel recording the lure page, `shanxisaide[.]com/s/file`, the "Package Setup" page on `yiwvywwuxkaz.github[.]io/warrior/` and `sh-mylike[.]com/kl/Warrior-Pearl` (right).*
+![GitHub CyberLeek campaign: ANY.RUN: WinRAR showing the three files, and the browser panel showing the redirect chain](images/gta6-github-cyberleek/cyberleek-01-archive-and-chain.jpg)
+*Figure 1: GitHub CyberLeek campaign: WinRAR extracting `app-V521GGC0.zip` (left) and ANY.RUN's browser panel recording the lure page, `shanxisaide[.]com/s/file`, the "Package Setup" page on `yiwvywwuxkaz.github[.]io/warrior/` and `sh-mylike[.]com/kl/Warrior-Pearl` (right).*
 
 `install.exe` is run from inside WinRAR's temporary folder (`%TEMP%\Rar$EXa6672.26880\install.exe`). It was started twice during the run.
 
 ### 4. The legitimate program and the DLL
 
-`install.exe` is not malicious on its own. Its file properties are those of **PotterDraw 1.0.8.0**, an open-source pottery modelling program, and VirusTotal has seen this exact file since 2021 under names such as `PotterDraw.exe` and `setup.exe`, with no detections.
+`install.exe` is not malicious on its own. Its file properties are those of **PotterDraw 1.0.8.0**, an open-source pottery modeling program, and VirusTotal has seen this exact file since 2021 under names such as `PotterDraw.exe` and `setup.exe`, with no detections.
 
-Observed: the clean, five-year-old executable; a detected DLL with a Direct3D file name (`d3dx9_26.dll`) in the same folder; and the malicious behaviour recorded inside the `install.exe` process. Windows searches a program's own folder for DLLs before the system folders. The load of `d3dx9_26.dll` was not confirmed in the module list.
+Observed: the clean, five-year-old executable; a detected DLL with a Direct3D file name (`d3dx9_26.dll`) in the same folder; and the malicious behavior recorded inside the `install.exe` process. Windows searches a program's own folder for DLLs before the system folders. The load of `d3dx9_26.dll` was not confirmed in the module list.
 
 The PotterDraw window opened and then stopped responding.
 
-![ANY.RUN: the PotterDraw window and the install.exe process details](images/gta6-lure-02-potterdraw-window.jpg)
-*Figure 2: The "PotterDraw (Not Responding)" window on the sandbox desktop, with ANY.RUN's process details for `install.exe` (score 100/100).*
+![GitHub CyberLeek campaign: ANY.RUN: the PotterDraw window and the install.exe process details](images/gta6-github-cyberleek/cyberleek-02-potterdraw-window.jpg)
+*Figure 2: GitHub CyberLeek campaign: The "PotterDraw (Not Responding)" window on the sandbox desktop, with ANY.RUN's process details for `install.exe` (score 100/100).*
 
 ### 5. What the install.exe process did
 
@@ -151,15 +153,15 @@ Fifteen seconds after starting, the `install.exe` process wrote a 953 KB executa
 
 ---
 
-## Status (rechecked 30 November 2026, 03:33 UTC)
+## Status (rechecked November 30, 2026, 03:33 UTC)
 
 | Component | Status |
 |---|---|
-| Lure organisation `GTA-6-CyberLeek-Full-Build` | Removed by GitHub (returns "not found") |
+| Lure organization `GTA-6-CyberLeek-Full-Build` | Removed by GitHub (returns "not found") |
 | Copy of the lure, `GTA-6-CyberLeek-Full-Build-Install` | Reported 2026-11-28; returns "not found" on 2026-11-30 |
 | GitHub Pages redirectors `yiwvywwuxkaz/warrior` and `yiwvywwuxkaz/huang` | **Live** (repositories online) |
 | `shanxisaide[.]com`, `sh-mylike[.]com` | Resolve (2.26.172[.]85) |
-| `vibhe0[.]tattoo`, `buggergame[.]onl` | Resolve again, behind Cloudflare (on 28 November no address was returned) |
+| `vibhe0[.]tattoo`, `buggergame[.]onl` | Resolve again, behind Cloudflare (on November 28 no address was returned) |
 
 Removing the lure page does not break the chain. Any other lure that links to `shanxisaide[.]com` or directly to the Pages sites still leads to the download.
 
@@ -175,7 +177,7 @@ Removing the lure page does not break the chain. Any other lure that links to `s
 | `hxxps://shanxisaide[.]com/s/file` | Redirector |
 | `hxxps://yiwvywwuxkaz.github[.]io/warrior/` | Redirector (GitHub Pages) |
 | `hxxps://yiwvywwuxkaz.github[.]io/huang/` | Redirector (GitHub Pages, same target) |
-| `github[.]com/yiwvywwuxkaz` | GitHub organisation hosting both Pages sites |
+| `github[.]com/yiwvywwuxkaz` | GitHub organization hosting both Pages sites |
 | `hxxps://sh-mylike[.]com/kl/Warrior-Pearl` | Download |
 | `vibhe0[.]tattoo` | C2 / exfiltration |
 | `buggergame[.]onl` | C2 |

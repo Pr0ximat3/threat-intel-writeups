@@ -6,7 +6,7 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 
 # Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer
 
-**TL;DR:** A GitHub repository called `ledger-larp-wallet` hosts a file named `Ledger Live.exe`, advertised as a "Ledger Live LARP wallet" that shows a fake crypto balance and fake transactions. Its README dresses it up as a harmless "Virtual Portfolio Manager" for practising with demo funds. Running it quietly installs a private copy of Python, downloads a second-stage script from `marsalek[.]cy`, and runs the **Pentagon** information stealer. Pentagon kills your browsers, steals saved credentials and session data, and watches the clipboard. The same server also hosts a control panel that builds **ClickFix** (fake CAPTCHA) and PowerShell lures, so expect this operation to show up through other channels too.
+**TL;DR:** A GitHub repository called `ledger-larp-wallet` hosts a file named `Ledger Live.exe`, advertised as a "Ledger Live LARP wallet" that shows a fake crypto balance and fake transactions. Its README dresses it up as a harmless "Virtual Portfolio Manager" for practicing with demo funds. Running it quietly installs a private copy of Python, downloads a second-stage script from `marsalek[.]cy`, and runs the **Pentagon** information stealer. Pentagon kills your browsers, steals saved credentials and session data, and watches the clipboard. The same server also hosts a control panel that builds **ClickFix** (fake CAPTCHA) and PowerShell lures, so expect this operation to show up through other channels too.
 
 > 🟠 **Original removed, forks still live (checked 2026-11-30).** The repository was created on 2026-01-03 and was online for almost 11 months, with 34 stars and 9 forks. On 2026-11-26 GitHub Trust & Safety replied to our report that it had found Terms of Service violations and "taken appropriate action"; `immemtary/ledger-larp-wallet` and the fork `commend25/ledger-larp-wallet` now return "not found". The other 8 forks (listed under [Delivery](#delivery)) still host `Ledger Live.exe` as of 2026-11-30 03:33 UTC.
 
@@ -100,7 +100,7 @@ During the sandbox session, the analyst visited `marsalek[.]cy` directly. Anyone
 | `/build` | **EXE Stealer Builder**: “compile a fresh EXE build with your unique user ID embedded” |
 | `/buildps` | **PowerShell Stealer Builder**: “encrypted PowerShell payload linked to your account” |
 | `/buildcaptcha` | **FakeCaptcha Builder**: downloads a ready-made ClickFix HTML page |
-| Sidebar | *Build Python* (labelled **BEST**), plus data tabs for **Injections, Passwords, DC Tokens, Files, Map** |
+| Sidebar | *Build Python* (labeled **BEST**), plus data tabs for **Injections, Passwords, DC Tokens, Files, Map** |
 
 Pages from this panel triggered the *“ClickFix PowerShell Delivery Page”* and *“PowerShell commands sent Base64”* signatures.
 
@@ -111,7 +111,7 @@ Pages from this panel triggered the *“ClickFix PowerShell Delivery Page”* an
 *Figure 4: The dashboard menu offers Python, PowerShell, EXE and FakeCaptcha builds, and tabs for stolen Passwords, Discord (“DC”) Tokens and Files. The username shown is the sandbox analyst's throwaway account. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 ![PowerShell Stealer Builder generating an encoded PowerShell payload](images/05-powershell-builder.jpg)
-*Figure 5: The PowerShell Stealer Builder produces a `powershell -encodedCommand` one-liner. Its instructions say the payload “will auto-install required dependencies”, which matches the pip-install behaviour seen in this infection. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
+*Figure 5: The PowerShell Stealer Builder produces a `powershell -encodedCommand` one-liner. Its instructions say the payload “will auto-install required dependencies”, which matches the pip-install behavior seen in this infection. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 ![FakeCaptcha Builder offering a Download HTML button](images/06-fakecaptcha-builder.jpg)
 *Figure 6: The FakeCaptcha Builder outputs a ClickFix lure page, and “each build is uniquely linked to your user ID for log tracking”. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
@@ -173,7 +173,7 @@ hxxps://github[.]com/nardixxx86/ledger-larp-wallet
 ### Hashes
 See the IOC tab of the [ANY.RUN report](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/) for the hashes of `Ledger Live.exe` and the dropped files.
 
-### Behavioural
+### Behavioral
 - `wscript.exe` spawning `python.exe` from `%APPDATA%\Google\python\`
 - `python.exe -c` with `requests.get(...)` and `exec(...)` on the command line
 - `pip install` run from a user-profile Python that isn't a normal install

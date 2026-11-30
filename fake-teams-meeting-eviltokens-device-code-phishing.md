@@ -95,7 +95,7 @@ The sandbox run starts from the `cutt[.]ly` link, so the exact delivery channel 
 
 The landing page sits on a throwaway Bunny CDN subdomain, `teammeeting7826371100.b-cdn[.]net`. It immediately re-renders itself from a `blob:` URL, so the address bar shows `blob:https://…` and the phishing HTML never sits at a fixed URL that scanners can fetch again later.
 
-The page uses Microsoft and Teams branding, says *"This meeting requires authentication. Complete the verification to continue."* and shows a fake meeting card for **"Proxima Group"**, organised by **"Charles Chen"** at 10:00am. Its only button is **"Get verification code"**.
+The page uses Microsoft and Teams branding, says *"This meeting requires authentication. Complete the verification to continue."* and shows a fake meeting card for **"Proxima Group"**, organized by **"Charles Chen"** at 10:00am. Its only button is **"Get verification code"**.
 
 ![Fake Microsoft Teams page reading "Sign in to join your meeting" with a "Proxima Group" meeting card and a "Get verification code" button](images/eviltokens-01-teams-lure.jpg)
 *Figure 1: The lure. A fake Teams "Sign in to join your meeting" page on `teammeeting7826371100.b-cdn[.]net`. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
@@ -124,7 +124,7 @@ After the code is entered, Microsoft shows the sign-in prompt. This screen gives
 
 > *You're signing in to **Microsoft Authentication Broker** on another device located in **Denmark**. If it's not you, close this page.*
 
-The "other device" is the attacker's backend. The client it requested tokens for is **Microsoft Authentication Broker**, a first-party Microsoft app. Attackers favour this client in device code phishing because its tokens can be used to go further than a single app, such as registering a device in the victim's tenant and obtaining longer-lived credentials. (Denmark is where Microsoft located the backend's request. The backend itself is hidden behind Cloudflare.)
+The "other device" is the attacker's backend. The client it requested tokens for is **Microsoft Authentication Broker**, a first-party Microsoft app. Attackers favor this client in device code phishing because its tokens can be used to go further than a single app, such as registering a device in the victim's tenant and obtaining longer-lived credentials. (Denmark is where Microsoft located the backend's request. The backend itself is hidden behind Cloudflare.)
 
 ![Real Microsoft sign-in page reading "You're signing in to Microsoft Authentication Broker on another device located in Denmark"](images/eviltokens-04-ms-signin.jpg)
 *Figure 4: Microsoft's genuine sign-in prompt. It names the client, Microsoft Authentication Broker, and says the requesting device is in Denmark. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
