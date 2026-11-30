@@ -151,14 +151,15 @@ Fifteen seconds after starting, the `install.exe` process wrote a 953 KB executa
 
 ---
 
-## Status (28 November 2026)
+## Status (rechecked 30 November 2026, 03:33 UTC)
 
 | Component | Status |
 |---|---|
-| Lure organisation `GTA-6-CyberLeek-Full-Build` | Removed by GitHub |
-| GitHub Pages redirectors `yiwvywwuxkaz/warrior` and `yiwvywwuxkaz/huang` | **Live**, still forwarding to `sh-mylike[.]com` |
-| `sh-mylike[.]com` | Resolves (2.26.172.85) |
-| `vibhe0[.]tattoo`, `buggergame[.]onl` | No DNS address returned |
+| Lure organisation `GTA-6-CyberLeek-Full-Build` | Removed by GitHub (returns "not found") |
+| Copy of the lure, `GTA-6-CyberLeek-Full-Build-Install` | Reported 2026-11-28; returns "not found" on 2026-11-30 |
+| GitHub Pages redirectors `yiwvywwuxkaz/warrior` and `yiwvywwuxkaz/huang` | **Live** (repositories online) |
+| `shanxisaide[.]com`, `sh-mylike[.]com` | Resolve (2.26.172[.]85) |
+| `vibhe0[.]tattoo`, `buggergame[.]onl` | Resolve again, behind Cloudflare (on 28 November no address was returned) |
 
 Removing the lure page does not break the chain. Any other lure that links to `shanxisaide[.]com` or directly to the Pages sites still leads to the download.
 

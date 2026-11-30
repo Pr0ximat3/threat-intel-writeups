@@ -8,7 +8,7 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 
 **TL;DR:** A GitHub repository called `ledger-larp-wallet` hosts a file named `Ledger Live.exe`, advertised as a "Ledger Live LARP wallet" that shows a fake crypto balance and fake transactions. Its README dresses it up as a harmless "Virtual Portfolio Manager" for practising with demo funds. Running it quietly installs a private copy of Python, downloads a second-stage script from `marsalek[.]cy`, and runs the **Pentagon** information stealer. Pentagon kills your browsers, steals saved credentials and session data, and watches the clipboard. The same server also hosts a control panel that builds **ClickFix** (fake CAPTCHA) and PowerShell lures, so expect this operation to show up through other channels too.
 
-> 🔴 **Still live (as of 2026-11-26).** The repository was created on 2026-01-03 and has been up for almost 11 months, with 34 stars and 9 forks. All 9 forks also host `Ledger Live.exe` (listed under [Delivery](#delivery)), so the file will keep circulating even if the original is taken down.
+> 🟠 **Original removed, forks still live (checked 2026-11-30).** The repository was created on 2026-01-03 and was online for almost 11 months, with 34 stars and 9 forks. On 2026-11-26 GitHub Trust & Safety replied to our report that it had found Terms of Service violations and "taken appropriate action"; `immemtary/ledger-larp-wallet` and the fork `commend25/ledger-larp-wallet` now return "not found". The other 8 forks (listed under [Delivery](#delivery)) still host `Ledger Live.exe` as of 2026-11-30 03:33 UTC.
 
 > ⚠️ **Never download Ledger Live, or anything that claims to "fake" a Ledger balance, from GitHub, ads, or links in DMs.** The only legitimate source of Ledger Live is **ledger.com**.
 
@@ -19,7 +19,7 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 | | |
 |---|---|
 | **Lure** | `Ledger Live.exe`, a "Ledger Live LARP wallet" (fake balance tool) hosted at `github[.]com/immemtary/ledger-larp-wallet` |
-| **Status** | Still live as of 2026-11-26 (created 2026-01-03; 34 stars, 9 forks, all of which also host the EXE) |
+| **Status** | Original repository removed after a GitHub report (GitHub reply 2026-11-26); 8 of 9 forks still host the EXE (checked 2026-11-30) |
 | **Malware family** | Pentagon, as identified by ANY.RUN (Python-based stealer) |
 | **Loader** | Packed Windows EXE → VBScript → bundled Python + pip |
 | **C2** | `marsalek[.]cy` (185.178.208[.]168, DDoS-Guard) |
@@ -65,7 +65,7 @@ wscript.exe %TEMP%\r.vbs  →  python %TEMP%\svc.py      ← Pentagon stealer
 ### 1. Delivery: a "LARP wallet" on GitHub
 The repository borrows the name of Ledger Live, the desktop app for Ledger hardware wallets, but sells something different. Its description is stuffed with the phrase *"ledger live larp wallet … fake ledger balance, transactions"*, repeated over and over to rank in search. It targets people looking for a tool that shows a fake crypto balance, whether to show off or to back up a scam. The README calls it a "Virtual Portfolio Manager", a "risk-free demo environment" in which you "configure your virtual crypto amounts". That lowers the guard of anyone who stops to wonder whether it's safe.
 
-Alongside `Ledger Live.exe` the repository contains other files (`LedgersLive.dll`, `Ledgers.pdb`, language folders). It was created on 2026-01-03 and is **still online as of 2026-11-26**, with 34 stars and 9 forks. All 9 forks also carry `Ledger Live.exe` (a tenth fork has since disappeared), and most were created within days of the original. The executable is **unsigned**: Windows shows an *“Unknown Publisher”* warning, and the user has to click **Run**. Network detections fired for *“EXE downloaded from GitHub”* and *“Packed Executable Download”*.
+Alongside `Ledger Live.exe` the repository contains other files (`LedgersLive.dll`, `Ledgers.pdb`, language folders). It was created on 2026-01-03 and was online until at least 2026-11-26, with 34 stars and 9 forks; by 2026-11-30 it returned "not found". All 9 forks also carry `Ledger Live.exe` (a tenth fork has since disappeared), and most were created within days of the original. The executable is **unsigned**: Windows shows an *“Unknown Publisher”* warning, and the user has to click **Run**. Network detections fired for *“EXE downloaded from GitHub”* and *“Packed Executable Download”*.
 
 Attackers like GitHub because it is trusted and repositories can be recreated in minutes.
 
@@ -147,7 +147,7 @@ hxxps://github[.]com/immemtary/ledger-larp-wallet
 hxxps://github[.]com/immemtary/ledger-larp-wallet/blob/main/Ledger%20Live.exe
 ```
 
-Forks that also host `Ledger Live.exe` (checked 2026-11-26):
+Forks that hosted `Ledger Live.exe` on 2026-11-26 (`commend25` returned "not found" on 2026-11-30; the other 8 still host the file):
 ```
 hxxps://github[.]com/aysehattay31-coder/ledger-larp-wallet
 hxxps://github[.]com/lolaancarass-alt/ledger-larp-wallet
