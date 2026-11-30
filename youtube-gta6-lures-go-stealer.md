@@ -219,7 +219,7 @@ The common patterns across these videos:
 | `buggergame[.]onl` | online, default "Welcome to nginx!" page | [ANY.RUN 1560865e](https://app.any.run/tasks/1560865e-821b-43dc-a005-b64849a6ddba) |
 | SwissTransfer `01a226ce-…` (`setup_port.exe`) | online, "Expires in 1 day" | [ANY.RUN 5e0f1c45](https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5) |
 | MediaFire `CosmoLoader.zip` | online | MediaFire API |
-| `xhardhempus[.]net/hazermenu/` | Cloudflare now shows a "Warning: Suspected Phishing" interstitial before the page | [ANY.RUN daaf5422](https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb) |
+| `xhardhempus[.]net/hazermenu/` | Cloudflare showed a "Warning: Suspected Phishing" interstitial before the page; on 30 November at 03:09 UTC Hostinger replied to our report that "the listed service(s) have been suspended" (not re-checked since) | [ANY.RUN daaf5422](https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb) |
 
 ![Cloudflare "Suspected Phishing" warning on xhardhempus[.]net/hazermenu/](images/youtube-gta6-16-cloudflare-phishing-warning.jpg)
 *`xhardhempus[.]net/hazermenu/` on 30 November at 00:48 UTC: Cloudflare shows "Warning: Suspected Phishing — This website has been reported for potential phishing."*
