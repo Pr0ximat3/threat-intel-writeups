@@ -239,14 +239,15 @@ The common patterns across these videos:
 
 | Campaign | Item | Status | How checked |
 |---|---|---|---|
-| A–D | YouTube videos `L-Pi0LHQ_Zo`, `YfKKWJr_3Cw`, `GwB42G_a0xk`, `oc8EXSeQGtY`, `c8W-gOMo1ig`, `WakU12zg0Bo` | online | YouTube oEmbed |
+| A–D | YouTube videos `L-Pi0LHQ_Zo`, `YfKKWJr_3Cw`, `GwB42G_a0xk`, `c8W-gOMo1ig`, `WakU12zg0Bo` | online | YouTube oEmbed |
+| C | YouTube video `oc8EXSeQGtY` ("GTA 6 PC Download now \| ACTUALLY WORKS") | removed — reported "Spam or misleading"; on November 30 the watch page showed "This video has been removed" and oEmbed returned 404 (15:08 UTC); YouTube report history shows "Removed" | YouTube oEmbed / report history |
 | E | YouTube channel `@desertv103` | online, still named "GTA 6 Mod Menu" | channel page title |
 | A | `sites.google[.]com/view/neoncoree/` | online, "MONO" page with DOWNLOAD SOFTWARE | [ANY.RUN 56afb293](https://app.any.run/tasks/56afb293-42c0-4763-9b16-040169f34685) |
 | A | `github[.]com/SparkGoldsmith/czxczx` | online; release assets unchanged since 21:47 UTC (`Mono.zip` `f957ecca…`, 13 downloads) | GitHub API |
 | A | `nole07[.]tattoo` | Cloudflare error 521 (origin down) at 00:43:57 UTC, as at 23:09 UTC | [ANY.RUN 734a2095](https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf) |
 | A | `buggergame[.]onl` | online, default "Welcome to nginx!" page | [ANY.RUN 1560865e](https://app.any.run/tasks/1560865e-821b-43dc-a005-b64849a6ddba) |
 | C | SwissTransfer `01a226ce-…` (`setup_port.exe`) | online, "Expires in 1 day" | [ANY.RUN 5e0f1c45](https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5) |
-| B | MediaFire `CosmoLoader.zip` | online | MediaFire API |
+| B | MediaFire `CosmoLoader.zip` (folder `cosmohack2026`) | reported to MediaFire; on November 30 at 14:18 UTC MediaFire replied (request #1221644) that it "reviewed and processed" the report and "took the necessary measures to ensure that the reported content is appropriately flagged." At 15:08 UTC the file page showed a MediaFire malware advisory ("PROCEED WITH CAUTION" / "Download at Your Own Risk", file "detected as malicious") and the folder page listed "No files found." | MediaFire file/folder page |
 | D | `xhardhempus[.]net/hazermenu/` | Cloudflare showed a "Warning: Suspected Phishing" interstitial before the page; on November 30 at 03:09 UTC Hostinger replied to our report that "the listed service(s) have been suspended" (not re-checked since) | [ANY.RUN daaf5422](https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb) |
 
 ![Campaign D: Cloudflare "Suspected Phishing" warning on xhardhempus[.]net/hazermenu/](images/youtube-gta6/d-akinori-hazermenu/d-03-cloudflare-phishing-warning.jpg)
