@@ -1,9 +1,31 @@
 # Threat Intel Write-ups
 
-Malware and phishing campaign analyses based on public ANY.RUN sandbox runs.
+Independent threat-intelligence research into malware and phishing campaigns that abuse
+trusted platforms — GitHub, YouTube, file hosts, and fake "download" and "verify you are
+human" pages — to deliver infostealers, loaders, and credential-phishing flows.
 
-- [Fake "Ledger Live" on GitHub drops the Pentagon Python stealer](fake-ledger-live-pentagon-stealer.md) (published November 26, 2026)
-- [Fake Teams meeting page runs a Microsoft 365 device code phishing flow (EvilTokens)](fake-teams-meeting-eviltokens-device-code-phishing.md) (published November 26, 2026)
-- [Fake "GTA 6 Full Build" on GitHub ships a stealer-detected DLL beside a legitimate program](gta6-github-lure-go-stealer.md) (published November 27, 2026)
-- [Fake Cloudflare "Verify You Are Human" ClickFix page delivers ArechClient2](lambardianviews-clickfix-arechclient2.md) (published November 28, 2026)
-- [YouTube "GTA 6 PC download" videos lead to a Go stealer that contacts the same server as an earlier GitHub lure](youtube-gta6-lures-go-stealer.md) (published November 29, 2026)
+Each write-up traces a campaign from the initial lure to the payload, backed by public
+[ANY.RUN](https://any.run) sandbox runs and passive open-source intelligence, and ends
+with defanged indicators of compromise.
+
+**Author:** Independent researcher ([github.com/Pr0ximat3](https://github.com/Pr0ximat3)) · research conducted on the side.
+
+## Write-ups
+
+| Published | Write-up | Focus |
+|---|---|---|
+| Nov 29, 2026 | [YouTube "GTA 6 PC download" videos lead to a Go stealer](youtube-gta6-lures-go-stealer.md) | Five YouTube lure campaigns funneling to a Go infostealer; one payload contacts the same server as an earlier GitHub lure |
+| Nov 28, 2026 | [Fake Cloudflare "Verify You Are Human" ClickFix page delivers ArechClient2](lambardianviews-clickfix-arechclient2.md) | ClickFix social engineering: a fake human-check page tricks the victim into running a command that pulls ArechClient2 |
+| Nov 27, 2026 | [Fake "GTA 6 Full Build" on GitHub ships a stealer-detected DLL](gta6-github-lure-go-stealer.md) | A GitHub release hides a malicious DLL alongside a legitimate program |
+| Nov 26, 2026 | [Fake Teams meeting page runs a Microsoft 365 device-code phishing flow (EvilTokens)](fake-teams-meeting-eviltokens-device-code-phishing.md) | OAuth device-code phishing against Microsoft 365 via a spoofed Teams meeting page |
+| Nov 26, 2026 | [Fake "Ledger Live" on GitHub drops the Pentagon Python stealer](fake-ledger-live-pentagon-stealer.md) | A crypto-wallet lure on GitHub delivering a Python stealer, with the fork network used to spread it |
+
+## Tools and techniques
+
+Dynamic sandbox analysis (ANY.RUN) · multi-engine triage (VirusTotal) · infrastructure
+pivoting and enrichment (urlscan.io, Shodan, crt.sh, passive DNS) · GitHub / file-host
+API collection · infection-chain reconstruction · IOC extraction · coordinated abuse
+reporting and takedown tracking.
+
+> These write-ups are for defensive and educational purposes. Indicators are defanged and
+> point to already-public malicious activity.
