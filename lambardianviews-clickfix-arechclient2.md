@@ -68,7 +68,7 @@ lambardianviews[.]com/                      page imitating Cloudflare "verify yo
 > 2. In the verification window, press **Ctrl + V**.
 > 3. Press **Enter** on your keyboard to finish.
 
-![ANY.RUN: the fake Cloudflare "Additional verification required" ClickFix page on lambardianviews.com](images/lambardianviews-01-clickfix-lure.png)
+![ANY.RUN: the fake Cloudflare "Additional verification required" ClickFix page on lambardianviews.com](images/lambardianviews-01-clickfix-lure.jpg)
 *Figure 1: The ClickFix lure. The page has already copied a PowerShell command to the clipboard; the "Verification prompt" field shows it as "Cloudflare security check (Ray ID: 949b32c259dd18b0)". Win+R opens the Run box, Ctrl+V pastes the command, Enter runs it.*
 
 ANY.RUN's network threat log flags the page with **"ET MALWARE Observed ClickFix Powershell Delivery Page Inbound"**.
