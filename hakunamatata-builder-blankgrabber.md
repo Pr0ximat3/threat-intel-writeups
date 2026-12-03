@@ -66,26 +66,26 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 ## Infection chain
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 30, "rankSpacing": 45}}}%%
+%%{init: {"flowchart": {"wrappingWidth": 220, "nodeSpacing": 20, "rankSpacing": 30}}}%%
 flowchart LR
-    A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
-    subgraph S1["Dropped by the wrapper"]
+    A["<b>HakunaMatataBuilder.exe</b><br/>.NET wrapper"]
+    subgraph S1["Dropped to %TEMP%"]
         direction TB
-        B["<b>%TEMP%\explorer.exe</b><br/>decoy: builder window<br/>(HAKUNAMATATA YARA)"]
-        C["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"]
+        B["<b>explorer.exe</b><br/>decoy builder window"]
+        C["<b>svchost.exe</b><br/>BlankGrabber"]
     end
     subgraph S2["Stealer actions"]
         direction TB
-        D["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"]
-        E["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"]
+        D["<b>Defender tampering</b><br/>exclusion, protections off,<br/>definitions removed"]
+        E["<b>Collection</b><br/>system info, Wi-Fi,<br/>clipboard, screenshots,<br/>19 images"]
     end
-    subgraph S3["Packing and network"]
+    subgraph S3["Pack + send"]
         direction TB
-        F["<b>rar.exe -hp1234</b><br/>password-protected archive"]
-        G["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"]
+        F["<b>rar.exe -hp1234</b><br/>archive"]
+        G["<b>ip-api[.]com</b><br/>then <b>discord[.]com</b>"]
     end
-    A -->|drops + runs| B
-    A -->|drops + runs| C
+    A --> B
+    A --> C
     C --> D
     D --> E
     E --> F
