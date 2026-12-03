@@ -6,7 +6,18 @@ tags: [malware, stealer, blankgrabber, hakunamatata, ransomware-builder, trojani
 
 # No Honor Among Thieves: a "Free" HakunaMatata Ransomware Builder Infects Its User with BlankGrabber (Published December 2, 2026)
 
-**TL;DR:** A file named `HakunaMatataBuilder.exe` presents itself as the **HakunaMatata ransomware builder**. Running it in a sandbox opens a "Hakuna Matata Ransomware Builder 2.3" window. Behind that window it also drops the **BlankGrabber** information stealer into `%TEMP%` as `svchost.exe`, **switches off Microsoft Defender protections and resets its malware definitions**, then collects system details, saved Wi-Fi profiles, the clipboard, screenshots and the user's documents, packs them into a password-protected archive and contacts **Discord**. The person who runs the "builder" is the one infected.
+![Family](https://img.shields.io/badge/family-BlankGrabber-b91c1c) ![Type](https://img.shields.io/badge/type-infostealer-c2410c) ![Lure](https://img.shields.io/badge/lure-fake%20ransomware%20builder-6d28d9) ![Verdict](https://img.shields.io/badge/ANY.RUN-malicious-b91c1c) ![Triage](https://img.shields.io/badge/Triage-10%2F10-b91c1c) ![Published](https://img.shields.io/badge/published-2026--12--02-1f6feb)
+
+> [!IMPORTANT]
+> **Key findings**
+> - `HakunaMatataBuilder.exe` opens a working-looking **"Hakuna Matata Ransomware Builder 2.3"** window while it drops the **BlankGrabber** stealer as `%TEMP%\svchost.exe`.
+> - About three seconds in, the stealer adds a Defender exclusion for itself, switches off Defender protections and **resets Defender's malware definitions**.
+> - It collects system details, Wi-Fi profiles, the clipboard, screenshots and the user's images, packs them with the password **`1234`** and contacts **Discord**.
+> - Detection: **52/70** on VirusTotal for the wrapper, **10/10** on Triage, BlankGrabber YARA and network-rule hits on ANY.RUN.
+
+**Contents:** [Summary](#summary) · [Timeline](#timeline) · [Infection chain](#infection-chain) · [What we could not confirm](#what-we-could-not-confirm) · [Indicators of Compromise](#indicators-of-compromise) · [Detection ideas](#detection-ideas) · [Sources](#sources)
+
+**TL;DR:** A file named `HakunaMatataBuilder.exe` presents itself as the **HakunaMatata ransomware builder**. Running it in a sandbox opens a "Hakuna Matata Ransomware Builder 2.3" window. Behind that window it also drops the **BlankGrabber** information stealer into `%TEMP%` as `svchost.exe`, **switches off Microsoft Defender protections and resets its malware definitions**, then collects system details, saved Wi-Fi profiles, the clipboard, screenshots and the user's image files, packs them into a password-protected archive and contacts **Discord**. The person who runs the "builder" is the one infected.
 
 ---
 
@@ -24,10 +35,21 @@ tags: [malware, stealer, blankgrabber, hakunamatata, ransomware-builder, trojani
 | **Sandbox reports** | [ANY.RUN task 05a337b4](https://app.any.run/tasks/05a337b4-6443-4274-9cb5-af8c3055693c/) (Windows 10 x64, 2026-11-26) · [Triage 261127-gkhgzayw4q](https://tria.ge/261127-gkhgzayw4q) (overall 10/10; per-VM scores 8, 10, 10, 10; 2026-11-27) |
 
 ![VirusTotal: HakunaMatataBuilder.exe (payload.exe), 52 of 70 vendors, label trojan.msil/dffz](images/hakunamatata-blankgrabber/05-vt-wrapper-52of70.png)
-*The wrapper on VirusTotal (December 2, 2026): 52 of 70 vendors.*
+*Figure 1: The wrapper on VirusTotal (December 2, 2026): 52 of 70 vendors.*
 
 ![Triage overview for HakunaMatataBuilder.exe: score 10 of 10, tags BLANKGRABBER, STEALER, DEFENSE_EVASION, CREDENTIAL_ACCESS](images/hakunamatata-blankgrabber/08-triage-overview-10of10.png)
-*Triage: overall 10/10, tagged BlankGrabber.*
+*Figure 2: Triage: overall 10/10, tagged BlankGrabber.*
+
+---
+
+## Timeline
+
+| Date (UTC) | Event |
+|---|---|
+| Nov 26, 2026 23:52 | `HakunaMatataBuilder.exe` analyzed in a public ANY.RUN run (submitted by someone else) |
+| Nov 27, 2026 05:51 | Same file analyzed on Triage across four Windows VMs (submitted by someone else) |
+| Dec 2, 2026 | Evidence captured from both sandboxes; VirusTotal lookups for all three files |
+| Dec 2, 2026 | Write-up published |
 
 ---
 
@@ -43,34 +65,36 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 
 ## Infection chain
 
+```mermaid
+flowchart TD
+    A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
+    A -->|drops + runs| B["<b>%TEMP%\explorer.exe</b><br/>decoy: builder window<br/>(HAKUNAMATATA YARA)"]
+    A -->|drops + runs| C["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"]
+    C --> D["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"]
+    D --> E["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"]
+    E --> F["<b>rar.exe -hp1234</b><br/>password-protected archive"]
+    F --> G["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"]
+    classDef wrapper fill:#1f2937,stroke:#9ca3af,color:#f9fafb
+    classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    class A wrapper
+    class B decoy
+    class C,D,E,F,G mal
 ```
-HakunaMatataBuilder.exe   (.NET wrapper, PDB: ...\AssemblyClonerTool\payload\...\payload.pdb)
- ├─ drops + runs  %TEMP%\explorer.exe        → decoy (HAKUNAMATATA YARA match)
- └─ drops + runs  %TEMP%\svchost.exe         → BlankGrabber (PyInstaller)
-      └─ %TEMP%\svchost.exe (child)          → unpacks Python runtime to %TEMP%\_MEI####\
-           ├─ powershell Add-MpPreference -ExclusionPath '%TEMP%\svchost.exe'
-           ├─ powershell Set-MpPreference -DisableRealtimeMonitoring $true ...
-           ├─ MpCmdRun.exe -RemoveDefinitions -All
-           ├─ tasklist /FO LIST, WMIC ... AntivirusProduct, systeminfo, tree /A /F
-           ├─ netsh wlan show profile                     (saved Wi-Fi networks)
-           ├─ powershell Get-Clipboard                    (clipboard)
-           ├─ powershell -EncodedCommand ...              (screenshot of every monitor)
-           ├─ copies Desktop/Pictures/Downloads files → %TEMP%\<invisible-name folder>\
-           ├─ rar.exe a -r -hp"1234"                      (password-protected archive)
-           └─ ip-api.com → discord.com
-```
+
+*Chain as recorded in the ANY.RUN run. Blue: decoy. Red: BlankGrabber activity.*
 
 ### 1. The lure: a builder that seems to work
 
 In the ANY.RUN recording, running `HakunaMatataBuilder.exe` opens a "Hakuna Matata Ransomware Builder 2.3" window with an extension list, build options and a ransom-note editor ("What happened? … How to recover files").
 
 ![ANY.RUN: the "Hakuna Matata Ransomware Builder 2.3" window shown after HakunaMatataBuilder.exe ran, with extension list, ransom-note text and BUILD LOCKER button](images/hakunamatata-blankgrabber/01-anyrun-decoy-builder-window.jpg)
-*The window the person running the file sees (native sandbox frame).*
+*Figure 3: The window the person running the file sees (native sandbox frame).*
 
 The wrapper writes `%TEMP%\explorer.exe` (357 KB) and starts it at the same moment as the stealer. ANY.RUN's HAKUNAMATATA YARA rule matched both the wrapper and this `explorer.exe`, and VirusTotal lists the same hash as `Hakuna Matata 2.3.exe` (45/68, label `trojan.msil/hakunamatata`). **No files were encrypted in either sandbox.**
 
 ![VirusTotal: the decoy explorer.exe, listed as Hakuna Matata 2.3.exe, 45 of 68 vendors, label trojan.msil/hakunamatata](images/hakunamatata-blankgrabber/07-vt-decoy-hakunamatata-45of68.png)
-*The decoy on VirusTotal.*
+*Figure 4: The decoy on VirusTotal.*
 
 The wrapper itself is a small 32-bit .NET program (original file name `payload.exe`). Its debug path is `C:\Users\Administrator\Downloads\AssemblyClonerTool\payload\obj\Debug\payload.pdb`.
 
@@ -86,10 +110,10 @@ The file is a PyInstaller bundle. It unpacks a full Python 3.10 runtime into `%T
 ANY.RUN's BLANKSTEALER YARA rule, its network rule (`STEALER [ANY.RUN] BlankGrabber (SkochGrabber) Generic External IP Check`) and Triage all identify the family as BlankGrabber. On VirusTotal this file scores 44/70 (label `trojan.znyonm/python`); its last analysis there was about four months ago, under the name `waitfor.exe`.
 
 ![ANY.RUN process tree: HakunaMatataBuilder.exe starting a chain of svchost.exe processes tagged blankgrabber, which start cmd and powershell processes](images/hakunamatata-blankgrabber/02-anyrun-process-tree.png)
-*The process tree: the wrapper starts `svchost.exe` (tagged blankgrabber), which relaunches itself and then runs the Defender commands.*
+*Figure 5: The process tree: the wrapper starts `svchost.exe` (tagged blankgrabber), which relaunches itself and then runs the Defender commands.*
 
 ![VirusTotal: the dropped svchost.exe, 44 of 70 vendors, label trojan.znyonm/python](images/hakunamatata-blankgrabber/06-vt-blankgrabber-svchost-44of70.png)
-*The BlankGrabber payload on VirusTotal.*
+*Figure 6: The BlankGrabber payload on VirusTotal.*
 
 ### 3. Switching off Microsoft Defender
 
@@ -106,7 +130,7 @@ About three seconds after start, before it copies any files, the stealer runs th
 ```
 
 ![ANY.RUN process details for the three Defender commands: Add-MpPreference exclusion, Set-MpPreference disabling protections, MpCmdRun RemoveDefinitions](images/hakunamatata-blankgrabber/03-anyrun-defender-tampering.png)
-*The three Defender commands in ANY.RUN's process details.*
+*Figure 7: The three Defender commands in ANY.RUN's process details.*
 
 These add an exclusion for the stealer, switch off real-time, script, download (IOAV) and network-attack (IPS) protection, stop reporting and sample submission to Microsoft, and reset Defender's definitions (ANY.RUN: "Resets Windows Defender malware definitions to the base version"). In the sandbox the stealer ran at high integrity after a UAC consent prompt.
 
@@ -128,7 +152,7 @@ The stealer then runs these collection steps:
 **The staging folder has no visible name.** In the ANY.RUN run its name was made only of whitespace and invisible Unicode characters (U+2007, U+200F right-to-left mark, U+2009, U+2001, U+200B zero-width space, U+00A0, U+2008). Copied files went to `%TEMP%\<invisible>\Common Files\Desktop\`, `…\Pictures\` and `…\Downloads\`.
 
 ![ANY.RUN file modifications: svchost.exe writing images into Temp\<blank-named folder>\Common Files\Desktop and Pictures](images/hakunamatata-blankgrabber/09-anyrun-staged-user-files.png)
-*The stealer copying the sandbox user's images into the blank-named staging folder (19 files in total).*
+*Figure 8: The stealer copying the sandbox user's images into the blank-named staging folder (19 files in total).*
 
 ### 5. Sending it to Discord
 
@@ -141,15 +165,16 @@ rar.exe a -r -hp"1234" "%TEMP%\9aIrB.zip" *
 The stealer then looks up the machine's public IP via `ip-api[.]com` and contacts `discord[.]com` (DNS and TLS SNI), which ANY.RUN reports as "Attempting to use instant messaging service". The Discord webhook URL was not visible in either sandbox's public data, so it is not listed here.
 
 ![ANY.RUN network threats: BlankGrabber external IP check rule, ip-api.com lookup and discord.com DNS and TLS SNI from svchost.exe](images/hakunamatata-blankgrabber/04-anyrun-network-threats-blankgrabber-discord.png)
-*Network detections in the ANY.RUN run.*
+*Figure 9: Network detections in the ANY.RUN run.*
 
 ---
 
 ## What we could not confirm
 
-- **How the file is distributed.** Both sandbox runs are public submissions by others (ANY.RUN, November 26; Triage, November 27); neither shows where the file came from.
-- **The Discord webhook.** It was not visible in either sandbox's public data.
-- **What exactly was sent.** The sandbox shows the archive being created and Discord being contacted, not the upload contents.
+> [!NOTE]
+> - **How the file is distributed.** Both sandbox runs are public submissions by others (ANY.RUN, November 26; Triage, November 27); neither shows where the file came from.
+> - **The Discord webhook.** It was not visible in either sandbox's public data.
+> - **What exactly was sent.** The sandbox shows the archive being created and Discord being contacted, not the upload contents.
 
 ---
 
@@ -188,7 +213,8 @@ Wrapper SHA-1: `8625e2330c8cbba743cb28edb497b3cfcbba75b2` · imphash: `f34d5f2d4
 
 ## Detection ideas
 
-### Defender tampering (Microsoft Defender for Endpoint / KQL)
+<details>
+<summary><b>Defender tampering (Microsoft Defender for Endpoint / KQL)</b></summary>
 
 ```kql
 DeviceProcessEvents
@@ -200,7 +226,10 @@ DeviceProcessEvents
           InitiatingProcessFileName, InitiatingProcessFolderPath
 ```
 
-### Windows process names running from the wrong place
+</details>
+
+<details>
+<summary><b>Windows process names running from the wrong place</b></summary>
 
 ```kql
 DeviceProcessEvents
@@ -211,7 +240,10 @@ DeviceProcessEvents
           InitiatingProcessFileName
 ```
 
-### Sigma-style: stealer survey burst from a Temp process
+</details>
+
+<details>
+<summary><b>Sigma-style: stealer survey burst from a Temp process</b></summary>
 
 ```yaml
 title: Stealer-style discovery from process in user Temp
@@ -229,9 +261,14 @@ detection:
 level: high
 ```
 
-### Network
+</details>
+
+<details>
+<summary><b>Network</b></summary>
 
 Alert when a process running from `%TEMP%` or `%APPDATA%` contacts `ip-api[.]com` and then `discord[.]com` within a minute or so. On corporate networks, Discord webhook traffic from anything other than the Discord client is worth a look.
+
+</details>
 
 ---
 
