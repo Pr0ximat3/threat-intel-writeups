@@ -6,9 +6,21 @@ tags: [stealer, golang, youtube, google-sites, github, gta6, malware-distributio
 
 # YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure (Published November 29, 2026)
 
+![type](https://img.shields.io/badge/type-stealer%20(ANY.RUN)-c2410c) ![lure](https://img.shields.io/badge/lure-YouTube%20GTA%206%20videos-6d28d9) ![audience](https://img.shields.io/badge/audience-gamers-4b5563) ![campaigns](https://img.shields.io/badge/campaigns-5%20(A%20to%20E)-4b5563) ![published](https://img.shields.io/badge/published-2026--11--29-1f6feb)
+
+> [!IMPORTANT]
+> **Key findings**
+> - A YouTube search for "GTA 6 PC download" and "GTA 6 mod menu" turned up five lures (**A to E**), each from a different channel.
+> - Campaign A: a pinned comment links a **Google Sites** page and an archive password; the page leads to a **GitHub release** holding `Mono.zip` and `HOUIDz.exe`, which ANY.RUN classifies as a **stealer**.
+> - `HOUIDz.exe` accessed Chrome's history, autofill and cookie files, sent about **540 KB** to `nole07[.]tattoo` and contacted `buggergame[.]onl`, the same domain contacted by the GTA 6 GitHub lure's payload.
+> - Other lures lead to a password-protected MediaFire archive, a SwissTransfer executable ANY.RUN tags `loader`, `stealc` and `stealer`, and a "HAZER MENU" sign-in page ANY.RUN flags as phishing.
+
+**Contents:** [Campaigns in this write-up](#campaigns-in-this-write-up) · [Campaign A: Phantaso → "MONO" → HOUIDz.exe](#campaign-a-phantaso--mono--houidzexe) · [Campaigns B to E: other lures found in the same search](#campaigns-b-to-e-other-lures-found-in-the-same-search) · [Status (rechecked 2026-11-30, 00:42–00:49 UTC)](#status-rechecked-2026-11-30-00420049-utc) · [Indicators of compromise](#indicators-of-compromise) · [Sources](#sources)
+
 **TL;DR:** A YouTube search for "GTA 6 PC download" and "GTA 6 mod menu" returns several videos that link to downloads. The clearest chain starts with a video whose pinned comment links a Google Sites page and gives an archive password. The page passes the visitor to a GitHub release holding `Mono.zip`. Inside is `HOUIDz.exe`, a Go program that **ANY.RUN classifies as a stealer**. In the sandbox it accessed Chrome's history, autofill and cookie files (ANY.RUN flags "possible stealing from browsers"), zipped a browser-extension folder, and sent about 540 KB to `nole07[.]tattoo`. It also contacted `buggergame[.]onl`, **the same domain contacted by the payload of the "GTA 6 Full Build" GitHub lure** covered in an earlier write-up. Other videos in the same search lead to a password-protected 115 MB archive on MediaFire, an executable on SwissTransfer that ANY.RUN tags `loader`, `stealc` and `stealer`, and a sign-in page titled "HAZER MENU – VIP INJECTOR" that ANY.RUN flags as phishing.
 
-> ⚠️ **There is no PC release of GTA 6.** A "PC download", "installer" or "port" of it cannot be the real game.
+> [!CAUTION]
+> **There is no PC release of GTA 6.** A "PC download", "installer" or "port" of it cannot be the real game.
 
 ---
 
@@ -48,8 +60,40 @@ Campaign A is analyzed in full first; campaigns B to E follow.
 ### A. Infection chain
 
 
-![Campaign A: Infection chain with file hashes: YouTube lure to Go stealer](images/youtube-gta6/a-phantaso-mono/a-00-infection-chain.svg)
-*Campaign A: Infection chain with file hashes. `Mono.zip` is password-protected (`0926`), so antivirus cannot scan it in transit.*
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
+flowchart TB
+    subgraph LU["Lure"]
+        direction TB
+        L1["<b>YouTube video</b><br/>Phantaso (@ardaltunel), GTA 6 PC Download"]
+        L2["<b>Pinned comment</b><br/>sites[.]google[.]com/view/neoncoree/<br/>#quot;Password: 0926#quot;"]
+        L3["<b>#quot;MONO#quot; Google Sites page</b><br/>DOWNLOAD SOFTWARE"]
+        L4["<b>google.com/url</b><br/>Google redirect wrapper"]
+        L5["<b>GitHub release</b><br/>SparkGoldsmith/czxczx, Mono.zip<br/>2.5 MB, password 0926"]
+        L1 --> L2 --> L3 --> L4 --> L5
+    end
+    subgraph P["Payload: HOUIDz.exe"]
+        direction TB
+        P1["<b>Setuuup\HOUIDz.exe</b><br/>Go program, ANY.RUN: stealer"]
+        P2["<b>Browser data</b><br/>Chrome History, Web Data, Cookies;<br/>Chrome window closes"]
+        P3["<b>%TEMP% extension-folder zip</b>"]
+        P4["<b>POST nole07[.]tattoo</b><br/>17 requests, about 540 KB out"]
+        P5["<b>POST buggergame[.]onl</b><br/>also contacted by the GTA 6<br/>GitHub lure payload"]
+        P1 --> P2 --> P3 --> P4
+        P1 --> P5
+    end
+    L5 --> P1
+    class L1,L2,L3,L5 lure
+    class L4 legit
+    class P1,P2,P3,P4,P5 mal
+    classDef lure fill:#4c1d95,stroke:#c4b5fd,color:#f5f3ff
+    classDef legit fill:#374151,stroke:#9ca3af,color:#f9fafb
+    classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef unk fill:#111827,stroke:#6b7280,color:#d1d5db,stroke-dasharray:5 5
+```
+
+*Campaign A chain as recorded in the ANY.RUN runs. `Mono.zip` is password-protected (`0926`), so antivirus cannot scan it in transit. Purple: lure. Grey: legitimate file or service. Blue: what the user sees. Red: malicious activity.*
 
 <details>
 <summary>Text version of the chain</summary>

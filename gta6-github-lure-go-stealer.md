@@ -6,9 +6,21 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 
 # Fake "GTA 6 Full Build" on GitHub Ships a Stealer-Detected DLL Beside a Legitimate Program (Published November 27, 2026)
 
+![family](https://img.shields.io/badge/family-not%20named-4b5563) ![type](https://img.shields.io/badge/type-stealer--detected%20DLL-c2410c) ![lure](https://img.shields.io/badge/lure-fake%20GTA%206%20build%20on%20GitHub-6d28d9) ![audience](https://img.shields.io/badge/audience-gamers-4b5563) ![ANY.RUN](https://img.shields.io/badge/ANY.RUN-malicious-b91c1c) ![published](https://img.shields.io/badge/published-2026--11--27-1f6feb)
+
+> [!IMPORTANT]
+> **Key findings**
+> - A GitHub organization page advertising a 209 GB **"GTA 6 CyberLeek Full Build"** sends visitors through three redirects, one a GitHub Pages site, to a ZIP file.
+> - The ZIP holds a legitimate copy of **PotterDraw** renamed `install.exe` (0/68) and `d3dx9_26.dll`, a Go DLL that **38 of 67** engines detect, several as a stealer.
+> - The `install.exe` process accessed the browser's cookie, autofill and history files and uploaded **656 KB** to `vibhe0[.]tattoo`.
+> - It dropped a second executable that runs from the **Startup folder**.
+
+**Contents:** [Summary](#summary) · [Infection chain](#infection-chain) · [Status (rechecked November 30, 2026, 03:33 UTC)](#status-rechecked-november-30-2026-0333-utc) · [Indicators of Compromise](#indicators-of-compromise) · [Sources](#sources)
+
 **TL;DR:** A GitHub organization page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modeling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. The DLL is a Go file that 38 of 67 antivirus engines detect, several of them as a stealer; no specific family is named. In the sandbox, the `install.exe` process accessed the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that is run from the Startup folder.
 
-> ⚠️ **There is no PC download of GTA 6.** Any "full build", "installer" or "launcher" for it is malware or a scam.
+> [!CAUTION]
+> **There is no PC download of GTA 6.** Any "full build", "installer" or "launcher" for it is malware or a scam.
 
 > **Campaign:** GitHub organization "GTA 6 CyberLeek Full Build" (images in `images/gta6-github-cyberleek/`). This is a separate campaign from the YouTube lures (campaigns A to E) in [YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer](youtube-gta6-lures-go-stealer.md); that write-up compares the two in its section A7.
 
@@ -33,8 +45,48 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 ## Infection chain
 
 
-![GitHub CyberLeek campaign: Infection chain with file hashes: GitHub lure to DLL side-loading](images/gta6-github-cyberleek/cyberleek-00-infection-chain.svg)
-*GitHub CyberLeek campaign: Infection chain with file hashes. `install.exe` is legitimate PotterDraw (shown in gray) and should not be blocked by hash alone.*
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
+flowchart TB
+    subgraph LU["Lure"]
+        direction TB
+        L1["<b>github.com/GTA-6-CyberLeek-Full-Build</b><br/>organization README: 209 GB full build,<br/>DOWNLOAD INSTALL.EXE badge"]
+        L2["<b>shanxisaide[.]com/s/file</b><br/>redirector"]
+        L3["<b>yiwvywwuxkaz.github[.]io/warrior/</b><br/>#quot;Package Setup#quot; on GitHub Pages"]
+        L4["<b>sh-mylike[.]com/kl/Warrior-Pearl</b><br/>download"]
+        L5["<b>app-V521GGC0.zip</b><br/>138 MB unpacked"]
+        L1 --> L2 --> L3 --> L4 --> L5
+    end
+    subgraph G["Legitimate program"]
+        direction TB
+        G1["<b>install.exe</b><br/>PotterDraw 1.0.8.0, VirusTotal 0/68"]
+        G2["<b>PotterDraw window</b><br/>shown to the user"]
+        G1 --> G2
+    end
+    subgraph M["Placed beside it"]
+        direction TB
+        M1["<b>d3dx9_26.dll</b><br/>Go DLL, VirusTotal 38/67"]
+        M2["<b>install.exe process</b><br/>accesses browser cookies,<br/>autofill and history"]
+        M3["<b>Uploads</b><br/>656 KB to vibhe0[.]tattoo<br/>4 KB to buggergame[.]onl"]
+        M4["<b>RNyZi8Ng5asPa9DPaim9s.exe</b><br/>run from the Startup folder"]
+        M1 --> M2 --> M3
+        M2 --> M4
+    end
+    L5 --> G1
+    L5 --> M1
+    class L1,L3,L4,L5 lure
+    class L2 lure
+    class G1 legit
+    class G2 decoy
+    class M1,M2,M3,M4 mal
+    classDef lure fill:#4c1d95,stroke:#c4b5fd,color:#f5f3ff
+    classDef legit fill:#374151,stroke:#9ca3af,color:#f9fafb
+    classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef unk fill:#111827,stroke:#6b7280,color:#d1d5db,stroke-dasharray:5 5
+```
+
+*Infection chain as recorded in the ANY.RUN run. `install.exe` is legitimate PotterDraw and should not be blocked by hash alone; file hashes are in the IOC section. Purple: lure. Grey: legitimate file or service. Blue: what the user sees. Red: malicious activity.*
 
 <details>
 <summary>Text version of the chain</summary>

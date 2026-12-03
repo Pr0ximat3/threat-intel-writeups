@@ -6,9 +6,21 @@ tags: [phishing, device-code, oauth, microsoft-365, entra-id, teams, eviltokens,
 
 # Fake Teams Meeting Page Runs a Microsoft 365 Device Code Phishing Flow (EvilTokens) (Published November 26, 2026)
 
+![kit](https://img.shields.io/badge/kit-EvilTokens%20(ANY.RUN)-b91c1c) ![type](https://img.shields.io/badge/type-device%20code%20phishing-c2410c) ![lure](https://img.shields.io/badge/lure-fake%20Teams%20meeting-6d28d9) ![target](https://img.shields.io/badge/target-Microsoft%20365-4b5563) ![published](https://img.shields.io/badge/published-2026--11--26-1f6feb)
+
+> [!IMPORTANT]
+> **Key findings**
+> - A link through `cutt[.]ly` and Google's own `share.google` shortener lands on a fake **Microsoft Teams "Sign in to join your meeting"** page on Bunny CDN.
+> - The page's backend requests a real Microsoft device code, shows it as a "verification code" and opens the genuine `microsoft.com/devicelogin` page.
+> - Entering the code and signing in approves the attacker's session, not a meeting. The victim completes MFA on the attacker's behalf.
+> - No malware file is involved. ANY.RUN attributes the kit to **EvilTokens**.
+
+**Contents:** [Summary](#summary) · [How device code phishing works](#how-device-code-phishing-works) · [Attack chain](#attack-chain) · [What the attacker gets](#what-the-attacker-gets) · [Indicators of Compromise](#indicators-of-compromise) · [Detection ideas](#detection-ideas) · [Sources](#sources)
+
 **TL;DR:** A link that passes through `cutt[.]ly` and Google's own `share.google` shortener lands on a fake **Microsoft Teams "Sign in to join your meeting"** page hosted on Bunny CDN. The page hands the victim a "verification code" and opens the **real** `microsoft.com/devicelogin` page. When the victim types the code and signs in, they are not joining a meeting. They are approving a sign-in for the attacker's own session, and Microsoft gives the attacker valid tokens for the victim's Microsoft 365 account. No password is typed into a fake site, every Microsoft page involved is genuine, and **MFA does not stop it**, because the victim completes MFA on the attacker's behalf. ANY.RUN attributes the kit to **EvilTokens**.
 
-> ⚠️ **Joining a Teams meeting never requires you to enter a code at `microsoft.com/devicelogin`.** If a meeting link asks you to, close it.
+> [!CAUTION]
+> **Joining a Teams meeting never requires you to enter a code at `microsoft.com/devicelogin`.** If a meeting link asks you to, close it.
 
 ---
 
@@ -57,8 +69,47 @@ Because the victim really is on `login.microsoftonline.com`, every usual piece o
 ## Attack chain
 
 
-![Attack chain: shorteners to the fake Teams page, the EvilTokens backend and the real Microsoft device login](images/fake-teams-meeting-eviltokens-device-code-phishing-chain.svg)
-*Attack chain: two shorteners lead to the fake Teams page, the EvilTokens backend requests a real device code, and the victim enters it at Microsoft's genuine sign-in page. No malware file is involved, so there are no file hashes.*
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
+flowchart TB
+    subgraph LU["Lure"]
+        direction TB
+        L1["<b>cutt[.]ly/XyDdxvYU</b><br/>URL shortener"]
+        L2["<b>share[.]google</b><br/>Google's share-link shortener"]
+        L3["<b>teammeeting7826371100.b-cdn[.]net</b><br/>fake Teams page on Bunny CDN"]
+        L1 -->|301| L2 -->|302| L3
+    end
+    subgraph V["What the victim sees"]
+        direction TB
+        V1["<b>#quot;Sign in to join your meeting#quot;</b><br/>Proxima Group, Get verification code"]
+        V2["<b>#quot;Your verification code#quot;</b><br/>Copy code, Join meeting"]
+        V3["<b>microsoft.com/devicelogin</b><br/>genuine Microsoft page"]
+        V4["<b>Microsoft sign-in</b><br/>#quot;Microsoft Authentication Broker#quot;"]
+        V5["<b>Fake #quot;Sign-in approved#quot;</b><br/>screen on the kit page"]
+        V1 --> V2 --> V3 --> V4 --> V5
+    end
+    subgraph B["Behind the page: EvilTokens backend"]
+        direction TB
+        B1["<b>status.hci-marketingchain[.]net</b><br/>POST /device/start: device code issued"]
+        B2["<b>GET /device/status/744958</b><br/>polled every few hundred ms"]
+        B3["<b>If the sign-in completes</b><br/>Microsoft issues tokens to the<br/>device that requested the code"]
+        B1 --> B2 --> B3
+    end
+    L3 --> V1
+    L3 --> B1
+    class L1,L2 legit
+    class L3 lure
+    class V1,V2,V5 decoy
+    class V3,V4 legit
+    class B1,B2,B3 mal
+    classDef lure fill:#4c1d95,stroke:#c4b5fd,color:#f5f3ff
+    classDef legit fill:#374151,stroke:#9ca3af,color:#f9fafb
+    classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef unk fill:#111827,stroke:#6b7280,color:#d1d5db,stroke-dasharray:5 5
+```
+
+*Attack chain as recorded in the ANY.RUN run. No malware file is involved, so there are no file hashes. Purple: lure. Grey: legitimate file or service. Blue: what the user sees. Red: malicious activity.*
 
 <details>
 <summary>Text version of the chain</summary>
@@ -197,7 +248,8 @@ All indicators are from the ANY.RUN run on 2026-11-26. Domains are defanged.
 
 ## Detection ideas
 
-### Entra ID sign-in logs (Microsoft Sentinel / KQL)
+<details>
+<summary><b>Entra ID sign-in logs (Microsoft Sentinel / KQL)</b></summary>
 
 Look for device code sign-ins, which most users never legitimately perform:
 
@@ -223,7 +275,10 @@ SigninLogs
 
 After a hit, check `AuditLogs` for new device registrations (`Register device`, `Add registered owner to device`) and new inbox rules for the same user.
 
-### Web proxy / DNS (Sigma-style)
+</details>
+
+<details>
+<summary><b>Web proxy / DNS (Sigma-style)</b></summary>
 
 ```yaml
 title: EvilTokens Device Code Phishing Backend Requests
@@ -254,6 +309,8 @@ level: medium
 ```
 
 A broader hunting idea: a user visits a non-Microsoft page and then `microsoft.com/devicelogin` within a minute or two. Legitimate device code use almost never starts from a link on a random website.
+
+</details>
 
 ---
 

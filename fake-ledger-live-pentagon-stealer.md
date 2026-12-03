@@ -6,11 +6,24 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 
 # Fake “Ledger Live” on GitHub Drops the Pentagon Python Stealer (Published November 26, 2026)
 
+![family](https://img.shields.io/badge/family-Pentagon%20(ANY.RUN)-b91c1c) ![type](https://img.shields.io/badge/type-infostealer-c2410c) ![lure](https://img.shields.io/badge/lure-fake%20Ledger%20Live%20on%20GitHub-6d28d9) ![audience](https://img.shields.io/badge/audience-crypto%20users-4b5563) ![published](https://img.shields.io/badge/published-2026--11--26-1f6feb)
+
+> [!IMPORTANT]
+> **Key findings**
+> - A GitHub repository, `ledger-larp-wallet`, offered `Ledger Live.exe` as a "LARP wallet" that shows a fake crypto balance. GitHub removed the original after our report; 8 of its 9 forks still hosted the file on November 30.
+> - Running it installs a private copy of Python, fetches a second stage from `marsalek[.]cy` and runs the **Pentagon** stealer (ANY.RUN's identification).
+> - The stealer kills about 20 browsers and posts to `marsalek[.]cy` (`/create_log`, `/log_data`).
+> - The same server hosts a panel with **ClickFix**, PowerShell and EXE stealer builders.
+
+**Contents:** [Summary](#summary) · [Infection chain](#infection-chain) · [The C2 is also a malware builder panel](#the-c2-is-also-a-malware-builder-panel) · [Indicators of Compromise](#indicators-of-compromise) · [Detection ideas](#detection-ideas) · [Sources](#sources)
+
 **TL;DR:** A GitHub repository called `ledger-larp-wallet` hosts a file named `Ledger Live.exe`, advertised as a "Ledger Live LARP wallet" that shows a fake crypto balance and fake transactions. Its README dresses it up as a harmless "Virtual Portfolio Manager" for practicing with demo funds. Running it quietly installs a private copy of Python, downloads a second-stage script from `marsalek[.]cy`, and runs the **Pentagon** information stealer. Pentagon kills your browsers, steals saved credentials and session data, and watches the clipboard. The same server also hosts a control panel that builds **ClickFix** (fake CAPTCHA) and PowerShell lures, so expect this operation to show up through other channels too.
 
-> 🟠 **Original removed, forks still live (checked 2026-11-30).** The repository was created on 2026-01-03 and was online for almost 11 months, with 34 stars and 9 forks. On 2026-11-26 GitHub Trust & Safety replied to our report that it had found Terms of Service violations and "taken appropriate action"; `immemtary/ledger-larp-wallet` and the fork `commend25/ledger-larp-wallet` now return "not found". The other 8 forks (listed under [Delivery](#delivery)) still host `Ledger Live.exe` as of 2026-11-30 03:33 UTC.
+> [!WARNING]
+> **Original removed, forks still live (checked 2026-11-30).** The repository was created on 2026-01-03 and was online for almost 11 months, with 34 stars and 9 forks. On 2026-11-26 GitHub Trust & Safety replied to our report that it had found Terms of Service violations and "taken appropriate action"; `immemtary/ledger-larp-wallet` and the fork `commend25/ledger-larp-wallet` now return "not found". The other 8 forks (listed under [Delivery](#delivery)) still host `Ledger Live.exe` as of 2026-11-30 03:33 UTC.
 
-> ⚠️ **Never download Ledger Live, or anything that claims to "fake" a Ledger balance, from GitHub, ads, or links in DMs.** The only legitimate source of Ledger Live is **ledger.com**.
+> [!CAUTION]
+> **Never download Ledger Live, or anything that claims to "fake" a Ledger balance, from GitHub, ads, or links in DMs.** The only legitimate source of Ledger Live is **ledger.com**.
 
 ---
 
@@ -31,8 +44,43 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 ## Infection chain
 
 
-![Infection chain: fake Ledger Live to the Pentagon stealer](images/fake-ledger-live-pentagon-stealer-chain.svg)
-*Infection chain: the fake Ledger Live.exe installs a hidden Python, fetches the second stage from `marsalek[.]cy` and runs the Pentagon stealer. Hashes for these files are in the IOC tab of the ANY.RUN report.*
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
+flowchart TB
+    subgraph LU["Lure"]
+        direction TB
+        L1["<b>github[.]com/immemtary/ledger-larp-wallet</b><br/>#quot;Ledger Live LARP wallet#quot;, README:<br/>#quot;Virtual Portfolio Manager#quot;, 34 stars, 9 forks"]
+        L2["<b>Ledger Live.exe</b><br/>about 2 MB, packed, unsigned"]
+        L1 -->|user downloads| L2
+    end
+    subgraph LO["Loader"]
+        direction TB
+        P1["<b>Private Python install</b><br/>%APPDATA%\Google\python"]
+        P2["<b>wscript.exe r.vbs</b><br/>get-pip, pip install cryptography,<br/>fernet, requests"]
+        P3["<b>Second stage</b><br/>fetched from marsalek[.]cy/paste<br/>and executed in memory"]
+        P1 --> P2 --> P3
+    end
+    subgraph PA["Pentagon stealer"]
+        direction TB
+        S1["<b>%TEMP%\svc.py</b><br/>run via wscript.exe r.vbs"]
+        S2["<b>taskkill /F</b><br/>about 20 browsers"]
+        S3["<b>POST marsalek[.]cy</b><br/>/create_log, /log_data, /logging/errors"]
+        S1 --> S2 --> S3
+    end
+    C["<b>marsalek[.]cy</b> also hosts a panel<br/>ClickFix, PowerShell and EXE builders"]
+    L2 --> P1
+    P3 --> S1
+    S3 -.- C
+    class L1,L2 lure
+    class P1,P2,P3,S1,S2,S3,C mal
+    classDef lure fill:#4c1d95,stroke:#c4b5fd,color:#f5f3ff
+    classDef legit fill:#374151,stroke:#9ca3af,color:#f9fafb
+    classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef unk fill:#111827,stroke:#6b7280,color:#d1d5db,stroke-dasharray:5 5
+```
+
+*Infection chain as recorded in the ANY.RUN run. Hashes are in the IOC tab of the ANY.RUN report. Purple: lure. Grey: legitimate file or service. Blue: what the user sees. Red: malicious activity.*
 
 <details>
 <summary>Text version of the chain</summary>
@@ -184,6 +232,9 @@ See the IOC tab of the [ANY.RUN report](https://app.any.run/tasks/f733c933-82b9-
 
 ## Detection ideas
 
+<details>
+<summary><b>Show detection rules</b></summary>
+
 **Sigma-style logic (process creation):**
 ```yaml
 title: Python Loader Launched by WScript from Fake Google Folder
@@ -217,6 +268,8 @@ level: medium
 ```
 
 **Network:** block and alert on `marsalek[.]cy` and `185.178.208[.]168`. Hunt for `python-requests` user agents in outbound HTTPS from workstations.
+
+</details>
 
 ---
 

@@ -6,9 +6,21 @@ tags: [clickfix, arechclient2, sectoprat, rat, stealer, autoit, dll-sideloading,
 
 # Fake Cloudflare "Verify You Are Human" ClickFix Page Delivers ArechClient2 (Published November 28, 2026)
 
+![family](https://img.shields.io/badge/family-ArechClient2%20%2F%20SectopRAT-b91c1c) ![type](https://img.shields.io/badge/type-RAT%20+%20stealer-c2410c) ![lure](https://img.shields.io/badge/lure-ClickFix%20fake%20Cloudflare%20check-6d28d9) ![ANY.RUN](https://img.shields.io/badge/ANY.RUN-malicious-b91c1c) ![published](https://img.shields.io/badge/published-2026--11--28-1f6feb)
+
+> [!IMPORTANT]
+> **Key findings**
+> - A page on `lambardianviews[.]com` imitates a **Cloudflare "verify you are human"** check, copies a PowerShell command to the clipboard and asks for **Win+R, Ctrl+V, Enter**.
+> - The command runs a script that pulls an MSI, which drops a renamed copy of the legitimate **AutoIt3** interpreter (`Pave046.exe`) and a malicious AutoIt script.
+> - ANY.RUN identifies the payload as **ArechClient2 (SectopRAT)**. It opens a hidden headless Chrome and connects to `185.121.233[.]13:443`.
+> - Persistence: `DepartManager.vbs` and `.bat` in the Startup folder. None of the dropped files is on VirusTotal.
+
+**Contents:** [Summary](#summary) · [Infection chain](#infection-chain) · [Status (November 28, 2026)](#status-november-28-2026) · [Indicators of Compromise](#indicators-of-compromise) · [Detection ideas](#detection-ideas) · [Sources](#sources)
+
 **TL;DR:** A web page on `lambardianviews[.]com` imitates a Cloudflare "verify you are human" check and tells the visitor to press **Win+R, Ctrl+V, Enter**. The page has already copied a PowerShell command to the clipboard; the text shown for it is "Cloudflare security check (Ray ID: …)". Running it downloads and executes a one-line script that pulls an MSI, which drops a renamed copy of the legitimate **AutoIt3** interpreter and runs a malicious AutoIt script. ANY.RUN identifies the final payload as **ArechClient2** (also known as SectopRAT), a remote-access trojan and stealer, which opens a hidden headless Chrome and connects to a hard-coded C2 at `185.121.233[.]13`. The delivery domain and the C2 were both live during the November 27, 2026, run, and none of the dropped files is on VirusTotal.
 
-> ⚠️ **No real Cloudflare, Google or Windows check ever asks you to press Win+R and paste something.** That is always malware (a "ClickFix" lure).
+> [!CAUTION]
+> **No real Cloudflare, Google or Windows check ever asks you to press Win+R and paste something.** That is always malware (a "ClickFix" lure).
 
 ---
 
@@ -31,8 +43,47 @@ tags: [clickfix, arechclient2, sectoprat, rat, stealer, autoit, dll-sideloading,
 ## Infection chain
 
 
-![Infection chain with file hashes: ClickFix lure to ArechClient2](images/lambardianviews-clickfix-arechclient2-chain.svg)
-*Infection chain with file hashes. `Pave046.exe` is the legitimate AutoIt3 interpreter (shown in gray); don't block it by hash. The malicious logic is the `DepartManager.dat` script it runs, shown as its own step.*
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
+flowchart TB
+    subgraph LU["Lure"]
+        direction TB
+        L1["<b>lambardianviews[.]com</b><br/>fake Cloudflare #quot;Additional<br/>verification required#quot; page"]
+        L2["<b>Clipboard</b><br/>PowerShell command shown as<br/>#quot;Cloudflare security check (Ray ID)#quot;"]
+        L3["<b>Victim presses</b><br/>Win+R, Ctrl+V, Enter"]
+        L1 --> L2 --> L3
+    end
+    subgraph D["Download and install"]
+        direction TB
+        D1["<b>GET lambardianviews[.]com/s</b><br/>first-stage PowerShell, run with IEX"]
+        D2["<b>GET /p1</b><br/>patch.msi, 1 MB"]
+        D3["<b>msiexec /i patch.msi /qn</b><br/>%LOCALAPPDATA%\Rookie_Hover"]
+        D1 --> D2 --> D3
+    end
+    subgraph P["Loader and payload"]
+        direction TB
+        P1["<b>Pave046.exe</b><br/>legitimate AutoIt3, VirusTotal 1/68"]
+        P2["<b>DepartManager.dat</b><br/>malicious AutoIt script"]
+        P3["<b>ArechClient2</b><br/>chrome.exe --headless --no-sandbox"]
+        P4["<b>C2 185.121.233[.]13:443</b><br/>direct IP, no DNS"]
+        P5["<b>Startup folder</b><br/>DepartManager.vbs / .bat"]
+        P1 -->|runs| P2 --> P3 --> P4
+        P2 --> P5
+    end
+    L3 --> D1
+    D3 --> P1
+    class L1,L2 lure
+    class L3 decoy
+    class D1,D2,D3,P2,P3,P4,P5 mal
+    class P1 legit
+    classDef lure fill:#4c1d95,stroke:#c4b5fd,color:#f5f3ff
+    classDef legit fill:#374151,stroke:#9ca3af,color:#f9fafb
+    classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef unk fill:#111827,stroke:#6b7280,color:#d1d5db,stroke-dasharray:5 5
+```
+
+*Infection chain as recorded in the ANY.RUN run. `Pave046.exe` is the legitimate AutoIt3 interpreter; don't block it by hash. File hashes are in the IOC section. Purple: lure. Grey: legitimate file or service. Blue: what the user sees. Red: malicious activity.*
 
 <details>
 <summary>Text version of the chain</summary>
@@ -194,7 +245,8 @@ The domain was registered on **November 6, 2026** (NiceNIC, Cloudflare nameserve
 
 ## Detection ideas
 
-### ClickFix: PowerShell with a COM XMLHTTP download + IEX (KQL)
+<details>
+<summary><b>ClickFix: PowerShell with a COM XMLHTTP download + IEX (KQL)</b></summary>
 
 ```kql
 DeviceProcessEvents
@@ -206,7 +258,10 @@ DeviceProcessEvents
 | project Timestamp, DeviceName, InitiatingProcessFileName, ProcessCommandLine
 ```
 
-### AutoIt3 running from a per-campaign folder in LocalAppData
+</details>
+
+<details>
+<summary><b>AutoIt3 running from a per-campaign folder in LocalAppData</b></summary>
 
 ```kql
 DeviceProcessEvents
@@ -217,7 +272,10 @@ DeviceProcessEvents
 | project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine
 ```
 
-### msiexec silent-installing an MSI from the Temp folder
+</details>
+
+<details>
+<summary><b>msiexec silent-installing an MSI from the Temp folder</b></summary>
 
 ```kql
 DeviceProcessEvents
@@ -227,7 +285,10 @@ DeviceProcessEvents
 | project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName
 ```
 
-### Headless Chrome with a Temp user-data-dir (ArechClient2 hidden browser)
+</details>
+
+<details>
+<summary><b>Headless Chrome with a Temp user-data-dir (ArechClient2 hidden browser)</b></summary>
 
 ```kql
 DeviceProcessEvents
@@ -239,7 +300,10 @@ DeviceProcessEvents
 | project Timestamp, DeviceName, InitiatingProcessFileName, ProcessCommandLine
 ```
 
-### Startup-folder persistence (.vbs/.bat)
+</details>
+
+<details>
+<summary><b>Startup-folder persistence (.vbs/.bat)</b></summary>
 
 ```kql
 DeviceFileEvents
@@ -250,9 +314,14 @@ DeviceFileEvents
 | project Timestamp, DeviceName, FileName, FolderPath, InitiatingProcessFileName
 ```
 
-### DNS and web proxy
+</details>
+
+<details>
+<summary><b>DNS and web proxy</b></summary>
 
 Alert on and block `lambardianviews[.]com`. Alert on any direct connection to `185.121.233[.]13`.
+
+</details>
 
 ---
 

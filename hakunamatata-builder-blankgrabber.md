@@ -68,6 +68,8 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
 flowchart TB
+    U["<b>Delivery</b><br/>not observed: both sandbox runs<br/>are public submissions by others"]
+    U -.-> A
     A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
     subgraph L1["What the user sees"]
         direction TB
@@ -90,12 +92,14 @@ flowchart TB
     classDef wrapper fill:#1f2937,stroke:#9ca3af,color:#f9fafb
     classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
     classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef unk fill:#111827,stroke:#6b7280,color:#d1d5db,stroke-dasharray:5 5
+    class U unk
     class A wrapper
     class B,B2,B3 decoy
     class C,D,E,F,G mal
 ```
 
-*Chain as recorded in the ANY.RUN run. Blue: decoy. Red: BlankGrabber activity.*
+*Chain as recorded in the ANY.RUN run. Dashed: not observed. Grey: wrapper. Blue: what the user sees. Red: BlankGrabber activity.*
 
 ### 1. The lure: a builder that seems to work
 
