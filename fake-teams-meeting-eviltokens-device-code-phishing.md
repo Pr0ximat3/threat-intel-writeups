@@ -46,6 +46,28 @@ The device code flow exists so that devices without a proper keyboard or browser
 EvilTokens simply puts the attacker in the role of "the device":
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 30}}}%%
+flowchart TB
+    S1["<b>1. Attacker's backend</b> asks Microsoft for a sign-in code"]
+    S2["<b>2. Fake Teams page</b> shows that code to the victim<br/>as a #quot;meeting verification code#quot;"]
+    S3["<b>3. Victim</b> enters the code on the real Microsoft page<br/>and signs in, including MFA"]
+    S4["<b>4. Microsoft</b> sends the login tokens to whoever asked for the code:<br/>the attacker's backend"]
+    S5["<b>5. Attacker</b> is now signed in as the victim<br/>mail, Teams, OneDrive, SharePoint"]
+    S1 --> S2 --> S3 --> S4 --> S5
+    classDef atk fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
+    classDef vic fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
+    classDef ms fill:#374151,stroke:#9ca3af,color:#f9fafb
+    class S1,S2,S5 atk
+    class S3 vic
+    class S4 ms
+```
+
+*Red: attacker. Blue: victim. Grey: Microsoft (genuine).*
+
+<details>
+<summary>Detailed request flow (as seen in the ANY.RUN run)</summary>
+
+```mermaid
 sequenceDiagram
     autonumber
     participant V as Victim's browser
@@ -77,6 +99,8 @@ sequenceDiagram
 ```
 
 *Steps 1–4 and 7–12 were recorded in the ANY.RUN run. Steps 5, 6, 13 and 15 happen server to server between the backend and Microsoft and cannot be seen from the sandbox; they follow from how the device code flow works. Step 14 was not performed in the sandbox (no account signed in). Red: attacker backend.*
+
+</details>
 
 <details>
 <summary>Text version</summary>
