@@ -12,14 +12,14 @@ with defanged indicators of compromise.
 
 ## Write-ups
 
-| Published | Write-up | Focus |
-|---|---|---|
-| Dec 2, 2026 | [A "free" HakunaMatata ransomware builder infects its user with BlankGrabber](hakunamatata-builder-blankgrabber.md) | A trojanized ransomware builder shows a HakunaMatata builder window while BlankGrabber disables Defender, collects data and contacts Discord |
-| Nov 29, 2026 | [YouTube "GTA 6 PC download" videos lead to a Go stealer](youtube-gta6-lures-go-stealer.md) | Five YouTube lure campaigns funneling to a Go infostealer; one payload contacts the same server as an earlier GitHub lure |
-| Nov 28, 2026 | [Fake Cloudflare "Verify You Are Human" ClickFix page delivers ArechClient2](lambardianviews-clickfix-arechclient2.md) | ClickFix social engineering: a fake human-check page tricks the victim into running a command that pulls ArechClient2 |
-| Nov 27, 2026 | [Fake "GTA 6 Full Build" on GitHub ships a stealer-detected DLL](gta6-github-lure-go-stealer.md) | A GitHub release hides a malicious DLL alongside a legitimate program |
-| Nov 26, 2026 | [Fake Teams meeting page runs a Microsoft 365 device-code phishing flow (EvilTokens)](fake-teams-meeting-eviltokens-device-code-phishing.md) | OAuth device-code phishing against Microsoft 365 via a spoofed Teams meeting page |
-| Nov 26, 2026 | [Fake "Ledger Live" on GitHub drops the Pentagon Python stealer](fake-ledger-live-pentagon-stealer.md) | A crypto-wallet lure on GitHub delivering a Python stealer, with the fork network used to spread it |
+| Published | Write-up | Malware family / type | Lure / audience | Focus |
+|---|---|---|---|---|
+| Dec 2, 2026 | [A "free" HakunaMatata ransomware builder infects its user with BlankGrabber](hakunamatata-builder-blankgrabber.md) | BlankGrabber (Python infostealer) | Ransomware-builder seekers (fake HakunaMatata builder) | A trojanized ransomware builder shows a HakunaMatata builder window while BlankGrabber disables Defender, collects data and contacts Discord |
+| Nov 29, 2026 | [YouTube "GTA 6 PC download" videos lead to a Go stealer](youtube-gta6-lures-go-stealer.md) | Go infostealer (no family named) | GTA 6 players (YouTube "PC download" videos) | Five YouTube lure campaigns funneling to a Go infostealer; one payload contacts the same server as an earlier GitHub lure |
+| Nov 28, 2026 | [Fake Cloudflare "Verify You Are Human" ClickFix page delivers ArechClient2](lambardianviews-clickfix-arechclient2.md) | ArechClient2 / SectopRAT (RAT and stealer) | Web visitors (fake Cloudflare human check, ClickFix) | ClickFix social engineering: a fake human-check page tricks the victim into running a command that pulls ArechClient2 |
+| Nov 27, 2026 | [Fake "GTA 6 Full Build" on GitHub ships a stealer-detected DLL](gta6-github-lure-go-stealer.md) | Go DLL detected as a stealer (no family named) | GTA 6 players (GitHub "Full Build" lure) | A GitHub release hides a malicious DLL alongside a legitimate program |
+| Nov 26, 2026 | [Fake Teams meeting page runs a Microsoft 365 device-code phishing flow (EvilTokens)](fake-teams-meeting-eviltokens-device-code-phishing.md) | EvilTokens (device-code phishing kit) | Microsoft 365 users (fake Teams meeting invite) | OAuth device-code phishing against Microsoft 365 via a spoofed Teams meeting page |
+| Nov 26, 2026 | [Fake "Ledger Live" on GitHub drops the Pentagon Python stealer](fake-ledger-live-pentagon-stealer.md) | Pentagon (Python infostealer) | Crypto-wallet users (fake Ledger Live on GitHub) | A crypto-wallet lure on GitHub delivering a Python stealer, with the fork network used to spread it |
 
 ## Tools and techniques
 
