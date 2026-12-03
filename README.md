@@ -14,6 +14,7 @@ with defanged indicators of compromise.
 
 | Published | Write-up | Malware family / type | Lure / audience | Focus |
 |---|---|---|---|---|
+| Dec 3, 2026 | [YouTube "Rob Run cheat" video sideloads a payload vendors label MopsStealer](youtube-robrun-cheat-mopsstealer.md) | Payload labeled MopsStealer by Ikarus (trojan / stealer) | Gamers (YouTube "free undetected cheat" video) | A renamed Notepad++ updater sideloads a bundled libcurl.dll, adds Defender exclusions and drops a fake sihost.exe; MediaFire blocked the archive |
 | Dec 2, 2026 | [A "free" HakunaMatata ransomware builder infects its user with BlankGrabber](hakunamatata-builder-blankgrabber.md) | BlankGrabber (Python infostealer) | Ransomware-builder seekers (fake HakunaMatata builder) | A trojanized ransomware builder shows a HakunaMatata builder window while BlankGrabber disables Defender, collects data and contacts Discord |
 | Nov 29, 2026 | [YouTube "GTA 6 PC download" videos lead to a Go stealer](youtube-gta6-lures-go-stealer.md) | Go infostealer (no family named) | GTA 6 players (YouTube "PC download" videos) | Five YouTube lure campaigns funneling to a Go infostealer; one payload contacts the same server as an earlier GitHub lure |
 | Nov 28, 2026 | [Fake Cloudflare "Verify You Are Human" ClickFix page delivers ArechClient2](lambardianviews-clickfix-arechclient2.md) | ArechClient2 / SectopRAT (RAT and stealer) | Web visitors (fake Cloudflare human check, ClickFix) | ClickFix social engineering: a fake human-check page tricks the victim into running a command that pulls ArechClient2 |
