@@ -232,3 +232,22 @@ level: high
 ### Network
 
 Alert when a process running from `%TEMP%` or `%APPDATA%` contacts `ip-api[.]com` and then `discord[.]com` within a minute or so. On corporate networks, Discord webhook traffic from anything other than the Discord client is worth a look.
+
+---
+
+## Sources
+
+Credit to the public platforms whose data this write-up relies on:
+
+- **ANY.RUN**: sandbox run of `HakunaMatataBuilder.exe` (frames, process details, files, network threats)  
+  https://app.any.run/tasks/05a337b4-6443-4274-9cb5-af8c3055693c
+- **ANY.RUN text report**: behavior list, dropped-file hashes, YARA matches  
+  https://any.run/report/05a337b4-6443-4274-9cb5-af8c3055693c/summary/html
+- **Triage (Recorded Future)**: analysis on four Windows VMs, overall score 10/10  
+  https://tria.ge/261127-gkhgzayw4q
+- **VirusTotal**: wrapper `HakunaMatataBuilder.exe`, 52/70  
+  https://www.virustotal.com/gui/file/32c17652d98ae3781b562e3dabd5bf31d4722e1f574bb11b2aadb6a7b38dae22
+- **VirusTotal**: BlankGrabber payload `svchost.exe`, 44/70  
+  https://www.virustotal.com/gui/file/facba0d8115b74521167fcadef2d6ae108cf41bf0c410b141b1c1b232b57720a
+- **VirusTotal**: decoy `explorer.exe` ("Hakuna Matata 2.3.exe"), 45/68  
+  https://www.virustotal.com/gui/file/75d671aaef845011c6bb680b9ed4259b79711a57d6f35ded3577b321efa6cee4

@@ -197,3 +197,16 @@ Removing the lure page does not break the chain. Any other lure that links to `s
 - That process reading `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Network\Cookies`, `Web Data` and `History`
 - That process starting `chrome.exe`
 - A randomly named executable in `%TEMP%` that writes to the Startup folder
+
+---
+
+## Sources
+
+Credit to the public platforms whose data this write-up relies on:
+
+- **ANY.RUN**: sandbox run of the "GTA 6 Full Build" GitHub lure and download chain  
+  https://app.any.run/tasks/8b1af66c-f658-4c40-a083-f48488d83e86
+- **VirusTotal**: `d3dx9_26.dll`, 38/67 at publication (40/67 on December 2)  
+  https://www.virustotal.com/gui/file/a9011124354bae6560dfeedd67d661fd1f8aef82ba46c8140e8589b0eb6cb367
+- **VirusTotal**: `install.exe` (legitimate PotterDraw), 0/68  
+  https://www.virustotal.com/gui/file/496d1c75257ec33af07d2095084736d71837f5191615ca6b166ca12097e30863

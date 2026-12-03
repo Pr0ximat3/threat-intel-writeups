@@ -49,7 +49,7 @@ wscript.exe  %APPDATA%\Google\python\r.vbs   (runs several times)
         ├─ python -m pip install setuptools
         └─ python -m pip install cryptography fernet requests
         ▼
-python -c "exec(requests.get('https://marsalek.cy/paste?userid=5&is_exe=1').text ...)"
+python -c "exec(requests.get('hxxps://marsalek[.]cy/paste?userid=5&is_exe=1').text ...)"
         │  second stage is downloaded and executed in memory
         ▼
 cmd /c python %APPDATA%\python_setup.py
@@ -57,7 +57,7 @@ cmd /c python %APPDATA%\python_setup.py
 wscript.exe %TEMP%\r.vbs  →  python %TEMP%\svc.py      ← Pentagon stealer
         ├─ pip install pycryptodome pypiwin32 pywin32 requests psutil
         ├─ taskkill /F /IM <browser>.exe   (~20 browsers)
-        └─ POST https://marsalek.cy/create_log | /log_data | /logging/errors
+        └─ POST hxxps://marsalek[.]cy/create_log | /log_data | /logging/errors
 ```
 
 </details>
@@ -217,3 +217,12 @@ level: medium
 ```
 
 **Network:** block and alert on `marsalek[.]cy` and `185.178.208[.]168`. Hunt for `python-requests` user agents in outbound HTTPS from workstations.
+
+---
+
+## Sources
+
+Credit to the public platforms whose data this write-up relies on:
+
+- **ANY.RUN**: sandbox run of the fake Ledger Live installer (all figures, IOCs)  
+  https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362

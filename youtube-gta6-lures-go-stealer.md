@@ -298,8 +298,25 @@ The runtime DLLs were not checked against genuine Microsoft files; do not block 
 
 ---
 
-## References
+## Sources
 
-- ANY.RUN, this payload: https://app.any.run/tasks/c507c1ff-a58f-425a-ae6c-23bec3b4e346
-- ANY.RUN, earlier GitHub lure: https://app.any.run/tasks/8b1af66c-f658-4c40-a083-f48488d83e86/
-- ANY.RUN, `xhardhempus[.]net` phishing page: https://app.any.run/tasks/ff3079e3-46be-4c5b-91d5-27e8b3285826
+Credit to the public platforms whose data this write-up relies on:
+
+- **ANY.RUN**: the Go stealer payload (campaign A)  
+  https://app.any.run/tasks/c507c1ff-a58f-425a-ae6c-23bec3b4e346
+- **ANY.RUN**: earlier GitHub lure contacting the same server  
+  https://app.any.run/tasks/8b1af66c-f658-4c40-a083-f48488d83e86
+- **ANY.RUN**: campaign C, `setup_port.exe`  
+  https://app.any.run/tasks/40f629c2-ba13-4f17-a5ff-127107f68172
+- **ANY.RUN**: `xhardhempus[.]net` phishing page  
+  https://app.any.run/tasks/ff3079e3-46be-4c5b-91d5-27e8b3285826
+- **ANY.RUN**: status check, `sites.google[.]com/view/neoncoree/`  
+  https://app.any.run/tasks/56afb293-42c0-4763-9b16-040169f34685
+- **ANY.RUN**: status check, `nole07[.]tattoo`  
+  https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf
+- **ANY.RUN**: status check, `buggergame[.]onl`  
+  https://app.any.run/tasks/1560865e-821b-43dc-a005-b64849a6ddba
+- **ANY.RUN**: status check, SwissTransfer `setup_port.exe`  
+  https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5
+- **ANY.RUN**: status check after the abuse report  
+  https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb

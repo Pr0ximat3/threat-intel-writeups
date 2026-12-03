@@ -254,3 +254,12 @@ level: medium
 ```
 
 A broader hunting idea: a user visits a non-Microsoft page and then `microsoft.com/devicelogin` within a minute or two. Legitimate device code use almost never starts from a link on a random website.
+
+---
+
+## Sources
+
+Credit to the public platforms whose data this write-up relies on:
+
+- **ANY.RUN**: sandbox run of the fake Teams meeting page and device-code flow (all figures)  
+  https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb

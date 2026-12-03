@@ -253,3 +253,16 @@ DeviceFileEvents
 ### DNS and web proxy
 
 Alert on and block `lambardianviews[.]com`. Alert on any direct connection to `185.121.233[.]13`.
+
+---
+
+## Sources
+
+Credit to the public platforms whose data this write-up relies on:
+
+- **ANY.RUN**: sandbox run of the lambardianviews ClickFix page and the ArechClient2 chain  
+  https://app.any.run/tasks/6d6b001d-784b-4c0f-8a36-110238174820
+- **VirusTotal**: `Pave046.exe` (legitimate AutoIt3 interpreter), 1/68 at publication (1/69 on December 2)  
+  https://www.virustotal.com/gui/file/5d69a932a077fee044b193c28e84564143f5c7e51079ab48e88fef74ab0b77b7
+- **VirusTotal**: C2 IP address, 0/92  
+  https://www.virustotal.com/gui/ip-address/185.121.233.13
