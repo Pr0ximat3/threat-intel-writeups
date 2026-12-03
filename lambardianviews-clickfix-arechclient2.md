@@ -48,25 +48,25 @@ tags: [clickfix, arechclient2, sectoprat, rat, stealer, autoit, dll-sideloading,
 flowchart TB
     subgraph LU["Lure"]
         direction TB
-        L1["<b>lambardianviews[.]com</b><br/>fake Cloudflare #quot;Additional<br/>verification required#quot; page"]
-        L2["<b>Clipboard</b><br/>PowerShell command shown as<br/>#quot;Cloudflare security check (Ray ID)#quot;"]
-        L3["<b>Victim presses</b><br/>Win+R, Ctrl+V, Enter"]
+        L1(["<b>lambardianviews[.]com</b><br/>fake Cloudflare #quot;Additional<br/>verification required#quot; page"])
+        L2(["<b>Clipboard</b><br/>PowerShell command shown as<br/>#quot;Cloudflare security check (Ray ID)#quot;"])
+        L3(["<b>Victim presses</b><br/>Win+R, Ctrl+V, Enter"])
         L1 --> L2 --> L3
     end
     subgraph D["Download and install"]
         direction TB
-        D1["<b>GET lambardianviews[.]com/s</b><br/>first-stage PowerShell, run with IEX"]
-        D2["<b>GET /p1</b><br/>patch.msi, 1 MB"]
-        D3["<b>msiexec /i patch.msi /qn</b><br/>%LOCALAPPDATA%\Rookie_Hover"]
+        D1(["<b>GET lambardianviews[.]com/s</b><br/>first-stage PowerShell, run with IEX"])
+        D2(["<b>GET /p1</b><br/>patch.msi, 1 MB"])
+        D3(["<b>msiexec /i patch.msi /qn</b><br/>%LOCALAPPDATA%\Rookie_Hover"])
         D1 --> D2 --> D3
     end
     subgraph P["Loader and payload"]
         direction TB
-        P1["<b>Pave046.exe</b><br/>legitimate AutoIt3, VirusTotal 1/68"]
-        P2["<b>DepartManager.dat</b><br/>malicious AutoIt script"]
-        P3["<b>ArechClient2</b><br/>chrome.exe --headless --no-sandbox"]
-        P4["<b>C2 185.121.233[.]13:443</b><br/>direct IP, no DNS"]
-        P5["<b>Startup folder</b><br/>DepartManager.vbs / .bat"]
+        P1(["<b>Pave046.exe</b><br/>legitimate AutoIt3, VirusTotal 1/68"])
+        P2(["<b>DepartManager.dat</b><br/>malicious AutoIt script"])
+        P3(["<b>ArechClient2</b><br/>chrome.exe --headless --no-sandbox"])
+        P4(["<b>C2 185.121.233[.]13:443</b><br/>direct IP, no DNS"])
+        P5(["<b>Startup folder</b><br/>DepartManager.vbs / .bat"])
         P1 -->|runs| P2 --> P3 --> P4
         P2 --> P5
     end

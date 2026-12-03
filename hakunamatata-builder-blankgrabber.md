@@ -68,23 +68,23 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
 flowchart TB
-    U["<b>Delivery</b><br/>not observed: both sandbox runs<br/>are public submissions by others"]
+    U(["<b>Delivery</b><br/>not observed: both sandbox runs<br/>are public submissions by others"])
     U -.-> A
-    A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
+    A(["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"])
     subgraph L1["What the user sees"]
         direction TB
-        B["<b>%TEMP%\explorer.exe</b><br/>decoy (HAKUNAMATATA YARA)"]
-        B2["<b>Hakuna Matata Ransomware Builder 2.3</b><br/>extension list, build options,<br/>ransom-note editor"]
-        B3["No files encrypted<br/>in either sandbox"]
+        B(["<b>%TEMP%\explorer.exe</b><br/>decoy (HAKUNAMATATA YARA)"])
+        B2(["<b>Hakuna Matata Ransomware Builder 2.3</b><br/>extension list, build options,<br/>ransom-note editor"])
+        B3(["No files encrypted<br/>in either sandbox"])
         B --> B2 --> B3
     end
     subgraph L2["Behind the window: BlankGrabber"]
         direction TB
-        C["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"]
-        D["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"]
-        E["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"]
-        F["<b>rar.exe -hp1234</b><br/>password-protected archive"]
-        G["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"]
+        C(["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"])
+        D(["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"])
+        E(["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"])
+        F(["<b>rar.exe -hp1234</b><br/>password-protected archive"])
+        G(["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"])
         C --> D --> E --> F --> G
     end
     A -->|drops + runs| B

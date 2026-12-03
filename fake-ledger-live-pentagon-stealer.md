@@ -49,25 +49,25 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 flowchart TB
     subgraph LU["Lure"]
         direction TB
-        L1["<b>github[.]com/immemtary/ledger-larp-wallet</b><br/>#quot;Ledger Live LARP wallet#quot;, README:<br/>#quot;Virtual Portfolio Manager#quot;, 34 stars, 9 forks"]
-        L2["<b>Ledger Live.exe</b><br/>about 2 MB, packed, unsigned"]
+        L1(["<b>github[.]com/immemtary/ledger-larp-wallet</b><br/>#quot;Ledger Live LARP wallet#quot;, README:<br/>#quot;Virtual Portfolio Manager#quot;, 34 stars, 9 forks"])
+        L2(["<b>Ledger Live.exe</b><br/>about 2 MB, packed, unsigned"])
         L1 -->|user downloads| L2
     end
     subgraph LO["Loader"]
         direction TB
-        P1["<b>Private Python install</b><br/>%APPDATA%\Google\python"]
-        P2["<b>wscript.exe r.vbs</b><br/>get-pip, pip install cryptography,<br/>fernet, requests"]
-        P3["<b>Second stage</b><br/>fetched from marsalek[.]cy/paste<br/>and executed in memory"]
+        P1(["<b>Private Python install</b><br/>%APPDATA%\Google\python"])
+        P2(["<b>wscript.exe r.vbs</b><br/>get-pip, pip install cryptography,<br/>fernet, requests"])
+        P3(["<b>Second stage</b><br/>fetched from marsalek[.]cy/paste<br/>and executed in memory"])
         P1 --> P2 --> P3
     end
     subgraph PA["Pentagon stealer"]
         direction TB
-        S1["<b>%TEMP%\svc.py</b><br/>run via wscript.exe r.vbs"]
-        S2["<b>taskkill /F</b><br/>about 20 browsers"]
-        S3["<b>POST marsalek[.]cy</b><br/>/create_log, /log_data, /logging/errors"]
+        S1(["<b>%TEMP%\svc.py</b><br/>run via wscript.exe r.vbs"])
+        S2(["<b>taskkill /F</b><br/>about 20 browsers"])
+        S3(["<b>POST marsalek[.]cy</b><br/>/create_log, /log_data, /logging/errors"])
         S1 --> S2 --> S3
     end
-    C["<b>marsalek[.]cy</b> also hosts a panel<br/>ClickFix, PowerShell and EXE builders"]
+    C(["<b>marsalek[.]cy</b> also hosts a panel<br/>ClickFix, PowerShell and EXE builders"])
     L2 --> P1
     P3 --> S1
     S3 -.- C

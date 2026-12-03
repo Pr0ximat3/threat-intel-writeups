@@ -50,25 +50,25 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 flowchart TB
     subgraph LU["Lure"]
         direction TB
-        L1["<b>github.com/GTA-6-CyberLeek-Full-Build</b><br/>organization README: 209 GB full build,<br/>DOWNLOAD INSTALL.EXE badge"]
-        L2["<b>shanxisaide[.]com/s/file</b><br/>redirector"]
-        L3["<b>yiwvywwuxkaz.github[.]io/warrior/</b><br/>#quot;Package Setup#quot; on GitHub Pages"]
-        L4["<b>sh-mylike[.]com/kl/Warrior-Pearl</b><br/>download"]
-        L5["<b>app-V521GGC0.zip</b><br/>138 MB unpacked"]
+        L1(["<b>github.com/GTA-6-CyberLeek-Full-Build</b><br/>organization README: 209 GB full build,<br/>DOWNLOAD INSTALL.EXE badge"])
+        L2(["<b>shanxisaide[.]com/s/file</b><br/>redirector"])
+        L3(["<b>yiwvywwuxkaz.github[.]io/warrior/</b><br/>#quot;Package Setup#quot; on GitHub Pages"])
+        L4(["<b>sh-mylike[.]com/kl/Warrior-Pearl</b><br/>download"])
+        L5(["<b>app-V521GGC0.zip</b><br/>138 MB unpacked"])
         L1 --> L2 --> L3 --> L4 --> L5
     end
     subgraph G["Legitimate program"]
         direction TB
-        G1["<b>install.exe</b><br/>PotterDraw 1.0.8.0, VirusTotal 0/68"]
-        G2["<b>PotterDraw window</b><br/>shown to the user"]
+        G1(["<b>install.exe</b><br/>PotterDraw 1.0.8.0, VirusTotal 0/68"])
+        G2(["<b>PotterDraw window</b><br/>shown to the user"])
         G1 --> G2
     end
     subgraph M["Placed beside it"]
         direction TB
-        M1["<b>d3dx9_26.dll</b><br/>Go DLL, VirusTotal 38/67"]
-        M2["<b>install.exe process</b><br/>accesses browser cookies,<br/>autofill and history"]
-        M3["<b>Uploads</b><br/>656 KB to vibhe0[.]tattoo<br/>4 KB to buggergame[.]onl"]
-        M4["<b>RNyZi8Ng5asPa9DPaim9s.exe</b><br/>run from the Startup folder"]
+        M1(["<b>d3dx9_26.dll</b><br/>Go DLL, VirusTotal 38/67"])
+        M2(["<b>install.exe process</b><br/>accesses browser cookies,<br/>autofill and history"])
+        M3(["<b>Uploads</b><br/>656 KB to vibhe0[.]tattoo<br/>4 KB to buggergame[.]onl"])
+        M4(["<b>RNyZi8Ng5asPa9DPaim9s.exe</b><br/>run from the Startup folder"])
         M1 --> M2 --> M3
         M2 --> M4
     end

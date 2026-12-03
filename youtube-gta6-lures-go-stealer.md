@@ -65,20 +65,20 @@ Campaign A is analyzed in full first; campaigns B to E follow.
 flowchart TB
     subgraph LU["Lure"]
         direction TB
-        L1["<b>YouTube video</b><br/>Phantaso (@ardaltunel), GTA 6 PC Download"]
-        L2["<b>Pinned comment</b><br/>sites[.]google[.]com/view/neoncoree/<br/>#quot;Password: 0926#quot;"]
-        L3["<b>#quot;MONO#quot; Google Sites page</b><br/>DOWNLOAD SOFTWARE"]
-        L4["<b>google.com/url</b><br/>Google redirect wrapper"]
-        L5["<b>GitHub release</b><br/>SparkGoldsmith/czxczx, Mono.zip<br/>2.5 MB, password 0926"]
+        L1(["<b>YouTube video</b><br/>Phantaso (@ardaltunel), GTA 6 PC Download"])
+        L2(["<b>Pinned comment</b><br/>sites[.]google[.]com/view/neoncoree/<br/>#quot;Password: 0926#quot;"])
+        L3(["<b>#quot;MONO#quot; Google Sites page</b><br/>DOWNLOAD SOFTWARE"])
+        L4(["<b>google.com/url</b><br/>Google redirect wrapper"])
+        L5(["<b>GitHub release</b><br/>SparkGoldsmith/czxczx, Mono.zip<br/>2.5 MB, password 0926"])
         L1 --> L2 --> L3 --> L4 --> L5
     end
     subgraph P["Payload: HOUIDz.exe"]
         direction TB
-        P1["<b>Setuuup\HOUIDz.exe</b><br/>Go program, ANY.RUN: stealer"]
-        P2["<b>Browser data</b><br/>Chrome History, Web Data, Cookies;<br/>Chrome window closes"]
-        P3["<b>%TEMP% extension-folder zip</b>"]
-        P4["<b>POST nole07[.]tattoo</b><br/>17 requests, about 540 KB out"]
-        P5["<b>POST buggergame[.]onl</b><br/>also contacted by the GTA 6<br/>GitHub lure payload"]
+        P1(["<b>Setuuup\HOUIDz.exe</b><br/>Go program, ANY.RUN: stealer"])
+        P2(["<b>Browser data</b><br/>Chrome History, Web Data, Cookies;<br/>Chrome window closes"])
+        P3(["<b>%TEMP% extension-folder zip</b>"])
+        P4(["<b>POST nole07[.]tattoo</b><br/>17 requests, about 540 KB out"])
+        P5(["<b>POST buggergame[.]onl</b><br/>also contacted by the GTA 6<br/>GitHub lure payload"])
         P1 --> P2 --> P3 --> P4
         P1 --> P5
     end

@@ -20,93 +20,93 @@
 <line x1="24" y1="111.0" x2="1016" y2="111.0" stroke="#30363d" stroke-dasharray="4 4"/>
 <rect x="902.6" y="100.0" width="105.4" height="22" rx="11" fill="#21262d" stroke="#484f58"/>
 <text x="914.6" y="115.0" font-size="12" font-weight="700" fill="#e6edf3">A. The lure</text>
-<rect x="34.0" y="138.0" width="222" height="50" rx="8" fill="#1e3a8a" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
-<circle cx="34.0" cy="138.0" r="11" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
-<text x="34.0" y="142.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">1</text>
-<text x="145.0" y="159.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Opens the meeting link</text>
-<text x="145.0" y="176.0" text-anchor="middle" font-size="11" fill="#e5e7eb">cutt[.]ly → share.google</text>
+<rect x="32.0" y="138.0" width="226" height="50" rx="25.0" fill="#1e3a8a" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<circle cx="34.0" cy="163.0" r="12" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="34.0" y="167.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">1</text>
+<text x="152.0" y="159.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Opens the meeting link</text>
+<text x="152.0" y="176.0" text-anchor="middle" font-size="11" fill="#e5e7eb">cutt[.]ly → share.google</text>
 <path d="M145.0,188.0 L145.0,200.0 L395.0,200.0 L395.0,210.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="284.0" y="212.0" width="222" height="50" rx="8" fill="#4c1d95" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
-<circle cx="284.0" cy="212.0" r="11" fill="#0d1117" stroke="#c4b5fd" stroke-width="1.4"/>
-<text x="284.0" y="216.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">2</text>
-<text x="395.0" y="233.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">"Sign in to join your meeting"</text>
-<text x="395.0" y="250.0" text-anchor="middle" font-size="11" fill="#e5e7eb">page also calls GET /visitor/country</text>
+<rect x="282.0" y="212.0" width="226" height="50" rx="25.0" fill="#4c1d95" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<circle cx="284.0" cy="237.0" r="12" fill="#0d1117" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="284.0" y="241.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">2</text>
+<text x="402.0" y="233.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">"Sign in to join your meeting"</text>
+<text x="402.0" y="250.0" text-anchor="middle" font-size="11" fill="#e5e7eb">page also calls GET /visitor/country</text>
 <line x1="24" y1="293.0" x2="1016" y2="293.0" stroke="#30363d" stroke-dasharray="4 4"/>
 <rect x="747.2" y="282.0" width="260.8" height="22" rx="11" fill="#21262d" stroke="#484f58"/>
 <text x="759.2" y="297.0" font-size="12" font-weight="700" fill="#e6edf3">B. Getting a real Microsoft code</text>
 <path d="M395.0,262.0 L395.0,274.0 L145.0,274.0 L145.0,318.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="34.0" y="320.0" width="222" height="50" rx="8" fill="#1e3a8a" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
-<circle cx="34.0" cy="320.0" r="11" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
-<text x="34.0" y="324.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">3</text>
-<text x="145.0" y="350.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Clicks "Get verification code"</text>
+<rect x="32.0" y="320.0" width="226" height="50" rx="25.0" fill="#1e3a8a" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<circle cx="34.0" cy="345.0" r="12" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="34.0" y="349.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">3</text>
+<text x="152.0" y="350.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Clicks "Get verification code"</text>
 <path d="M145.0,370.0 L145.0,382.0 L645.0,382.0 L645.0,392.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="534.0" y="394.0" width="222" height="50" rx="8" fill="#7f1d1d" fill-opacity="1" stroke="#fca5a5" stroke-width="1.4"/>
-<circle cx="534.0" cy="394.0" r="11" fill="#0d1117" stroke="#fca5a5" stroke-width="1.4"/>
-<text x="534.0" y="398.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">4</text>
-<text x="645.0" y="415.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">POST /device/start</text>
-<text x="645.0" y="432.0" text-anchor="middle" font-size="11" fill="#e5e7eb">X-Antibot-Token header</text>
+<rect x="532.0" y="394.0" width="226" height="50" rx="25.0" fill="#7f1d1d" fill-opacity="1" stroke="#fca5a5" stroke-width="1.4"/>
+<circle cx="534.0" cy="419.0" r="12" fill="#0d1117" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="534.0" y="423.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">4</text>
+<text x="652.0" y="415.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">POST /device/start</text>
+<text x="652.0" y="432.0" text-anchor="middle" font-size="11" fill="#e5e7eb">X-Antibot-Token header</text>
 <path d="M645.0,444.0 L645.0,456.0 L895.0,456.0 L895.0,466.0" stroke="#9ca3af" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ahd)"/>
-<rect x="784.0" y="468.0" width="222" height="50" rx="8" fill="#374151" fill-opacity="0.55" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="784.0" cy="468.0" r="11" fill="#0d1117" stroke="#9ca3af" stroke-width="1.4"/>
-<text x="784.0" y="472.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">5</text>
-<text x="895.0" y="489.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Issues device code</text>
-<text x="895.0" y="506.0" text-anchor="middle" font-size="11" fill="#e5e7eb">for Microsoft Authentication Broker</text>
+<rect x="782.0" y="468.0" width="226" height="50" rx="25.0" fill="#374151" fill-opacity="0.55" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="784.0" cy="493.0" r="12" fill="#0d1117" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="784.0" y="497.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">5</text>
+<text x="902.0" y="489.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Issues device code</text>
+<text x="902.0" y="506.0" text-anchor="middle" font-size="11" fill="#e5e7eb">for Microsoft Authentication Broker</text>
 <path d="M895.0,518.0 L895.0,530.0 L395.0,530.0 L395.0,540.0" stroke="#9ca3af" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ahd)"/>
-<rect x="284.0" y="542.0" width="222" height="50" rx="8" fill="#4c1d95" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
-<circle cx="284.0" cy="542.0" r="11" fill="#0d1117" stroke="#c4b5fd" stroke-width="1.4"/>
-<text x="284.0" y="546.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">6</text>
-<text x="395.0" y="563.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Shows "DDRSNYRJS"</text>
-<text x="395.0" y="580.0" text-anchor="middle" font-size="11" fill="#e5e7eb">"Code expires in 10:00"</text>
+<rect x="282.0" y="542.0" width="226" height="50" rx="25.0" fill="#4c1d95" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<circle cx="284.0" cy="567.0" r="12" fill="#0d1117" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="284.0" y="571.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">6</text>
+<text x="402.0" y="563.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Shows "DDRSNYRJS"</text>
+<text x="402.0" y="580.0" text-anchor="middle" font-size="11" fill="#e5e7eb">"Code expires in 10:00"</text>
 <line x1="24" y1="623.0" x2="1016" y2="623.0" stroke="#30363d" stroke-dasharray="4 4"/>
 <rect x="695.4" y="612.0" width="312.6" height="22" rx="11" fill="#21262d" stroke="#484f58"/>
 <text x="707.4" y="627.0" font-size="12" font-weight="700" fill="#e6edf3">C. The victim approves on the real site</text>
 <path d="M395.0,592.0 L395.0,604.0 L145.0,604.0 L145.0,648.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="34.0" y="650.0" width="222" height="50" rx="8" fill="#1e3a8a" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
-<circle cx="34.0" cy="650.0" r="11" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
-<text x="34.0" y="654.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">7</text>
-<text x="145.0" y="671.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">"Join meeting" pop-up</text>
-<text x="145.0" y="688.0" text-anchor="middle" font-size="11" fill="#e5e7eb">microsoft.com/devicelogin, enters code</text>
+<rect x="32.0" y="650.0" width="226" height="50" rx="25.0" fill="#1e3a8a" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<circle cx="34.0" cy="675.0" r="12" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="34.0" y="679.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">7</text>
+<text x="152.0" y="671.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">"Join meeting" pop-up</text>
+<text x="152.0" y="688.0" text-anchor="middle" font-size="11" fill="#e5e7eb">microsoft.com/devicelogin, enters code</text>
 <path d="M145.0,700.0 L145.0,712.0 L895.0,712.0 L895.0,722.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="784.0" y="724.0" width="222" height="50" rx="8" fill="#374151" fill-opacity="1" stroke="#9ca3af" stroke-width="1.4"/>
-<circle cx="784.0" cy="724.0" r="11" fill="#0d1117" stroke="#9ca3af" stroke-width="1.4"/>
-<text x="784.0" y="728.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">8</text>
-<text x="895.0" y="745.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">"Signing in to Microsoft</text>
-<text x="895.0" y="762.0" text-anchor="middle" font-size="11" fill="#e5e7eb">Authentication Broker … Denmark"</text>
+<rect x="782.0" y="724.0" width="226" height="50" rx="25.0" fill="#374151" fill-opacity="1" stroke="#9ca3af" stroke-width="1.4"/>
+<circle cx="784.0" cy="749.0" r="12" fill="#0d1117" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="784.0" y="753.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">8</text>
+<text x="902.0" y="745.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">"Signing in to Microsoft</text>
+<text x="902.0" y="762.0" text-anchor="middle" font-size="11" fill="#e5e7eb">Authentication Broker … Denmark"</text>
 <path d="M895.0,774.0 L895.0,786.0 L395.0,786.0 L395.0,796.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="284.0" y="798.0" width="222" height="50" rx="8" fill="#4c1d95" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
-<circle cx="284.0" cy="798.0" r="11" fill="#0d1117" stroke="#c4b5fd" stroke-width="1.4"/>
-<text x="284.0" y="802.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">9</text>
-<text x="395.0" y="819.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Fake "Sign-in approved"</text>
-<text x="395.0" y="836.0" text-anchor="middle" font-size="11" fill="#e5e7eb">"Keep this page open"</text>
+<rect x="282.0" y="798.0" width="226" height="50" rx="25.0" fill="#4c1d95" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<circle cx="284.0" cy="823.0" r="12" fill="#0d1117" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="284.0" y="827.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">9</text>
+<text x="402.0" y="819.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Fake "Sign-in approved"</text>
+<text x="402.0" y="836.0" text-anchor="middle" font-size="11" fill="#e5e7eb">"Keep this page open"</text>
 <path d="M395.0,848.0 L395.0,860.0 L645.0,860.0 L645.0,870.0" stroke="#e5e7eb" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-<rect x="534.0" y="872.0" width="222" height="50" rx="8" fill="#7f1d1d" fill-opacity="1" stroke="#fca5a5" stroke-width="1.4"/>
-<circle cx="534.0" cy="872.0" r="11" fill="#0d1117" stroke="#fca5a5" stroke-width="1.4"/>
-<text x="534.0" y="876.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">10</text>
-<text x="645.0" y="893.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Polls /device/status/744958</text>
-<text x="645.0" y="910.0" text-anchor="middle" font-size="11" fill="#e5e7eb">every few hundred ms</text>
+<rect x="532.0" y="872.0" width="226" height="50" rx="25.0" fill="#7f1d1d" fill-opacity="1" stroke="#fca5a5" stroke-width="1.4"/>
+<circle cx="534.0" cy="897.0" r="12" fill="#0d1117" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="534.0" y="901.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">10</text>
+<text x="652.0" y="893.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Polls /device/status/744958</text>
+<text x="652.0" y="910.0" text-anchor="middle" font-size="11" fill="#e5e7eb">every few hundred ms</text>
 <line x1="24" y1="953.0" x2="1016" y2="953.0" stroke="#30363d" stroke-dasharray="4 4"/>
 <rect x="880.4" y="942.0" width="127.60000000000001" height="22" rx="11" fill="#21262d" stroke="#484f58"/>
 <text x="892.4" y="957.0" font-size="12" font-weight="700" fill="#e6edf3">D. Token theft</text>
 <path d="M645.0,922.0 L645.0,934.0 L145.0,934.0 L145.0,978.0" stroke="#9ca3af" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ahd)"/>
-<rect x="34.0" y="980.0" width="222" height="50" rx="8" fill="#1e3a8a" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="34.0" cy="980.0" r="11" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
-<text x="34.0" y="984.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">11</text>
-<text x="145.0" y="1001.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Signs in and completes MFA</text>
-<text x="145.0" y="1018.0" text-anchor="middle" font-size="11" fill="#e5e7eb">not performed in the sandbox</text>
+<rect x="32.0" y="980.0" width="226" height="50" rx="25.0" fill="#1e3a8a" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="34.0" cy="1005.0" r="12" fill="#0d1117" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="34.0" y="1009.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">11</text>
+<text x="152.0" y="1001.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Signs in and completes MFA</text>
+<text x="152.0" y="1018.0" text-anchor="middle" font-size="11" fill="#e5e7eb">not performed in the sandbox</text>
 <path d="M145.0,1030.0 L145.0,1042.0 L895.0,1042.0 L895.0,1052.0" stroke="#9ca3af" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ahd)"/>
-<rect x="784.0" y="1054.0" width="222" height="50" rx="8" fill="#374151" fill-opacity="0.55" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="784.0" cy="1054.0" r="11" fill="#0d1117" stroke="#9ca3af" stroke-width="1.4"/>
-<text x="784.0" y="1058.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">12</text>
-<text x="895.0" y="1075.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Issues access + refresh tokens</text>
-<text x="895.0" y="1092.0" text-anchor="middle" font-size="11" fill="#e5e7eb">to the device that asked: the backend</text>
+<rect x="782.0" y="1054.0" width="226" height="50" rx="25.0" fill="#374151" fill-opacity="0.55" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="784.0" cy="1079.0" r="12" fill="#0d1117" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="784.0" y="1083.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">12</text>
+<text x="902.0" y="1075.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Issues access + refresh tokens</text>
+<text x="902.0" y="1092.0" text-anchor="middle" font-size="11" fill="#e5e7eb">to the device that asked: the backend</text>
 <path d="M895.0,1104.0 L895.0,1116.0 L645.0,1116.0 L645.0,1126.0" stroke="#9ca3af" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ahd)"/>
-<rect x="534.0" y="1128.0" width="222" height="50" rx="8" fill="#7f1d1d" fill-opacity="0.55" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="534.0" cy="1128.0" r="11" fill="#0d1117" stroke="#fca5a5" stroke-width="1.4"/>
-<text x="534.0" y="1132.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">13</text>
-<text x="645.0" y="1149.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Attacker holds the session</text>
-<text x="645.0" y="1166.0" text-anchor="middle" font-size="11" fill="#e5e7eb">mail, Teams, OneDrive, SharePoint</text>
-<rect x="32" y="1214" width="26" height="14" rx="3" fill="#374151" stroke="#9ca3af"/>
+<rect x="532.0" y="1128.0" width="226" height="50" rx="25.0" fill="#7f1d1d" fill-opacity="0.55" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="534.0" cy="1153.0" r="12" fill="#0d1117" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="534.0" y="1157.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f9fafb">13</text>
+<text x="652.0" y="1149.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f9fafb">Attacker holds the session</text>
+<text x="652.0" y="1166.0" text-anchor="middle" font-size="11" fill="#e5e7eb">mail, Teams, OneDrive, SharePoint</text>
+<rect x="32" y="1214" width="26" height="14" rx="7" fill="#374151" stroke="#9ca3af"/>
 <text x="66" y="1226" font-size="11.5" fill="#c9d1d9">Recorded in the ANY.RUN run</text>
-<rect x="252" y="1214" width="26" height="14" rx="3" fill="#374151" fill-opacity="0.55" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<rect x="252" y="1214" width="26" height="14" rx="7" fill="#374151" fill-opacity="0.55" stroke="#9ca3af" stroke-dasharray="4 3"/>
 <text x="286" y="1226" font-size="11.5" fill="#c9d1d9">Not visible from the sandbox (server to server) or not performed there</text>
 </svg>

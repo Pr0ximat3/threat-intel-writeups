@@ -82,25 +82,25 @@ Because the victim really is on `login.microsoftonline.com`, every usual piece o
 flowchart TB
     subgraph LU["Lure"]
         direction TB
-        L1["<b>cutt[.]ly/XyDdxvYU</b><br/>URL shortener"]
-        L2["<b>share[.]google</b><br/>Google's share-link shortener"]
-        L3["<b>teammeeting7826371100.b-cdn[.]net</b><br/>fake Teams page on Bunny CDN"]
+        L1(["<b>cutt[.]ly/XyDdxvYU</b><br/>URL shortener"])
+        L2(["<b>share[.]google</b><br/>Google's share-link shortener"])
+        L3(["<b>teammeeting7826371100.b-cdn[.]net</b><br/>fake Teams page on Bunny CDN"])
         L1 -->|301| L2 -->|302| L3
     end
     subgraph V["What the victim sees"]
         direction TB
-        V1["<b>#quot;Sign in to join your meeting#quot;</b><br/>Proxima Group, Get verification code"]
-        V2["<b>#quot;Your verification code#quot;</b><br/>Copy code, Join meeting"]
-        V3["<b>microsoft.com/devicelogin</b><br/>genuine Microsoft page"]
-        V4["<b>Microsoft sign-in</b><br/>#quot;Microsoft Authentication Broker#quot;"]
-        V5["<b>Fake #quot;Sign-in approved#quot;</b><br/>screen on the kit page"]
+        V1(["<b>#quot;Sign in to join your meeting#quot;</b><br/>Proxima Group, Get verification code"])
+        V2(["<b>#quot;Your verification code#quot;</b><br/>Copy code, Join meeting"])
+        V3(["<b>microsoft.com/devicelogin</b><br/>genuine Microsoft page"])
+        V4(["<b>Microsoft sign-in</b><br/>#quot;Microsoft Authentication Broker#quot;"])
+        V5(["<b>Fake #quot;Sign-in approved#quot;</b><br/>screen on the kit page"])
         V1 --> V2 --> V3 --> V4 --> V5
     end
     subgraph B["Behind the page: EvilTokens backend"]
         direction TB
-        B1["<b>status.hci-marketingchain[.]net</b><br/>POST /device/start: device code issued"]
-        B2["<b>GET /device/status/744958</b><br/>polled every few hundred ms"]
-        B3["<b>If the sign-in completes</b><br/>Microsoft issues tokens to the<br/>device that requested the code"]
+        B1(["<b>status.hci-marketingchain[.]net</b><br/>POST /device/start: device code issued"])
+        B2(["<b>GET /device/status/744958</b><br/>polled every few hundred ms"])
+        B3(["<b>If the sign-in completes</b><br/>Microsoft issues tokens to the<br/>device that requested the code"])
         B1 --> B2 --> B3
     end
     L3 --> V1
