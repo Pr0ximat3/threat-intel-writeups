@@ -66,6 +66,7 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 ## Infection chain
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 40}}}%%
 flowchart TD
     A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
     A -->|drops + runs| B["<b>%TEMP%\explorer.exe</b><br/>decoy: builder window<br/>(HAKUNAMATATA YARA)"]
