@@ -66,15 +66,30 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 ## Infection chain
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 40}}}%%
-flowchart TD
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 30, "rankSpacing": 45}}}%%
+flowchart LR
     A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
-    A -->|drops + runs| B["<b>%TEMP%\explorer.exe</b><br/>decoy: builder window<br/>(HAKUNAMATATA YARA)"]
-    A -->|drops + runs| C["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"]
-    C --> D["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"]
-    D --> E["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"]
-    E --> F["<b>rar.exe -hp1234</b><br/>password-protected archive"]
-    F --> G["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"]
+    subgraph S1["Dropped by the wrapper"]
+        direction TB
+        B["<b>%TEMP%\explorer.exe</b><br/>decoy: builder window<br/>(HAKUNAMATATA YARA)"]
+        C["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"]
+    end
+    subgraph S2["Stealer actions"]
+        direction TB
+        D["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"]
+        E["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"]
+    end
+    subgraph S3["Packing and network"]
+        direction TB
+        F["<b>rar.exe -hp1234</b><br/>password-protected archive"]
+        G["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"]
+    end
+    A -->|drops + runs| B
+    A -->|drops + runs| C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
     classDef wrapper fill:#1f2937,stroke:#9ca3af,color:#f9fafb
     classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
     classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
