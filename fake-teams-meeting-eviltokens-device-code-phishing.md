@@ -45,6 +45,42 @@ The device code flow exists so that devices without a proper keyboard or browser
 
 EvilTokens simply puts the attacker in the role of "the device":
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant V as Victim's browser
+    participant K as Fake Teams page<br/>b-cdn[.]net
+    participant B as EvilTokens backend<br/>status.hci-marketingchain[.]net
+    participant M as Microsoft<br/>login.microsoftonline.com
+    V->>K: Opens link (cutt[.]ly → share.google)
+    K->>B: GET /visitor/country
+    V->>K: Clicks #quot;Get verification code#quot;
+    rect rgba(185, 28, 28, 0.18)
+    K->>B: POST /device/start (X-Antibot-Token)
+    B->>M: Requests a device code for<br/>Microsoft Authentication Broker
+    M-->>B: Device code DDRSNYRJS
+    B-->>K: Returns the code
+    end
+    K-->>V: #quot;Your verification code: DDRSNYRJS#quot;<br/>Code expires in 10:00
+    V->>M: #quot;Join meeting#quot; pop-up: microsoft.com/devicelogin<br/>enters the code
+    M-->>V: #quot;You're signing in to Microsoft Authentication Broker<br/>on another device located in Denmark#quot;
+    K-->>V: Fake #quot;Sign-in approved#quot; screen
+    rect rgba(185, 28, 28, 0.18)
+    loop Every few hundred ms
+        K->>B: GET /device/status/744958
+        B->>M: Has the code been entered?
+    end
+    V->>M: Victim signs in and completes MFA
+    M-->>B: Access and refresh tokens
+    end
+    Note over B: Attacker holds the victim's session:<br/>mail, Teams, OneDrive, SharePoint
+```
+
+*Steps 1–4 and 7–12 were recorded in the ANY.RUN run. Steps 5, 6, 13 and 15 happen server to server between the backend and Microsoft and cannot be seen from the sandbox; they follow from how the device code flow works. Step 14 was not performed in the sandbox (no account signed in). Red: attacker backend.*
+
+<details>
+<summary>Text version</summary>
+
 ```
  Attacker backend                       Victim                        Microsoft
  ────────────────                       ──────                        ─────────
@@ -61,6 +97,8 @@ EvilTokens simply puts the attacker in the role of "the device":
  5. Attacker now holds the victim's
     session: mail, Teams, OneDrive, SharePoint…
 ```
+
+</details>
 
 Because the victim really is on `login.microsoftonline.com`, every usual piece of advice fails here: check the URL, look for the padlock, use a password manager, enable MFA. All of them pass.
 
