@@ -281,11 +281,14 @@ The common patterns across these videos:
 
 ## Status (rechecked 2026-11-30, 00:42–00:49 UTC)
 
+*The YouTube rows were rechecked on December 3, 2026; the other rows are as at November 30.*
+
 | Campaign | Item | Status | How checked |
 |---|---|---|---|
-| A–D | YouTube videos `L-Pi0LHQ_Zo`, `YfKKWJr_3Cw`, `GwB42G_a0xk`, `c8W-gOMo1ig`, `WakU12zg0Bo` | online | YouTube oEmbed |
+| A, B, D | YouTube videos `L-Pi0LHQ_Zo` (Phantaso, 1.1K subscribers, 2,351 views), `GwB42G_a0xk` (Slake Salgger, 748 subscribers, 224 views), `c8W-gOMo1ig` and `WakU12zg0Bo` (AKINORI MENU, 356 subscribers, 1,677 and 472 views) | online on December 3, 2026. All four were reported "Spam or misleading" on November 30; YouTube report history still shows "Live". The `GwB42G_a0xk` description still links `skillnorequired[.]cc`; the `L-Pi0LHQ_Zo` description now reads "CHECK THE PINNED COMMENT FOR DOWNLOAD!"; the two AKINORI descriptions are now empty | YouTube report history / oEmbed (December 3) |
+| B | YouTube video `YfKKWJr_3Cw` (Ash) | removed — reported "Spam or misleading" on November 29; on December 3, 2026 YouTube report history shows "Removed" and oEmbed returns 404 | YouTube report history / oEmbed |
 | C | YouTube video `oc8EXSeQGtY` ("GTA 6 PC Download now \| ACTUALLY WORKS") | removed — reported "Spam or misleading"; on November 30 the watch page showed "This video has been removed" and oEmbed returned 404 (15:08 UTC); YouTube report history shows "Removed" | YouTube oEmbed / report history |
-| E | YouTube channel `@desertv103` | online, still named "GTA 6 Mod Menu" | channel page title |
+| E | YouTube channel `@desertv103` | online on December 3, 2026, still named "GTA 6 Mod Menu" | channel page title |
 | A | `sites.google[.]com/view/neoncoree/` | online, "MONO" page with DOWNLOAD SOFTWARE | [ANY.RUN 56afb293](https://app.any.run/tasks/56afb293-42c0-4763-9b16-040169f34685) |
 | A | `github[.]com/SparkGoldsmith/czxczx` | online; release assets unchanged since 21:47 UTC (`Mono.zip` `f957ecca…`, 13 downloads) | GitHub API |
 | A | `nole07[.]tattoo` | Cloudflare error 521 (origin down) at 00:43:57 UTC, as at 23:09 UTC | [ANY.RUN 734a2095](https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf) |
