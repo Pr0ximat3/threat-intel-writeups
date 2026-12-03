@@ -66,35 +66,32 @@ In this sample the two are combined: the BlankGrabber stealer is packaged inside
 ## Infection chain
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 220, "nodeSpacing": 20, "rankSpacing": 30}}}%%
-flowchart LR
-    A["<b>HakunaMatataBuilder.exe</b><br/>.NET wrapper"]
-    subgraph S1["Dropped to %TEMP%"]
+%%{init: {"flowchart": {"wrappingWidth": 360, "nodeSpacing": 40, "rankSpacing": 35}}}%%
+flowchart TB
+    A["<b>HakunaMatataBuilder.exe</b><br/>32-bit .NET wrapper, 6.2 MB"]
+    subgraph L1["What the user sees"]
         direction TB
-        B["<b>explorer.exe</b><br/>decoy builder window"]
-        C["<b>svchost.exe</b><br/>BlankGrabber"]
+        B["<b>%TEMP%\explorer.exe</b><br/>decoy (HAKUNAMATATA YARA)"]
+        B2["<b>Hakuna Matata Ransomware Builder 2.3</b><br/>extension list, build options,<br/>ransom-note editor"]
+        B3["No files encrypted<br/>in either sandbox"]
+        B --> B2 --> B3
     end
-    subgraph S2["Stealer actions"]
+    subgraph L2["Behind the window: BlankGrabber"]
         direction TB
-        D["<b>Defender tampering</b><br/>exclusion, protections off,<br/>definitions removed"]
-        E["<b>Collection</b><br/>system info, Wi-Fi,<br/>clipboard, screenshots,<br/>19 images"]
+        C["<b>%TEMP%\svchost.exe</b><br/>BlankGrabber, PyInstaller<br/>(BLANKSTEALER YARA)"]
+        D["<b>Defender tampering</b><br/>Add-MpPreference exclusion<br/>Set-MpPreference: protections off<br/>MpCmdRun -RemoveDefinitions -All"]
+        E["<b>Collection</b><br/>processes, antivirus, systeminfo<br/>Wi-Fi profiles, clipboard, screenshots<br/>19 images to a blank-named folder"]
+        F["<b>rar.exe -hp1234</b><br/>password-protected archive"]
+        G["<b>ip-api[.]com</b> IP check<br/>then <b>discord[.]com</b>"]
+        C --> D --> E --> F --> G
     end
-    subgraph S3["Pack + send"]
-        direction TB
-        F["<b>rar.exe -hp1234</b><br/>archive"]
-        G["<b>ip-api[.]com</b><br/>then <b>discord[.]com</b>"]
-    end
-    A --> B
-    A --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
+    A -->|drops + runs| B
+    A -->|drops + runs| C
     classDef wrapper fill:#1f2937,stroke:#9ca3af,color:#f9fafb
     classDef decoy fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff
     classDef mal fill:#7f1d1d,stroke:#fca5a5,color:#fef2f2
     class A wrapper
-    class B decoy
+    class B,B2,B3 decoy
     class C,D,E,F,G mal
 ```
 
