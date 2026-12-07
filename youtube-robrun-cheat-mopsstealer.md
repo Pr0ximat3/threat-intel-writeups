@@ -175,7 +175,7 @@ We therefore cannot show what the payload steals or where it sends data. The Mop
 
 ## Link to published TrojanPony research
 
-AIR Security's "TrojanPony" report describes fake AI coding-agent skills on GitHub that carry a renamed, signed Notepad++ updater, its stock `gup.xml`, and a malicious `libcurl.dll`. According to AIR, the DLL adds Defender exclusions and installs MopsStealer as `C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe`. StepSecurity's follow-up lists four scheduled tasks with Microsoft-style names, the mutex `Global\RuntimeBrokerAds`, and command-and-control on TCP ports 406 and 408.
+AIR Security's "TrojanPony" report describes fake AI coding-agent skills on GitHub that carry a renamed, signed Notepad++ updater, its stock `gup.xml`, and a malicious `libcurl.dll`. According to AIR, the DLL adds Defender exclusions and installs MopsStealer as `C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe`. AIR also lists four scheduled tasks with Microsoft-style names, the mutex `Global\RuntimeBrokerAds`, and command-and-control on TCP ports 406 and 408. StepSecurity's follow-up repeats these and credits them to the original report.
 
 The Rob Run archive uses the same three-file structure, and the Defender exclusions it adds include `C:\ProgramData\Windows\Microsoft`. The persistence and network indicators in those reports did not appear in our runs (see above), so this is a match on the delivery kit, not on payload behavior.
 
@@ -287,9 +287,9 @@ Credit to the public platforms and research this write-up relies on:
   https://app.any.run/tasks/0eaa845b-3170-4046-b205-b2489f38a32e
 - **VirusTotal**: detections, version info, imphash, execution parents and THOR YARA comment for the payload  
   https://www.virustotal.com/gui/file/c124ff59e1be8cb5938c6b01c6e35e21e2741f3a664125310d3968d15b176b56
-- **AIR Security**: "TrojanPony" report on the renamed Notepad++ updater / `libcurl.dll` kit and MopsStealer  
+- **AIR Security**: "TrojanPony" report on the renamed Notepad++ updater / `libcurl.dll` kit and MopsStealer (scheduled tasks, mutex, C2 ports)  
   https://www.air.security/blog-posts/trojanpony
-- **StepSecurity**: TrojanPony fork analysis (scheduled tasks, mutex, C2 ports)  
+- **StepSecurity**: TrojanPony fork analysis  
   https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis
 - **Splunk Security Content**: background on CMLUA / CMSTPLUA UAC bypass detection  
   https://research.splunk.com/endpoint/f87b5062-b405-11eb-a889-acde48001122
