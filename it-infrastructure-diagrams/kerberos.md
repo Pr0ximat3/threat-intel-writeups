@@ -8,30 +8,7 @@ This page covers a standard Active Directory password logon.
 
 ## The flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant C as Client
-    participant K as KDC (domain controller)
-    participant S as Target service
-    Note over C: Password is turned into the user key
-    rect rgba(127, 119, 221, 0.15)
-    Note over C,K: Log in once
-    C->>K: AS-REQ: username + timestamp locked with user key
-    K->>C: AS-REP: TGT + session key 1
-    end
-    rect rgba(29, 158, 117, 0.15)
-    Note over C,K: Ask for a service
-    C->>K: TGS-REQ: TGT + authenticator + service name
-    K->>C: TGS-REP: service ticket + session key 2
-    end
-    rect rgba(216, 90, 48, 0.15)
-    Note over C,S: Use the service
-    C->>S: AP-REQ: service ticket + authenticator
-    S-->>C: AP-REP: client timestamp (optional)
-    end
-    Note over S: Compares PAC groups with its own permissions
-```
+![Kerberos flow: the client gets a TGT from the KDC, trades it for a service ticket, then presents that ticket to the target service, which checks PAC groups against its permissions](kerberos-flow.svg)
 
 ## What locks each part
 
