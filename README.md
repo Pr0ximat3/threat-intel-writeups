@@ -22,6 +22,12 @@ with defanged indicators of compromise.
 | Nov 26, 2026 | [Fake Teams meeting page runs a Microsoft 365 device-code phishing flow (EvilTokens)](fake-teams-meeting-eviltokens-device-code-phishing.md) | EvilTokens (device-code phishing kit) | Microsoft 365 users (fake Teams meeting invite) | OAuth device-code phishing against Microsoft 365 via a spoofed Teams meeting page |
 | Nov 26, 2026 | [Fake "Ledger Live" on GitHub drops the Pentagon Python stealer](fake-ledger-live-pentagon-stealer.md) | Pentagon (Python infostealer) | Crypto-wallet users (fake Ledger Live on GitHub) | A crypto-wallet lure on GitHub delivering a Python stealer, with the fork network used to spread it |
 
+## IT infrastructure diagrams
+
+| Published | Diagram | What it covers |
+|---|---|---|
+| Dec 6, 2026 | [How Kerberos works, beginning to end](it-infrastructure-diagrams/kerberos.md) | Active Directory logon from password to access decision, which key locks each message, and where attacks happen |
+
 ## Tools and techniques
 
 Dynamic sandbox analysis (ANY.RUN) · multi-engine triage (VirusTotal) · infrastructure
