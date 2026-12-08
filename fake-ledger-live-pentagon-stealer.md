@@ -10,7 +10,7 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 
 > [!IMPORTANT]
 > **Key findings**
-> - A GitHub repository, `ledger-larp-wallet`, offered `Ledger Live.exe` as a "LARP wallet" that shows a fake crypto balance. GitHub removed the original after our report; 8 of its 9 forks still hosted the file on November 30.
+> - A GitHub repository, `ledger-larp-wallet`, offered `Ledger Live.exe` as a "LARP wallet" that shows a fake crypto balance. GitHub removed the original after our report; 4 of its 9 forks still hosted the file on December 8.
 > - Running it installs a private copy of Python, fetches a second stage from `marsalek[.]cy` and runs the **Pentagon** stealer (ANY.RUN's identification).
 > - The stealer kills about 20 browsers and posts to `marsalek[.]cy` (`/create_log`, `/log_data`).
 > - The same server hosts a panel with **ClickFix**, PowerShell and EXE stealer builders.
@@ -20,7 +20,7 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 **TL;DR:** A GitHub repository called `ledger-larp-wallet` hosts a file named `Ledger Live.exe`, advertised as a "Ledger Live LARP wallet" that shows a fake crypto balance and fake transactions. Its README dresses it up as a harmless "Virtual Portfolio Manager" for practicing with demo funds. Running it quietly installs a private copy of Python, downloads a second-stage script from `marsalek[.]cy`, and runs the **Pentagon** information stealer. Pentagon kills your browsers, steals saved credentials and session data, and watches the clipboard. The same server also hosts a control panel that builds **ClickFix** (fake CAPTCHA) and PowerShell lures, so expect this operation to show up through other channels too.
 
 > [!WARNING]
-> **Original removed, forks still live (checked 2026-11-30).** The repository was created on 2026-01-03 and was online for almost 11 months, with 34 stars and 9 forks. On 2026-11-26 GitHub Trust & Safety replied to our report that it had found Terms of Service violations and "taken appropriate action"; `immemtary/ledger-larp-wallet` and the fork `commend25/ledger-larp-wallet` now return "not found". The other 8 forks (listed under [Delivery](#delivery)) still host `Ledger Live.exe` as of 2026-11-30 03:33 UTC.
+> **Original removed, 4 forks still live (checked 2026-12-08).** The repository was created on 2026-01-03 and was online for almost 11 months, with 34 stars and 9 forks. On 2026-11-26 GitHub Trust & Safety replied to our report that it had found Terms of Service violations and "taken appropriate action"; `immemtary/ledger-larp-wallet` and 5 of the forks now return "not found". The other 4 forks (listed under [Delivery](#delivery)) still host `Ledger Live.exe` as of 2026-12-08.
 
 > [!CAUTION]
 > **Never download Ledger Live, or anything that claims to "fake" a Ledger balance, from GitHub, ads, or links in DMs.** The only legitimate source of Ledger Live is **ledger.com**.
@@ -32,7 +32,7 @@ tags: [malware, stealer, pentagon, clickfix, crypto, github, threat-intel]
 | | |
 |---|---|
 | **Lure** | `Ledger Live.exe`, a "Ledger Live LARP wallet" (fake balance tool) hosted at `github[.]com/immemtary/ledger-larp-wallet` |
-| **Status** | Original repository removed after a GitHub report (GitHub reply 2026-11-26); 8 of 9 forks still host the EXE (checked 2026-11-30) |
+| **Status** | Original repository removed after a GitHub report (GitHub reply 2026-11-26); 4 of 9 forks still host the EXE (checked 2026-12-08) |
 | **Malware family** | Pentagon, as identified by ANY.RUN (Python-based stealer) |
 | **Loader** | Packed Windows EXE → VBScript → bundled Python + pip |
 | **C2** | `marsalek[.]cy` (185.178.208[.]168, DDoS-Guard) |
@@ -195,7 +195,7 @@ hxxps://github[.]com/immemtary/ledger-larp-wallet
 hxxps://github[.]com/immemtary/ledger-larp-wallet/blob/main/Ledger%20Live.exe
 ```
 
-Forks that hosted `Ledger Live.exe` on 2026-11-26 (`commend25` returned "not found" on 2026-11-30; the other 8 still host the file):
+Forks that hosted `Ledger Live.exe` on 2026-11-26 (on 2026-12-08 the first 5 return "not found" and the last 4 still host the file):
 ```
 hxxps://github[.]com/aysehattay31-coder/ledger-larp-wallet
 hxxps://github[.]com/lolaancarass-alt/ledger-larp-wallet

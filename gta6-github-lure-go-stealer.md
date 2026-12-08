@@ -205,17 +205,19 @@ Fifteen seconds after starting, the `install.exe` process wrote a 953 KB executa
 
 ---
 
-## Status (rechecked November 30, 2026, 03:33 UTC)
+## Status (rechecked December 8, 2026, 19:50 UTC)
+
+*Checked through registry records and the GitHub API. The sites were not visited.*
 
 | Component | Status |
 |---|---|
 | Lure organization `GTA-6-CyberLeek-Full-Build` | Removed by GitHub (returns "not found") |
 | Copy of the lure, `GTA-6-CyberLeek-Full-Build-Install` | Reported 2026-11-28; returns "not found" on 2026-11-30 |
-| GitHub Pages redirectors `yiwvywwuxkaz/warrior` and `yiwvywwuxkaz/huang` | **Live** (repositories online) |
-| `shanxisaide[.]com`, `sh-mylike[.]com` | Resolve (2.26.172[.]85) |
-| `vibhe0[.]tattoo`, `buggergame[.]onl` | Resolve again, behind Cloudflare (on November 28 no address was returned) |
+| GitHub Pages redirectors `yiwvywwuxkaz/warrior` and `yiwvywwuxkaz/huang` | Reported November 28; account and repositories return "not found" |
+| `shanxisaide[.]com`, `sh-mylike[.]com` | Still registered, no hold |
+| `vibhe0[.]tattoo`, `buggergame[.]onl` | Still registered, no hold |
 
-Removing the lure page does not break the chain. Any other lure that links to `shanxisaide[.]com` or directly to the Pages sites still leads to the download.
+Removing the lure page does not break the chain. Other lures can link to the same domains.
 
 ---
 

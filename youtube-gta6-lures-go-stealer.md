@@ -281,7 +281,7 @@ The common patterns across these videos:
 
 ## Status (rechecked 2026-11-30, 00:42–00:49 UTC)
 
-*The YouTube rows were rechecked on December 8, 2026; the other rows are as at November 30.*
+*The YouTube and `nole07[.]tattoo` rows were rechecked on December 8, 2026; the other rows are as at November 30.*
 
 | Campaign | Item | Status | How checked |
 |---|---|---|---|
@@ -291,7 +291,7 @@ The common patterns across these videos:
 | E | YouTube channel `@desertv103` | online on December 3, 2026, still named "GTA 6 Mod Menu" | channel page title |
 | A | `sites.google[.]com/view/neoncoree/` | online, "MONO" page with DOWNLOAD SOFTWARE | [ANY.RUN 56afb293](https://app.any.run/tasks/56afb293-42c0-4763-9b16-040169f34685) |
 | A | `github[.]com/SparkGoldsmith/czxczx` | online; release assets unchanged since 21:47 UTC (`Mono.zip` `f957ecca…`, 13 downloads) | GitHub API |
-| A | `nole07[.]tattoo` | Cloudflare error 521 (origin down) at 00:43:57 UTC, as at 23:09 UTC | [ANY.RUN 734a2095](https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf) |
+| A | `nole07[.]tattoo` | on registrar hold (`client hold`) on December 8, 2026; on November 30 it returned Cloudflare error 521 (origin down) | [ANY.RUN 734a2095](https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf) |
 | A | `buggergame[.]onl` | online, default "Welcome to nginx!" page | [ANY.RUN 1560865e](https://app.any.run/tasks/1560865e-821b-43dc-a005-b64849a6ddba) |
 | C | SwissTransfer `01a226ce-…` (`setup_port.exe`) | online, "Expires in 1 day" | [ANY.RUN 5e0f1c45](https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5) |
 | B | MediaFire `CosmoLoader.zip` (folder `cosmohack2026`) | reported to MediaFire; on November 30 at 14:18 UTC MediaFire replied (request #1221644) that it "reviewed and processed" the report and "took the necessary measures to ensure that the reported content is appropriately flagged." At 15:08 UTC the file page showed a MediaFire malware advisory ("PROCEED WITH CAUTION" / "Download at Your Own Risk", file "detected as malicious") and the folder page listed "No files found." | MediaFire file/folder page |
