@@ -21,7 +21,7 @@ tags: [malware, stealer, mopsstealer, youtube, game-cheat, dll-sideloading, medi
 **TL;DR:** A YouTube video titled "Rob Run Cheat 2026: Free Undetected Cheat Showcase and Download Guide (PC, Hack)" links `RobRun.rar` on MediaFire (password `rob`). Inside is `LeagueClient.exe`, which is really the Notepad++ updater WinGup, next to a `libcurl.dll` that it loads on start. In two public sandbox runs, that chain silently added Defender exclusions through hidden PowerShell and dropped a 782 KB executable into `%TEMP%` under a random name. That file poses as the Windows `sihost.exe`, is detected by 32 of 61 VirusTotal vendors, and is labeled MopsStealer by Ikarus. The same three-file kit (renamed WinGup, `gup.xml`, malicious `libcurl.dll`) is what AIR Security describes in its "TrojanPony" report on fake AI coding-agent skills.
 
 > [!WARNING]
-> **Status (checked December 3, 2026).** MediaFire now shows "File Access Blocked: This file has been blocked for security reasons" for `RobRun.rar`, with a warning that the file "has been detected as malicious". The YouTube video is still online (23,968 views).
+> **Status (YouTube checked December 8, 2026; MediaFire checked December 3).** MediaFire shows "File Access Blocked: This file has been blocked for security reasons" for `RobRun.rar`, with a warning that the file "has been detected as malicious". The YouTube video is no longer available: its page shows "Video unavailable". It had 25,151 views when we reported it on December 3.
 
 > [!CAUTION]
 > **Be wary of free "undetected" cheats that ask you to disable your antivirus.** This one adds Microsoft Defender exclusions as soon as it runs.
@@ -38,7 +38,7 @@ tags: [malware, stealer, mopsstealer, youtube, game-cheat, dll-sideloading, medi
 | **Defense evasion** | Hidden PowerShell `Add-MpPreference -ExclusionPath` for four folders, then `gpupdate /force` |
 | **Payload** | `%TEMP%\<8 random characters>.exe`, SHA-256 `c124ff59…6b56`, poses as `sihost.exe` |
 | **Classification** | VirusTotal 32/61, popular label `trojan.knotweed/fakems`; Ikarus `Trojan-Spy.Win64.MopsStealer`; THOR YARA `HKTL_UAC_Bypass_CMSTPLUA_COM_May21` |
-| **Status** | MediaFire file blocked (December 3, 2026); YouTube video online |
+| **Status** | MediaFire file blocked (December 3, 2026); YouTube video unavailable (December 8, 2026) |
 | **Sandbox reports** | [ANY.RUN f0979be1](https://app.any.run/tasks/f0979be1-3b73-4b8e-acc2-dd4a38f31ef5) and [ANY.RUN 0eaa845b](https://app.any.run/tasks/0eaa845b-3170-4046-b205-b2489f38a32e) (Windows 10 x64, December 3, 2026), both "Malicious activity" |
 
 ---
