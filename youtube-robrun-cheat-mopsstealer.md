@@ -107,7 +107,7 @@ gpupdate /force
 </details>
 
 ### 1. Lure: a "free undetected cheat" video
-The video was uploaded on December 2, 2026 to the channel Povagowani, which shows 541K subscribers and a verification checkmark. By December 3 it had 23,968 views. The description gives a MediaFire folder link, a Bitly "Backup Link", the archive password `rob`, and a support address, `RobRunSecret@gmail.com`. It also tells viewers what to do if the download fails:
+The video was uploaded on December 2, 2026 to the channel Povagowani, which shows 541K subscribers and a verification checkmark. By December 3 it had 23,968 views. The description gives a MediaFire folder link, a Bitly "Backup Link", the archive password `rob`, and a support address, `RobRunSecret@gmail[.]com`. It also tells viewers what to do if the download fails:
 
 > 1. Disable / remove antivirus (files are completely clean)
 > ...

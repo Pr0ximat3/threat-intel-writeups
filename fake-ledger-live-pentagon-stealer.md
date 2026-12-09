@@ -152,7 +152,7 @@ During the sandbox session, the analyst visited `marsalek[.]cy` directly. Anyone
 
 Pages from this panel triggered the *“ClickFix PowerShell Delivery Page”* and *“PowerShell commands sent Base64”* signatures.
 
-![MARSALEK panel login page at marsalek.cy](images/03-marsalek-login.jpg)
+![MARSALEK panel login page at marsalek[.]cy](images/03-marsalek-login.jpg)
 *Figure 3: The login page at `marsalek[.]cy`, with a link to sign up. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 ![MARSALEK System Dashboard with build menu and data tabs](images/04-panel-dashboard.jpg)
