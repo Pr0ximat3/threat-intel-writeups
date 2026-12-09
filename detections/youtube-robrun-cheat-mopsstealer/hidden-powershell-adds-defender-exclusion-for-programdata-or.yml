@@ -1,0 +1,13 @@
+title: Hidden PowerShell adds Defender exclusion for ProgramData or TEMP
+logsource: { category: process_creation, product: windows }
+detection:
+  sel:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: 'Add-MpPreference'
+    CommandLine|contains: '-ExclusionPath'
+  paths:
+    CommandLine|contains:
+      - 'ProgramData'
+      - 'TEMP'
+  condition: sel and paths
+level: high

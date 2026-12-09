@@ -1,0 +1,13 @@
+title: EvilTokens Device Code Phishing Backend Requests
+status: experimental
+logsource:
+  category: proxy
+detection:
+  selection_path:
+    c-uri|contains:
+      - '/static-export/api/device/start'
+      - '/static-export/api/device/status/'
+  selection_domain:
+    cs-host|endswith: 'hci-marketingchain.net'
+  condition: selection_path or selection_domain
+level: high

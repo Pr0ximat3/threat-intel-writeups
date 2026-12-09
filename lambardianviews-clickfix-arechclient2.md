@@ -119,7 +119,7 @@ lambardianviews[.]com/                      page imitating Cloudflare "verify yo
 > 2. In the verification window, press **Ctrl + V**.
 > 3. Press **Enter** on your keyboard to finish.
 
-![ANY.RUN: the fake Cloudflare "Additional verification required" ClickFix page on lambardianviews.com](images/lambardianviews-01-clickfix-lure.jpg)
+![ANY.RUN: the fake Cloudflare "Additional verification required" ClickFix page on lambardianviews[.]com](images/lambardianviews-01-clickfix-lure.jpg)
 *Figure 1: The ClickFix lure. The page has already copied a PowerShell command to the clipboard; the "Verification prompt" field shows it as "Cloudflare security check (Ray ID: 949b32c259dd18b0)". Win+R opens the Run box, Ctrl+V pastes the command, Enter runs it.*
 
 ANY.RUN's network threat log flags the page with **"ET MALWARE Observed ClickFix Powershell Delivery Page Inbound"**.
@@ -202,7 +202,7 @@ The payload writes `DepartManager.vbs` and `DepartManager.bat` into the **Startu
 
 | Component | Status |
 |---|---|
-| `lambardianviews[.]com` | **Live**, resolves to 5.181.156.138 (MivoCloud, Moldova) |
+| `lambardianviews[.]com` | **Live**, resolves to 5.181.156[.]138 (MivoCloud, Moldova) |
 | First-stage / payload URLs (`/s`, `/p1`) | Served during the run |
 | C2 `185.121.233[.]13` | **Live** (VDSINA) |
 

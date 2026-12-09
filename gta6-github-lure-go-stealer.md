@@ -30,7 +30,7 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 
 | | |
 |---|---|
-| **Lure** | `github.com/GTA-6-CyberLeek-Full-Build` (organization profile README) |
+| **Lure** | `github[.]com/GTA-6-CyberLeek-Full-Build` (organization profile README) |
 | **Redirect chain** | `shanxisaide[.]com` → `yiwvywwuxkaz.github[.]io` → `sh-mylike[.]com` |
 | **Download** | `app-V521GGC0.zip` |
 | **Loader** | `install.exe`: legitimate PotterDraw 1.0.8.0 (0/68 on VirusTotal, first seen 2021) |
@@ -50,7 +50,7 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 flowchart TB
     subgraph LU["Lure"]
         direction TB
-        L1(["<b>github.com/GTA-6-CyberLeek-Full-Build</b><br/>organization README: 209 GB full build,<br/>DOWNLOAD INSTALL.EXE badge"])
+        L1(["<b>github[.]com/GTA-6-CyberLeek-Full-Build</b><br/>organization README: 209 GB full build,<br/>DOWNLOAD INSTALL.EXE badge"])
         L2(["<b>shanxisaide[.]com/s/file</b><br/>redirector"])
         L3(["<b>yiwvywwuxkaz.github[.]io/warrior/</b><br/>#quot;Package Setup#quot; on GitHub Pages"])
         L4(["<b>sh-mylike[.]com/kl/Warrior-Pearl</b><br/>download"])
@@ -92,7 +92,7 @@ flowchart TB
 <summary>Text version of the chain</summary>
 
 ```
-github.com/GTA-6-CyberLeek-Full-Build/.github        lure page
+github[.]com/GTA-6-CyberLeek-Full-Build/.github        lure page
   └─ hxxps://shanxisaide[.]com/s/file                 redirector
        └─ hxxps://yiwvywwuxkaz.github[.]io/warrior/      "Package Setup" (GitHub Pages)
             └─ hxxps://sh-mylike[.]com/kl/Warrior-Pearl     download

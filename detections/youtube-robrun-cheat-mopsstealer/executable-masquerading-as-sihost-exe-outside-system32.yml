@@ -1,0 +1,9 @@
+title: Executable masquerading as sihost.exe outside System32
+logsource: { category: process_creation, product: windows }
+detection:
+  sel:
+    OriginalFileName: 'sihost.exe'
+  filter:
+    Image|startswith: 'C:\Windows\System32\'
+  condition: sel and not filter
+level: high

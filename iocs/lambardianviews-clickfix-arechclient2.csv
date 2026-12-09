@@ -1,0 +1,13 @@
+type,indicator,caution,section,context
+domain,lambardianviews[.]com,,Network,lambardianviews[.]com | ClickFix lure domain
+url,hxxps://lambardianviews[.]com/s,,Network,hxxps://lambardianviews[.]com/s | First-stage PowerShell script
+url,hxxps://lambardianviews[.]com/p1,,Network,hxxps://lambardianviews[.]com/p1 | Payload (MSI) download
+url,hxxps://lambardianviews[.]com/callback.php,,Network,hxxps://lambardianviews[.]com/callback.php | Infection callback (204)
+ip,5.181.156[.]138,,Network,"5.181.156[.]138 | Delivery server (MivoCloud, MD)"
+ip,185.121.233[.]13:443,,Network,"185.121.233[.]13:443 | ArechClient2 C2 (VDSINA, NL)"
+sha256,89c28e7059e25d1e8cf5789d037f02e30da682ad7e7827482205353be39d2917,,Files,patch.msi (1 MB) | SHA-256 89c28e7059e25d1e8cf5789d037f02e30da682ad7e7827482205353be39d2917 | Malicious (dropper); not on VirusTotal
+sha256,9f14eaca921a75e44daeab2dcf7b9c3c82b3f2a20e66424b5c6992c6960ef75f,,Files,cab1.cab | SHA-256 9f14eaca921a75e44daeab2dcf7b9c3c82b3f2a20e66424b5c6992c6960ef75f | MSI cabinet; not on VirusTotal
+md5,39593e5f17f12e398b39d768c374c277,,Files,DepartManager.dat (28 KB) | MD5 39593e5f17f12e398b39d768c374c277 | Malicious AutoIt script; not on VirusTotal
+md5,470d24b15aad15579430abcf3569a9e7,,Files,engine.data (452 KB) | MD5 470d24b15aad15579430abcf3569a9e7 | Dropped with the script; not analyzed; not on VirusTotal
+sha256,5d69a932a077fee044b193c28e84564143f5c7e51079ab48e88fef74ab0b77b7,"legitimate, do not block",Files,Pave046.exe (1 MB) | SHA-256 5d69a932a077fee044b193c28e84564143f5c7e51079ab48e88fef74ab0b77b7<br>MD5 80cdd5f19d704a001589976bae277bab | Legitimate AutoIt3 interpreter; abused as loader. Do not block by hash alone
+md5,80cdd5f19d704a001589976bae277bab,"legitimate, do not block",Files,Pave046.exe (1 MB) | SHA-256 5d69a932a077fee044b193c28e84564143f5c7e51079ab48e88fef74ab0b77b7<br>MD5 80cdd5f19d704a001589976bae277bab | Legitimate AutoIt3 interpreter; abused as loader. Do not block by hash alone

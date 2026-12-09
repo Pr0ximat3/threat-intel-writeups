@@ -1,0 +1,10 @@
+title: WinGup (Notepad++ updater) running outside Notepad++ folder
+logsource: { category: process_creation, product: windows }
+detection:
+  sel:
+    Product|contains: 'Notepad++'
+    Description|contains: 'WinGup'
+  filter:
+    Image|contains: '\Notepad++\'
+  condition: sel and not filter
+level: high

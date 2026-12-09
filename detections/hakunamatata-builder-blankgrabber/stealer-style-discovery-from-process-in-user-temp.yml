@@ -1,0 +1,13 @@
+title: Stealer-style discovery from process in user Temp
+logsource: { product: windows, category: process_creation }
+detection:
+  parent:
+    ParentImage|contains: '\AppData\Local\Temp\'
+  child:
+    CommandLine|contains:
+      - 'netsh wlan show profile'
+      - 'Get-Clipboard'
+      - 'SecurityCenter2 Path AntivirusProduct'
+      - 'tree /A /F'
+  condition: parent and child
+level: high

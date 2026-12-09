@@ -1,0 +1,11 @@
+type,indicator,caution,section,context
+sha256,32c17652d98ae3781b562e3dabd5bf31d4722e1f574bb11b2aadb6a7b38dae22,,Files,"HakunaMatataBuilder.exe (wrapper, 6.2 MB) | 32c17652d98ae3781b562e3dabd5bf31d4722e1f574bb11b2aadb6a7b38dae22 | 1f522589ebd3ffc07919f3b51582122c"
+md5,1f522589ebd3ffc07919f3b51582122c,,Files,"HakunaMatataBuilder.exe (wrapper, 6.2 MB) | 32c17652d98ae3781b562e3dabd5bf31d4722e1f574bb11b2aadb6a7b38dae22 | 1f522589ebd3ffc07919f3b51582122c"
+sha256,facba0d8115b74521167fcadef2d6ae108cf41bf0c410b141b1c1b232b57720a,,Files,"%TEMP%\svchost.exe (BlankGrabber, 5.8 MB) | facba0d8115b74521167fcadef2d6ae108cf41bf0c410b141b1c1b232b57720a | 50c5a0fa2d51eb219191d886eba7892b"
+md5,50c5a0fa2d51eb219191d886eba7892b,,Files,"%TEMP%\svchost.exe (BlankGrabber, 5.8 MB) | facba0d8115b74521167fcadef2d6ae108cf41bf0c410b141b1c1b232b57720a | 50c5a0fa2d51eb219191d886eba7892b"
+sha256,75d671aaef845011c6bb680b9ed4259b79711a57d6f35ded3577b321efa6cee4,,Files,"%TEMP%\explorer.exe (decoy, 357 KB) | 75d671aaef845011c6bb680b9ed4259b79711a57d6f35ded3577b321efa6cee4 | 9cb647e411fae3e3e22733ae173f001f"
+md5,9cb647e411fae3e3e22733ae173f001f,,Files,"%TEMP%\explorer.exe (decoy, 357 KB) | 75d671aaef845011c6bb680b9ed4259b79711a57d6f35ded3577b321efa6cee4 | 9cb647e411fae3e3e22733ae173f001f"
+sha1,8625e2330c8cbba743cb28edb497b3cfcbba75b2,,Files,Wrapper SHA-1: 8625e2330c8cbba743cb28edb497b3cfcbba75b2 - imphash: f34d5f2d4577ed6d9ceec516c1f5a744
+imphash,f34d5f2d4577ed6d9ceec516c1f5a744,,Files,Wrapper SHA-1: 8625e2330c8cbba743cb28edb497b3cfcbba75b2 - imphash: f34d5f2d4577ed6d9ceec516c1f5a744
+domain,ip-api[.]com,"legitimate, do not block",Network,ip-api[.]com | External IP lookup by the stealer (legitimate service)
+domain,discord[.]com,"legitimate, do not block",Network,discord[.]com | Contacted by the stealer after the IP lookup (legitimate service)
