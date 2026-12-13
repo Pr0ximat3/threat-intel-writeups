@@ -1,7 +1,7 @@
 ---
 title: "YouTube \"GTA 6 PC Download\" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure (Published November 29, 2026)"
 date: 2026-11-29
-tags: [stealer, golang, youtube, google-sites, github, gta6, malware-distribution, phishing, threat-intel]
+tags: [stealer, golang, youtube, google-sites, github, gta6, roblox, cookie-theft, malware-distribution, phishing, threat-intel]
 ---
 
 # YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer That Contacts the Same Server as an Earlier GitHub Lure (Published November 29, 2026)
@@ -14,6 +14,7 @@ tags: [stealer, golang, youtube, google-sites, github, gta6, malware-distributio
 > - Campaign A: a pinned comment links a **Google Sites** page and an archive password; the page leads to a **GitHub release** holding `Mono.zip` and `HOUIDz.exe`, which ANY.RUN classifies as a **stealer**.
 > - `HOUIDz.exe` accessed Chrome's history, autofill and cookie files, sent about **540 KB** to `nole07[.]tattoo` and contacted `buggergame[.]onl`, the same domain contacted by the GTA 6 GitHub lure's payload.
 > - Other lures lead to a password-protected MediaFire archive, a SwissTransfer executable ANY.RUN tags `loader`, `stealc` and `stealer`, and a "HAZER MENU" sign-in page ANY.RUN flags as phishing.
+> - Update (December 5): Campaign B's Ash channel also links `rblxhub[.]cc`, a Roblox "Game Copier" page that ANY.RUN rates **malicious (phishing)**. Its code extracts a pasted Roblox `.ROBLOSECURITY` login cookie and posts it to `/api/send-cookie`.
 
 **Contents:** [Campaigns in this write-up](#campaigns-in-this-write-up) · [Campaign A: Phantaso → "MONO" → HOUIDz.exe](#campaign-a-phantaso--mono--houidzexe) · [Campaigns B to E: other lures found in the same search](#campaigns-b-to-e-other-lures-found-in-the-same-search) · [Status (rechecked 2026-11-30, 00:42–00:49 UTC)](#status-rechecked-2026-11-30-00420049-utc) · [Indicators of compromise](#indicators-of-compromise) · [Sources](#sources)
 
@@ -31,7 +32,7 @@ The YouTube search turned up five separate lures, each from a different channel.
 | | Campaign | Channel(s) | Leads to | Images |
 |---|---|---|---|---|
 | **A** | "MONO" | Phantaso (`@ardaltunel`) | Google Sites → GitHub release `Mono.zip` → `HOUIDz.exe` (ANY.RUN: stealer) | `images/youtube-gta6/a-phantaso-mono/` |
-| **B** | CosmoLoader / skillnorequired | Ash (`@lukesss-w2z`), Slake Salgger (`@SlakeSlagger`) | MediaFire `CosmoLoader.zip`; `skillnorequired[.]cc` | `images/youtube-gta6/b-ash-slake-cosmoloader/` |
+| **B** | CosmoLoader / skillnorequired | Ash (`@lukesss-w2z`), Slake Salgger (`@SlakeSlagger`) | MediaFire `CosmoLoader.zip`; `skillnorequired[.]cc`; Ash's later uploads → `rblxhub[.]cc` Roblox cookie page (ANY.RUN: phishing) | `images/youtube-gta6/b-ash-slake-cosmoloader/` |
 | **C** | GTA 6 PORT | GTA 6 PORT (`@gta_6_port`) | `goo[.]su` → SwissTransfer `setup_port.exe` (ANY.RUN: loader, stealc, stealer) | `images/youtube-gta6/c-gta6-port/` |
 | **D** | HAZER MENU | AKINORI MENU (`@akinorimenu705`) | `xhardhempus[.]net` → `/hazermenu/` sign-in page (ANY.RUN: phishing) | `images/youtube-gta6/d-akinori-hazermenu/` |
 | **E** | Renamed channel | `@desertv103` | "mod menu" and software-crack playlists; no download link found | `images/youtube-gta6/e-desertv103/` |
@@ -247,6 +248,65 @@ These came from the same YouTube searches on November 29, 2026. Campaign A (abov
 ![Campaign B: MediaFire page for CosmoLoader.zip, 114.94 MB, uploaded 2026-11-24](images/youtube-gta6/b-ash-slake-cosmoloader/b-02-mediafire-cosmoloader.jpg)
 *Campaign B: The MediaFire file linked from Ash's copy: 114.94 MB, uploaded November 24.*
 
+#### B1. Ash's other uploads: `rblxhub[.]cc` "Game Copier" (checked December 5, 2026)
+
+After `YfKKWJr_3Cw` was removed, the Ash channel was still online on December 5 with 35 subscribers and 25 videos, all posted about 11 days earlier. Titles include AI video/photo generator "All Models in One App", "Secret AI App ... [UNLIMITED]" and Roblox ones such as "COPY ANY ROBLOX GAME | No Key". The descriptions of 17 of the 25 videos were read:
+
+| Link in description | Videos |
+|---|---|
+| MediaFire folder `cosmohack2026` (the folder that held campaign B's `CosmoLoader.zip`) | `navFpiG3Hio`, `HVDtAlJWeDI`, `w1cvf_nQCyc`, `MQipDFQKQO8`, `cFW6HG0MLYQ` and others |
+| `hxxps://rblxhub[.]cc` | `uXYunVpmqbk`, `XdwOwvQeavM`, `xH7V7GG3Q9g` |
+| `rbxstudiohelp[.]cc` | `cahgxZtKgtg`, `4zJvnq-sYdM` |
+| `rblxtool[.]pro` | `0P1R3Khvgwc`, `cA23-fkXNsk` |
+| none | `yycKN67XRcA`, `oSk9TRzHhCY`, `xhLooWRhA9g`, `KQL8ZrNeQnQ`, `Kdmtqv5b1dQ` |
+
+The MediaFire folder was not rechecked after November 30, when it listed "No files found".
+
+- **Domain:** `rblxhub[.]cc` was registered on July 1, 2026 (registrar CNOBIN INFORMATION TECHNOLOGY LIMITED, Cloudflare nameservers). VirusTotal: 12/92, flagged phishing/malicious.
+- **Cloudflare warning:** opening `/game-copier` in ANY.RUN first shows Cloudflare's "Warning: Suspected Phishing — This website has been reported for potential phishing" page.
+- **ANY.RUN verdict:** malicious activity, tags `phishing` and `possible-phishing`, Suricata rule "Possible Social Engineering Attempted – Suspected Phishing Domain" ([46385563](https://app.any.run/tasks/46385563-fde8-4630-852f-15536a197ebf), [4e1ba5f4](https://app.any.run/tasks/4e1ba5f4-cee1-49b6-8514-ef2bbffe9e17)).
+- **The page:** headed "RBXHub". It asks visitors to "Paste your PowerShell script below" into a single input box, then click "Launch Process". The input is a password-type field.
+
+![Campaign B: rblxhub[.]cc Game Copier page asking for a PowerShell script](images/youtube-gta6/b-ash-slake-cosmoloader/b-03-rblxhub-game-copier.jpg)
+*Campaign B: `rblxhub[.]cc/game-copier` inside ANY.RUN: "Paste your PowerShell script below and let our engine handle the rest."*
+
+The submit handler is in the page's JavaScript (`/_next/static/chunks/0csr2szuzd0nf.js`). Read in Chrome DevTools inside the sandbox VM, it:
+
+1. Runs a regular expression on the pasted text to pull out a `.ROBLOSECURITY` cookie value beginning `_|WARNING:-DO-NOT-SHARE-THIS.`, the format of Roblox's login cookie.
+2. If no such value is found, shows "Invalid cookie! (not authenticated)" and stops.
+3. Otherwise shows "Validating… Please wait…" and sends the value with `fetch("/api/send-cookie", {method: "POST", body: JSON.stringify({cookie: …})})`.
+4. Shows "Done" if the server accepts it, or "Too fast" / "Rate limited" on HTTP 429.
+
+![Campaign B: page code extracting the .ROBLOSECURITY value](images/youtube-gta6/b-ash-slake-cosmoloader/b-05-rblxhub-cookie-regex.jpg)
+*Campaign B: the handler's regular expression for the `.ROBLOSECURITY` value (DevTools, inside ANY.RUN).*
+
+![Campaign B: page code posting the cookie to /api/send-cookie](images/youtube-gta6/b-ash-slake-cosmoloader/b-06-rblxhub-send-cookie-post.jpg)
+*Campaign B: the extracted value is sent as JSON to `/api/send-cookie`.*
+
+A test line holding an obviously fake placeholder value was submitted. The page answered "Invalid cookie! (not authenticated)", and DevTools recorded no request. The sandbox's keyboard input altered shifted characters, so the text did not reach the format the page checks for. **A live request to `/api/send-cookie` was therefore not captured.** What is shown above is the page's own code.
+
+![Campaign B: Invalid cookie error after the test submission](images/youtube-gta6/b-ash-slake-cosmoloader/b-04-rblxhub-invalid-cookie.jpg)
+*Campaign B: the page's response to the test submission, with DevTools Network open and empty.*
+
+The site's home page lists three more tools: "Clothing Copier", "Item Giver" and "Follower Bot". In a fourth run ([85ce4ccf](https://app.any.run/tasks/85ce4ccf-5ab5-499b-baf9-10c50df00188)):
+- The home page sent `POST /api/visit` when it loaded.
+- `/item-giver` showed the same Cloudflare "Suspected Phishing" warning, and ANY.RUN again rated the run malicious. Cloudflare's "Verify you are human" check did not pass in the sandbox, so the page behind it was not seen.
+- The other two tools were not reached.
+
+**`rbxstudiohelp[.]cc`**, also linked from Ash's videos (VirusTotal 1/92), runs the same code ([ANY.RUN 47c41d9c](https://app.any.run/tasks/47c41d9c-8448-4dc1-bc06-046d6a0ed324); verdict "No threats detected", with no Cloudflare warning).
+- The site is branded "StudioHelper – The #1 Roblox Studio Toolset". It offers "Chat Lock Bypass" and an "Uncopylocked Games Extractor".
+- The extractor page says "Paste your cookie in the box below, then click "Extract Game!"".
+- Its JavaScript has the same handler as `rblxhub[.]cc`: a `.ROBLOSECURITY` regular expression, then `fetch("/api/send-cookie", {method: "POST", … JSON.stringify({cookie: …})})`, plus the same `/api/visit` call.
+- Nothing was submitted on this site.
+
+![Campaign B: rbxstudiohelp[.]cc Uncopylocked Games Extractor asking for a cookie](images/youtube-gta6/b-ash-slake-cosmoloader/b-07-rbxstudiohelp-game-extractor.jpg)
+*Campaign B: `rbxstudiohelp[.]cc/tool/game-extractor`: "Paste your cookie in the box below".*
+
+![Campaign B: DevTools search showing /api/send-cookie and /api/visit on rbxstudiohelp[.]cc](images/youtube-gta6/b-ash-slake-cosmoloader/b-08-rbxstudiohelp-api-search.jpg)
+*Campaign B: DevTools search on `rbxstudiohelp[.]cc`: the same `/api/send-cookie` and `/api/visit` calls as `rblxhub[.]cc`.*
+
+The third domain, `rblxtool[.]pro` (VirusTotal 0/92), uses the same registrar and Cloudflare nameservers. It was not run in a sandbox.
+
 ### Campaign C: GTA 6 PORT (`setup_port.exe`)
 
 ![Campaign C: GTA 6 PORT video with goo[.]su link in the description](images/youtube-gta6/c-gta6-port/c-01-gta6port-video.jpg)
@@ -281,19 +341,20 @@ The common patterns across these videos:
 
 ## Status (rechecked 2026-11-30, 00:42–00:49 UTC)
 
-*The YouTube and `nole07[.]tattoo` rows were rechecked on December 8, 2026; the other rows are as at November 30.*
+*The YouTube and `nole07[.]tattoo` rows were rechecked on December 8, 2026; the `rblxhub[.]cc` row is from December 5; the other rows are as at November 30.*
 
 | Campaign | Item | Status | How checked |
 |---|---|---|---|
 | A, B, D | YouTube videos `L-Pi0LHQ_Zo` (Phantaso, 1.1K subscribers, 2,482 views), `GwB42G_a0xk` (Slake Salgger, 748 subscribers, 434 views), `c8W-gOMo1ig` and `WakU12zg0Bo` (AKINORI MENU, 356 subscribers, 1,764 and 482 views) | online on December 8, 2026. All four were reported "Spam or misleading" on November 30; YouTube report history still shows "Live". The `GwB42G_a0xk` description still links `skillnorequired[.]cc`; the `L-Pi0LHQ_Zo` description now reads "CHECK THE PINNED COMMENT FOR DOWNLOAD!"; the two AKINORI descriptions are now empty | YouTube report history / oEmbed / watch pages (December 8) |
-| B | YouTube video `YfKKWJr_3Cw` (Ash) | removed — reported "Spam or misleading" on November 29; on December 3, 2026 YouTube report history shows "Removed" and oEmbed returns 404 | YouTube report history / oEmbed |
-| C | YouTube video `oc8EXSeQGtY` ("GTA 6 PC Download now \| ACTUALLY WORKS") | removed — reported "Spam or misleading"; on November 30 the watch page showed "This video has been removed" and oEmbed returned 404 (15:08 UTC); YouTube report history shows "Removed" | YouTube oEmbed / report history |
+| B | YouTube video `YfKKWJr_3Cw` (Ash) | removed — reported "Spam or misleading" on November 29; on December 3, 2026 YouTube report history shows "Removed" and oEmbed returns 404. The Ash channel itself (`@lukesss-w2z`) was still online on December 5 with 35 subscribers and 25 videos (see B1) | YouTube report history / oEmbed / channel page |
+| C | YouTube video `oc8EXSeQGtY` ("GTA 6 PC Download now \| ACTUALLY WORKS") | removed — reported "Spam or misleading"; on November 30 the watch page showed "This video has been removed" and oEmbed returned 404 (15:08 UTC); YouTube report history shows "Removed". On December 5 the GTA 6 PORT channel showed 1 subscriber and no videos | YouTube oEmbed / report history / channel page |
 | E | YouTube channel `@desertv103` | online on December 3, 2026, still named "GTA 6 Mod Menu" | channel page title |
 | A | `sites.google[.]com/view/neoncoree/` | online, "MONO" page with DOWNLOAD SOFTWARE | [ANY.RUN 56afb293](https://app.any.run/tasks/56afb293-42c0-4763-9b16-040169f34685) |
 | A | `github[.]com/SparkGoldsmith/czxczx` | online; release assets unchanged since 21:47 UTC (`Mono.zip` `f957ecca…`, 13 downloads) | GitHub API |
 | A | `nole07[.]tattoo` | on registrar hold (`client hold`) on December 8, 2026; on November 30 it returned Cloudflare error 521 (origin down) | [ANY.RUN 734a2095](https://app.any.run/tasks/734a2095-093e-4352-a7b5-ed1ab2702fbf) |
 | A | `buggergame[.]onl` | online, default "Welcome to nginx!" page | [ANY.RUN 1560865e](https://app.any.run/tasks/1560865e-821b-43dc-a005-b64849a6ddba) |
 | C | SwissTransfer `01a226ce-…` (`setup_port.exe`) | online, "Expires in 1 day" | [ANY.RUN 5e0f1c45](https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5) |
+| B | `rblxhub[.]cc/game-copier` (linked from Ash's `uXYunVpmqbk`, `XdwOwvQeavM`, `xH7V7GG3Q9g`) | online on December 5, 2026, behind Cloudflare's "Suspected Phishing" warning; Ash channel online (35 subscribers, 25 videos); not yet reported | [ANY.RUN 4e1ba5f4](https://app.any.run/tasks/4e1ba5f4-cee1-49b6-8514-ef2bbffe9e17) |
 | B | MediaFire `CosmoLoader.zip` (folder `cosmohack2026`) | reported to MediaFire; on November 30 at 14:18 UTC MediaFire replied (request #1221644) that it "reviewed and processed" the report and "took the necessary measures to ensure that the reported content is appropriately flagged." At 15:08 UTC the file page showed a MediaFire malware advisory ("PROCEED WITH CAUTION" / "Download at Your Own Risk", file "detected as malicious") and the folder page listed "No files found." | MediaFire file/folder page |
 | D | `xhardhempus[.]net/hazermenu/` | Cloudflare showed a "Warning: Suspected Phishing" interstitial before the page; on November 30 at 03:09 UTC Hostinger replied to our report that "the listed service(s) have been suspended" (not re-checked since) | [ANY.RUN daaf5422](https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb) |
 
@@ -314,6 +375,10 @@ The common patterns across these videos:
 | `hxxps://github[.]com/SparkGoldsmith/czxczx/releases/download/z/Mono.zip` | download |
 | `nole07[.]tattoo` | contacted by `HOUIDz.exe` (17 POSTs, ~540 KB sent) |
 | `buggergame[.]onl` | contacted by `HOUIDz.exe` (10 POSTs) and by the earlier GitHub lure's payload |
+| `hxxps://rblxhub[.]cc/game-copier` | Roblox "Game Copier" page linked from Ash's videos (campaign B) |
+| `hxxps://rblxhub[.]cc/api/send-cookie` | endpoint the page's code posts the extracted `.ROBLOSECURITY` value to |
+| `hxxps://rbxstudiohelp[.]cc/tool/game-extractor` | "Uncopylocked Games Extractor" page with the same `/api/send-cookie` handler (campaign B) |
+| `rblxtool[.]pro` | other domain linked from Ash's videos (not sandboxed) |
 | `104.21.8[.]151`, `104.21.67[.]154`, `172.67.139[.]169`, `172.67.177[.]239` | Cloudflare addresses the two contacted domains resolved to (shared hosting; do not block on their own) |
 
 ### Files
@@ -342,6 +407,7 @@ The runtime DLLs were not checked against genuine Microsoft files; do not block 
 | YouTube | Phantaso `@ardaltunel` (`UCgPA_HKTTXfBnPaTUReiX9g`) |
 | GitHub | `SparkGoldsmith` |
 | Google Sites | `neoncoree` |
+| YouTube | Ash `@lukesss-w2z` |
 
 ---
 
@@ -367,3 +433,15 @@ Credit to the public platforms whose data this write-up relies on:
   https://app.any.run/tasks/5e0f1c45-01bd-4173-b9c9-3e278de280b5
 - **ANY.RUN**: status check after the abuse report  
   https://app.any.run/tasks/daaf5422-b700-4f90-8151-97463e22ecdb
+- **ANY.RUN**: campaign B, `rblxhub[.]cc/game-copier`  
+  https://app.any.run/tasks/46385563-fde8-4630-852f-15536a197ebf
+- **ANY.RUN**: campaign B, `rblxhub[.]cc` page code and test submission  
+  https://app.any.run/tasks/4e1ba5f4-cee1-49b6-8514-ef2bbffe9e17
+- **ANY.RUN**: campaign B, `rbxstudiohelp[.]cc`  
+  https://app.any.run/tasks/47c41d9c-8448-4dc1-bc06-046d6a0ed324
+- **ANY.RUN**: campaign B, `rblxhub[.]cc` other tools  
+  https://app.any.run/tasks/85ce4ccf-5ab5-499b-baf9-10c50df00188
+- **VirusTotal**: `rblxhub[.]cc` domain detections  
+  https://www.virustotal.com/gui/domain/rblxhub.cc
+- **RDAP**: registration data for `rblxhub[.]cc`, `rbxstudiohelp[.]cc`, `rblxtool[.]pro`  
+  https://rdap.org/
