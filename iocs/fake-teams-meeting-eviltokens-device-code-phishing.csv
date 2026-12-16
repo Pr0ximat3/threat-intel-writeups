@@ -1,0 +1,10 @@
+type,indicator,caution,section,context
+url,hxxps://cutt[.]ly/XyDdxvYU,,Network,URL | hxxps://cutt[.]ly/XyDdxvYU | First-stage shortener
+url,hxxps://share[.]google/GAyWzmfkNq59VZtAM,,Network,URL | hxxps://share[.]google/GAyWzmfkNq59VZtAM | Google share-link redirect
+domain,teammeeting7826371100.b-cdn[.]net,,Network,Domain | teammeeting7826371100.b-cdn[.]net | Phishing page (Bunny CDN)
+ip,185.111.111[.]155,"shared infrastructure, do not block on its own",Network,"IP | 185.111.111[.]155 | Bunny CDN edge serving the page (shared, don't block on its own)"
+url,hxxps://teammeeting7826371100.b-cdn[.]net/index%20(12).html,,Network,URL | hxxps://teammeeting7826371100.b-cdn[.]net/index%20(12).html | Landing page
+domain,status.hci-marketingchain[.]net,,Network,Domain | status.hci-marketingchain[.]net | EvilTokens backend
+domain,hci-marketingchain[.]net,,Network,Domain | hci-marketingchain[.]net | Parent domain of the backend
+ip,172.67.177[.]180,"shared infrastructure, do not block on its own",Network,"IP | 172.67.177[.]180, 104.21.17[.]168 | Cloudflare front for the backend (shared, don't block on their own)"
+ip,104.21.17[.]168,"shared infrastructure, do not block on its own",Network,"IP | 172.67.177[.]180, 104.21.17[.]168 | Cloudflare front for the backend (shared, don't block on their own)"

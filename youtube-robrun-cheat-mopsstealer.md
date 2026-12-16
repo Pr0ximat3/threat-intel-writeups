@@ -113,7 +113,7 @@ The video was uploaded on December 2, 2026 to the channel Povagowani, which show
 > ...
 > 3. Disable Windows Smart Screen, as well as update the Visual C++ package
 
-![YouTube video "Rob Run Cheat 2026" on the Povagowani channel with the MediaFire link, password and antivirus instructions](images/robrun-01-youtube-lure.jpg)
+![YouTube video "Rob Run Cheat 2026" on the Povagowani channel with the MediaFire link, password and antivirus instructions](images/robrun-mopsstealer/robrun-01-youtube-lure.jpg)
 *Figure 1: The lure video and its description. Source: YouTube.*
 
 ### 2. Download: a password-protected RAR on MediaFire
@@ -125,7 +125,7 @@ The folder `9h8macsc72pgs/RobRun` holds `RobRun.rar` (1.4 MB). The MediaFire fil
 | `RobRun\LeagueClient.exe` | 804,688 bytes |
 | `RobRun\libcurl.dll` | 14,410,488 bytes |
 
-![WinRAR showing gup.xml, LeagueClient.exe and libcurl.dll inside RobRun.rar, and the ANY.RUN file log showing LeagueClient.exe writing JUr3pAdA.exe](images/robrun-02-archive-and-drop.jpg)
+![WinRAR showing gup.xml, LeagueClient.exe and libcurl.dll inside RobRun.rar, and the ANY.RUN file log showing LeagueClient.exe writing JUr3pAdA.exe](images/robrun-mopsstealer/robrun-02-archive-and-drop.jpg)
 *Figure 2: The three files inside `RobRun.rar`. The file log below shows `LeagueClient.exe` writing the 782 KB `JUr3pAdA.exe` to `%TEMP%` at 123 seconds. Source: [ANY.RUN 0eaa845b](https://app.any.run/tasks/0eaa845b-3170-4046-b205-b2489f38a32e).*
 
 ### 3. Loader: the Notepad++ updater loads a bundled libcurl.dll
@@ -149,13 +149,13 @@ Right after the DLL loads, the chain starts PowerShell with a hidden window and 
 
 The real `sihost.exe` (Shell Infrastructure Host) lives in `C:\Windows\System32` and is signed by Microsoft. On VirusTotal, 32 of 61 vendors flag the file. Labels include `Trojan-Spy.Win64.MopsStealer` (Ikarus), `Win64/Agent.CTJ` (ESET) and many `HackTool.Knotweed` variants; the popular threat label is `trojan.knotweed/fakems`. A VirusTotal community comment from THOR reports a match on the YARA rule `HKTL_UAC_Bypass_CMSTPLUA_COM_May21` (Florian Roth, Nextron Systems), which "detects UAC bypass using CMSTPLUA COM interface". VirusTotal lists `RobRun.rar` (21/60) and `RobRun.zip` (26/64) among the file's execution parents.
 
-![VirusTotal showing 32 of 61 vendors flagging c124ff59... as malicious, file name sihost.exe, popular label trojan.knotweed/fakems](images/robrun-04-virustotal-32-61.jpg)
+![VirusTotal showing 32 of 61 vendors flagging c124ff59... as malicious, file name sihost.exe, popular label trojan.knotweed/fakems](images/robrun-mopsstealer/robrun-04-virustotal-32-61.jpg)
 *Figure 3: The dropped payload on VirusTotal. Source: [VirusTotal](https://www.virustotal.com/gui/file/c124ff59e1be8cb5938c6b01c6e35e21e2741f3a664125310d3968d15b176b56).*
 
 ### 6. MediaFire blocks the file
 When we reran the chain on December 3, 2026, the MediaFire file page showed "File Access Blocked" and "PROCEED WITH CAUTION". Downloading now requires ticking "I understand this file has been detected as malicious".
 
-![MediaFire page for RobRun.rar showing File Access Blocked, uploaded from Morocco on December 2, 2026](images/robrun-03-mediafire-blocked.jpg)
+![MediaFire page for RobRun.rar showing File Access Blocked, uploaded from Morocco on December 2, 2026](images/robrun-mopsstealer/robrun-03-mediafire-blocked.jpg)
 *Figure 4: MediaFire's block page for `RobRun.rar`. Source: [ANY.RUN 0eaa845b](https://app.any.run/tasks/0eaa845b-3170-4046-b205-b2489f38a32e).*
 
 ---

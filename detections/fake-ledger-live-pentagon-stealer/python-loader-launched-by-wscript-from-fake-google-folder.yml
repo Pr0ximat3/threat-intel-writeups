@@ -1,0 +1,10 @@
+title: Python Loader Launched by WScript from Fake Google Folder
+logsource: { category: process_creation, product: windows }
+detection:
+  parent:
+    ParentImage|endswith: '\wscript.exe'
+  child:
+    Image|endswith: '\python.exe'
+    Image|contains: '\AppData\Roaming\Google\python\'
+  condition: parent and child
+level: high

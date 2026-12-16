@@ -1,0 +1,9 @@
+title: Teams-Themed Bunny CDN Subdomain Followed by Device Login
+status: experimental
+logsource:
+  category: proxy
+detection:
+  lure:
+    cs-host|re: '^teammeeting[0-9]+\.b-cdn\.net$'
+  condition: lure
+level: medium

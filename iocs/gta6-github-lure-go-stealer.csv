@@ -1,0 +1,14 @@
+type,indicator,caution,section,context
+url,github[.]com/GTA-6-CyberLeek-Full-Build,,Network,github[.]com/GTA-6-CyberLeek-Full-Build | Lure
+url,hxxps://shanxisaide[.]com/s/file,,Network,hxxps://shanxisaide[.]com/s/file | Redirector
+url,hxxps://yiwvywwuxkaz.github[.]io/warrior/,,Network,hxxps://yiwvywwuxkaz.github[.]io/warrior/ | Redirector (GitHub Pages)
+url,hxxps://yiwvywwuxkaz.github[.]io/huang/,,Network,"hxxps://yiwvywwuxkaz.github[.]io/huang/ | Redirector (GitHub Pages, same target)"
+url,github[.]com/yiwvywwuxkaz,,Network,github[.]com/yiwvywwuxkaz | GitHub organization hosting both Pages sites
+url,hxxps://sh-mylike[.]com/kl/Warrior-Pearl,,Network,hxxps://sh-mylike[.]com/kl/Warrior-Pearl | Download
+domain,vibhe0[.]tattoo,,Network,vibhe0[.]tattoo | C2 / exfiltration
+domain,buggergame[.]onl,,Network,buggergame[.]onl | C2
+sha256,a9011124354bae6560dfeedd67d661fd1f8aef82ba46c8140e8589b0eb6cb367,,Files,d3dx9_26.dll (8.05 MB) | SHA-256 a9011124354bae6560dfeedd67d661fd1f8aef82ba46c8140e8589b0eb6cb367<br>MD5 d284a70a3ec8e18f637feebc66919db4 | 38/67 on VirusTotal; several engines detect it as a stealer
+md5,d284a70a3ec8e18f637feebc66919db4,,Files,d3dx9_26.dll (8.05 MB) | SHA-256 a9011124354bae6560dfeedd67d661fd1f8aef82ba46c8140e8589b0eb6cb367<br>MD5 d284a70a3ec8e18f637feebc66919db4 | 38/67 on VirusTotal; several engines detect it as a stealer
+md5,7107adefdc607e8e3a6dfe7102d0e07f,,Files,"RNyZi8Ng5asPa9DPaim9s.exe (953 KB) | MD5 7107adefdc607e8e3a6dfe7102d0e07f | Malicious (dropped, persists)"
+sha256,496d1c75257ec33af07d2095084736d71837f5191615ca6b166ca12097e30863,"legitimate, do not block",Files,install.exe (5.35 MB) | SHA-256 496d1c75257ec33af07d2095084736d71837f5191615ca6b166ca12097e30863<br>MD5 8a3871a90593aa3d4e57b33cefe9f070 | Legitimate PotterDraw; abused as loader. Do not block by hash alone
+md5,8a3871a90593aa3d4e57b33cefe9f070,"legitimate, do not block",Files,install.exe (5.35 MB) | SHA-256 496d1c75257ec33af07d2095084736d71837f5191615ca6b166ca12097e30863<br>MD5 8a3871a90593aa3d4e57b33cefe9f070 | Legitimate PotterDraw; abused as loader. Do not block by hash alone

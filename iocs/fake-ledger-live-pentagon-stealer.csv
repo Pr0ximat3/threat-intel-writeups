@@ -1,0 +1,22 @@
+type,indicator,caution,section,context
+domain,marsalek[.]cy,,Network,marsalek[.]cy
+ip,185.178.208[.]168,,Network,185.178.208[.]168
+url,hxxps://marsalek[.]cy/paste?userid=5&is_exe=1,,Network,hxxps://marsalek[.]cy/paste?userid=5&is_exe=1
+url,hxxps://marsalek[.]cy/create_log,,Network,hxxps://marsalek[.]cy/create_log
+url,hxxps://marsalek[.]cy/log_data,,Network,hxxps://marsalek[.]cy/log_data
+url,hxxps://marsalek[.]cy/logging/errors,,Network,hxxps://marsalek[.]cy/logging/errors
+url,hxxps://marsalek[.]cy/build,,Network,hxxps://marsalek[.]cy/build
+url,hxxps://marsalek[.]cy/buildps,,Network,hxxps://marsalek[.]cy/buildps
+url,hxxps://marsalek[.]cy/buildcaptcha,,Network,hxxps://marsalek[.]cy/buildcaptcha
+url,hxxps://i.postimg[.]cc/k4zrz92z/111.png,low confidence,Network,hxxps://i.postimg[.]cc/k4zrz92z/111.png        (loaded by the panel; low confidence)
+url,hxxps://github[.]com/immemtary/ledger-larp-wallet,,Delivery,hxxps://github[.]com/immemtary/ledger-larp-wallet
+url,hxxps://github[.]com/immemtary/ledger-larp-wallet/blob/main/Ledger%20Live.exe,,Delivery,hxxps://github[.]com/immemtary/ledger-larp-wallet/blob/main/Ledger%20Live.exe
+url,hxxps://github[.]com/aysehattay31-coder/ledger-larp-wallet,,Delivery,hxxps://github[.]com/aysehattay31-coder/ledger-larp-wallet
+url,hxxps://github[.]com/lolaancarass-alt/ledger-larp-wallet,,Delivery,hxxps://github[.]com/lolaancarass-alt/ledger-larp-wallet
+url,hxxps://github[.]com/commend25/ledger-larp-wallet,,Delivery,hxxps://github[.]com/commend25/ledger-larp-wallet
+url,hxxps://github[.]com/BambyKo/ledger-larp-wallet,,Delivery,hxxps://github[.]com/BambyKo/ledger-larp-wallet
+url,hxxps://github[.]com/metalmyst/ledger-larp-wallet,,Delivery,hxxps://github[.]com/metalmyst/ledger-larp-wallet
+url,hxxps://github[.]com/mahicheat00/ledger-larp-wallet,,Delivery,hxxps://github[.]com/mahicheat00/ledger-larp-wallet
+url,hxxps://github[.]com/yackary122-beep/ledger-larp-wallet,,Delivery,hxxps://github[.]com/yackary122-beep/ledger-larp-wallet
+url,hxxps://github[.]com/evildilldough/ledger-larp-wallet,,Delivery,hxxps://github[.]com/evildilldough/ledger-larp-wallet
+url,hxxps://github[.]com/nardixxx86/ledger-larp-wallet,,Delivery,hxxps://github[.]com/nardixxx86/ledger-larp-wallet

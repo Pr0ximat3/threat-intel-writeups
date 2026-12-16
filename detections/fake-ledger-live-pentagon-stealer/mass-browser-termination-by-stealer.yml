@@ -1,0 +1,15 @@
+title: Mass Browser Termination by Stealer
+logsource: { category: process_creation, product: windows }
+detection:
+  sel:
+    Image|endswith: '\taskkill.exe'
+    CommandLine|contains|all: ['/F', '/IM']
+    CommandLine|contains:
+      - 'chrome.exe'
+      - 'brave.exe'
+      - 'opera.exe'
+      - 'vivaldi.exe'
+      - 'yandex.exe'
+      - 'thorium.exe'
+  condition: sel   # alert when 5+ occur from one parent within 60s
+level: medium

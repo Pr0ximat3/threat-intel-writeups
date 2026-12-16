@@ -1,0 +1,24 @@
+type,indicator,caution,section,context
+url,hxxps://www.youtube[.]com/watch?v=L-Pi0LHQ_Zo,,URLs and domains,hxxps://www.youtube[.]com/watch?v=L-Pi0LHQ_Zo | lure video
+url,hxxps://sites.google[.]com/view/neoncoree/,,URLs and domains,"hxxps://sites.google[.]com/view/neoncoree/ | landing page (""MONO"")"
+url,hxxps://github[.]com/SparkGoldsmith/iaqhroec/releases/download/z/Mono.zip,,URLs and domains,hxxps://github[.]com/SparkGoldsmith/iaqhroec/releases/download/z/Mono.zip | download (old repository name)
+url,hxxps://github[.]com/SparkGoldsmith/czxczx/releases/download/z/Mono.zip,,URLs and domains,hxxps://github[.]com/SparkGoldsmith/czxczx/releases/download/z/Mono.zip | download
+domain,nole07[.]tattoo,,URLs and domains,"nole07[.]tattoo | contacted by HOUIDz.exe (17 POSTs, ~540 KB sent)"
+domain,buggergame[.]onl,,URLs and domains,buggergame[.]onl | contacted by HOUIDz.exe (10 POSTs) and by the earlier GitHub lure's payload
+ip,104.21.8[.]151,"shared infrastructure, do not block on its own",URLs and domains,"104.21.8[.]151, 104.21.67[.]154, 172.67.139[.]169, 172.67.177[.]239 | Cloudflare addresses the two contacted domains resolved to (shared hosting; do not block on their own)"
+ip,104.21.67[.]154,"shared infrastructure, do not block on its own",URLs and domains,"104.21.8[.]151, 104.21.67[.]154, 172.67.139[.]169, 172.67.177[.]239 | Cloudflare addresses the two contacted domains resolved to (shared hosting; do not block on their own)"
+ip,172.67.139[.]169,"shared infrastructure, do not block on its own",URLs and domains,"104.21.8[.]151, 104.21.67[.]154, 172.67.139[.]169, 172.67.177[.]239 | Cloudflare addresses the two contacted domains resolved to (shared hosting; do not block on their own)"
+ip,172.67.177[.]239,"shared infrastructure, do not block on its own",URLs and domains,"104.21.8[.]151, 104.21.67[.]154, 172.67.139[.]169, 172.67.177[.]239 | Cloudflare addresses the two contacted domains resolved to (shared hosting; do not block on their own)"
+sha256,35dc40e2e537f2b53f2ec31d9ee502b4ce0c96f3280ef4a8d5edd496c7fb5663,,Files,"Mono.zip | SHA-256 35dc40e2e537f2b53f2ec31d9ee502b4ce0c96f3280ef4a8d5edd496c7fb5663 (GitHub release metadata, recorded Nov 29 before the sandbox download)"
+sha256,f957ecca10df56440df51e5e9b11d28e23a9c3f36662ed7101e89a116746a5d7,,Files,"Mono.zip (re-upload, 2026-11-29 21:47 UTC) | SHA-256 f957ecca10df56440df51e5e9b11d28e23a9c3f36662ed7101e89a116746a5d7"
+sha256,e3d24518a487164eeabdaa8f213438638697bfd2eb5b5d0da9e94a1fe2860a9f,,Files,"setup_port.exe (GTA 6 PORT lure) | SHA-256 e3d24518a487164eeabdaa8f213438638697bfd2eb5b5d0da9e94a1fe2860a9f, MD5 403239f6dde626c670f114874c2efa04"
+md5,403239f6dde626c670f114874c2efa04,,Files,"setup_port.exe (GTA 6 PORT lure) | SHA-256 e3d24518a487164eeabdaa8f213438638697bfd2eb5b5d0da9e94a1fe2860a9f, MD5 403239f6dde626c670f114874c2efa04"
+sha256,78b4bfa6b51ba735dedfe79896f4be474149661c351515ef21cd25a513ae3ba0,,Files,w6IErW.rar | SHA-256 78b4bfa6b51ba735dedfe79896f4be474149661c351515ef21cd25a513ae3ba0 (same release; not analyzed)
+md5,dde97257d6e593c1949cfd546926f49d,,Files,HOUIDz.exe | MD5 dde97257d6e593c1949cfd546926f49d
+md5,a9ba9f574c532029f72626398082fce4,,Files,DLL\msvcp140.dll | MD5 a9ba9f574c532029f72626398082fce4
+md5,7c4f705ccdaca59c6dec944a2a89eed5,,Files,DLL\msvcp140_1.dll | MD5 7c4f705ccdaca59c6dec944a2a89eed5
+md5,c2e5d8e082306008f0ecda3e7e0a1d1a,,Files,DLL\api-ms-win-core-console-l1-1-0.dll | MD5 c2e5d8e082306008f0ecda3e7e0a1d1a
+md5,c80f59b9139f22c997e0ae627eda8491,,Files,DLL\api-ms-win-core-console-l1-2-0.dll | MD5 c80f59b9139f22c997e0ae627eda8491
+md5,901ed4adafd0d3e4b33dfbcc32d043c1,,Files,DLL\api-ms-win-core-datetime-l1-1-0.dll | MD5 901ed4adafd0d3e4b33dfbcc32d043c1
+md5,45b9a8e0158569c5ff60e14aad2662c3,,Files,DLL\api-ms-win-core-debug-l1-1-0.dll | MD5 45b9a8e0158569c5ff60e14aad2662c3
+md5,da80845a4f6f2c744e2a619bf777f947,,Files,%TEMP%\cfmepkojgnkahbmgablgdahdomjdppgf.zip | MD5 da80845a4f6f2c744e2a619bf777f947 (created in the sandbox)
