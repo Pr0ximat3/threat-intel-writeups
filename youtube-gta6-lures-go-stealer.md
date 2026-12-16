@@ -31,11 +31,11 @@ The YouTube search turned up five separate lures, each from a different channel.
 
 | | Campaign | Channel(s) | Leads to | Images |
 |---|---|---|---|---|
-| **A** | "MONO" | Phantaso (`@ardaltunel`) | Google Sites → GitHub release `Mono.zip` → `HOUIDz.exe` (ANY.RUN: stealer) | `images/youtube-gta6/a-phantaso-mono/` |
-| **B** | CosmoLoader / skillnorequired | Ash (`@lukesss-w2z`), Slake Salgger (`@SlakeSlagger`) | MediaFire `CosmoLoader.zip`; `skillnorequired[.]cc`; Ash's later uploads → `rblxhub[.]cc` Roblox cookie page (ANY.RUN: phishing) | `images/youtube-gta6/b-ash-slake-cosmoloader/` |
-| **C** | GTA 6 PORT | GTA 6 PORT (`@gta_6_port`) | `goo[.]su` → SwissTransfer `setup_port.exe` (ANY.RUN: loader, stealc, stealer) | `images/youtube-gta6/c-gta6-port/` |
-| **D** | HAZER MENU | AKINORI MENU (`@akinorimenu705`) | `xhardhempus[.]net` → `/hazermenu/` sign-in page (ANY.RUN: phishing) | `images/youtube-gta6/d-akinori-hazermenu/` |
-| **E** | Renamed channel | `@desertv103` | "mod menu" and software-crack playlists; no download link found | `images/youtube-gta6/e-desertv103/` |
+| **A** | "MONO" | Phantaso (`@ardaltunel`) | Google Sites → GitHub release `Mono.zip` → `HOUIDz.exe` (ANY.RUN: stealer) | [`images/youtube-gta6/a-phantaso-mono/`](images/youtube-gta6/a-phantaso-mono/) |
+| **B** | CosmoLoader / skillnorequired | Ash (`@lukesss-w2z`), Slake Salgger (`@SlakeSlagger`) | MediaFire `CosmoLoader.zip`; `skillnorequired[.]cc`; Ash's later uploads → `rblxhub[.]cc` Roblox cookie page (ANY.RUN: phishing) | [`images/youtube-gta6/b-ash-slake-cosmoloader/`](images/youtube-gta6/b-ash-slake-cosmoloader/) |
+| **C** | GTA 6 PORT | GTA 6 PORT (`@gta_6_port`) | `goo[.]su` → SwissTransfer `setup_port.exe` (ANY.RUN: loader, stealc, stealer) | [`images/youtube-gta6/c-gta6-port/`](images/youtube-gta6/c-gta6-port/) |
+| **D** | HAZER MENU | AKINORI MENU (`@akinorimenu705`) | `xhardhempus[.]net` → `/hazermenu/` sign-in page (ANY.RUN: phishing) | [`images/youtube-gta6/d-akinori-hazermenu/`](images/youtube-gta6/d-akinori-hazermenu/) |
+| **E** | Renamed channel | `@desertv103` | "mod menu" and software-crack playlists; no download link found | [`images/youtube-gta6/e-desertv103/`](images/youtube-gta6/e-desertv103/) |
 
 Campaign A is analyzed in full first; campaigns B to E follow.
 
@@ -154,8 +154,8 @@ GitHub answers with a 301 redirect to `SparkGoldsmith/czxczx`, because the repos
 
 Assets were replaced on November 29, the same day as this analysis, which changed their hashes. The video itself shows an earlier download link on a different GitHub account, `trenchskinkrefinery/bvvmuwbo`, which had already been removed when checked. The archive was replaced once more at 21:47 UTC on November 29 (new SHA-256 `f957ecca…`). The sandbox downloaded the file at about 21:43 UTC. The last release metadata recorded before that time lists `Mono.zip` as 2,616,623 bytes with SHA-256 `35dc40e2…`; the file was not hashed inside the sandbox.
 
-![Campaign A: GitHub release "C" on SparkGoldsmith/czxczx with Mono.zip, Rar.exe and w6IErW.rar](images/youtube-gta6/a-phantaso-mono/a-03-github-release.jpg)
-*Campaign A: The GitHub release, viewed inside ANY.RUN, after the November 29 re-upload.*
+![Campaign A: GitHub release "C" on SparkGoldsmith/czxczx, tag z, marked Latest, with 5 assets](images/youtube-gta6/a-phantaso-mono/a-03-github-release.jpg)
+*Campaign A: The GitHub release, viewed inside ANY.RUN, after the November 29 re-upload. The page counts 5 assets; the file list was still loading.*
 
 #### A4. The archive
 

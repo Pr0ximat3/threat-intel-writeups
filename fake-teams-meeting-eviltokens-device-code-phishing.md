@@ -45,7 +45,7 @@ The device code flow exists so that devices without a proper keyboard or browser
 
 EvilTokens simply puts the attacker in the role of "the device":
 
-![Swimlane chart of the device code phishing flow across the victim, the fake Teams page, the EvilTokens backend and Microsoft](images/eviltokens-device-code-swimlane.svg)
+![Swimlane chart of the device code phishing flow across the victim, the fake Teams page, the EvilTokens backend and Microsoft](images/teams-eviltokens/eviltokens-device-code-swimlane.svg)
 *The device code flow step by step, one column per party. Solid boxes were recorded in the ANY.RUN run. Dashed boxes are server-to-server steps between the backend and Microsoft, which the sandbox cannot see, or steps not performed there (no account signed in). Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 <details>
@@ -156,7 +156,7 @@ The landing page sits on a throwaway Bunny CDN subdomain, `teammeeting7826371100
 
 The page uses Microsoft and Teams branding, says *"This meeting requires authentication. Complete the verification to continue."* and shows a fake meeting card for **"Proxima Group"**, organized by **"Charles Chen"** at 10:00am. Its only button is **"Get verification code"**.
 
-![Fake Microsoft Teams page reading "Sign in to join your meeting" with a "Proxima Group" meeting card and a "Get verification code" button](images/eviltokens-01-teams-lure.jpg)
+![Fake Microsoft Teams page reading "Sign in to join your meeting" with a "Proxima Group" meeting card and a "Get verification code" button](images/teams-eviltokens/eviltokens-01-teams-lure.jpg)
 *Figure 1: The lure. A fake Teams "Sign in to join your meeting" page on `teammeeting7826371100.b-cdn[.]net`. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 ### 3. The attacker requests a real Microsoft device code
@@ -169,14 +169,14 @@ When the victim clicks the button, the page calls the kit's backend at `status.h
 
 The page displays the code, **`DDRSNYRJS`**, with a **"Copy code"** button, a **"Join meeting"** button and a countdown, *"Code expires in 10:00"*. The countdown adds urgency and matches the real lifetime of a Microsoft device code.
 
-![Fake Teams page showing "Your verification code: DDRSNYRJS" with Copy code and Join meeting buttons and "Code expires in 10:00"](images/eviltokens-02-device-code.jpg)
+![Fake Teams page showing "Your verification code: DDRSNYRJS" with Copy code and Join meeting buttons and "Code expires in 10:00"](images/teams-eviltokens/eviltokens-02-device-code.jpg)
 *Figure 2: The device code issued by Microsoft to the attacker's backend, presented as a "meeting verification code". Note the `blob:` URL in the address bar. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 ### 4. The victim is sent to the real Microsoft page
 
 "Join meeting" opens a small pop-up window at the genuine `microsoft.com/devicelogin`, which redirects to `login.microsoftonline.com/common/oauth2/deviceauth`. Microsoft's own page asks the victim to *"Enter code to allow access"* and even warns *"Do not enter codes from sources you don't trust."*
 
-![Real Microsoft "Enter code to allow access" page open in a pop-up over the fake Teams page](images/eviltokens-03-enter-code.jpg)
+![Real Microsoft "Enter code to allow access" page open in a pop-up over the fake Teams page](images/teams-eviltokens/eviltokens-03-enter-code.jpg)
 *Figure 3: The real Microsoft code-entry page, opened by the phishing page in a pop-up. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 After the code is entered, Microsoft shows the sign-in prompt. This screen gives the attack away, if the victim reads it:
@@ -185,19 +185,19 @@ After the code is entered, Microsoft shows the sign-in prompt. This screen gives
 
 The "other device" is the attacker's backend. The client it requested tokens for is **Microsoft Authentication Broker**, a first-party Microsoft app. Attackers favor this client in device code phishing because its tokens can be used to go further than a single app, such as registering a device in the victim's tenant and obtaining longer-lived credentials. (Denmark is where Microsoft located the backend's request. The backend itself is hidden behind Cloudflare.)
 
-![Real Microsoft sign-in page reading "You're signing in to Microsoft Authentication Broker on another device located in Denmark"](images/eviltokens-04-ms-signin.jpg)
+![Real Microsoft sign-in page reading "You're signing in to Microsoft Authentication Broker on another device located in Denmark"](images/teams-eviltokens/eviltokens-04-ms-signin.jpg)
 *Figure 4: Microsoft's genuine sign-in prompt. It names the client, Microsoft Authentication Broker, and says the requesting device is in Denmark. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 ### 5. Keeping the victim calm, and keeping them going
 
 Behind the pop-up, the fake page switches to a **"Sign-in approved"** screen with a badge reading *"Approval confirmed: Legitimate Request. Approved by Microsoft."*, a progress tracker (*"Awaiting approval to join this meeting on this device"*) and *"Keep this page open. This usually takes only a few seconds."* A label reading **"MICROSOFT TEAMS SSH ENVIRONMENT"** adds technical-sounding noise. All of this keeps the victim waiting quietly while the backend collects the tokens.
 
-![Fake "Sign-in approved" screen with "Approval confirmed – Legitimate Request. Approved by Microsoft" and a progress tracker](images/eviltokens-05-signin-approved.jpg)
+![Fake "Sign-in approved" screen with "Approval confirmed – Legitimate Request. Approved by Microsoft" and a progress tracker](images/teams-eviltokens/eviltokens-05-signin-approved.jpg)
 *Figure 5: The fake "Sign-in approved" holding screen. Nothing here comes from Microsoft. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 If the victim closes the Microsoft pop-up without finishing, the kit notices and nags: **"Microsoft sign-in window closed"**, with an **"Open Microsoft sign-in again"** button.
 
-![Fake "Microsoft sign-in window closed" screen with an "Open Microsoft sign-in again" button](images/eviltokens-06-window-closed.jpg)
+![Fake "Microsoft sign-in window closed" screen with an "Open Microsoft sign-in again" button](images/teams-eviltokens/eviltokens-06-window-closed.jpg)
 *Figure 6: The kit detects a closed pop-up and pushes the victim to reopen the real sign-in page. Source: [ANY.RUN](https://app.any.run/tasks/1a30c88f-7d08-49e3-b09d-abe62ab316eb/).*
 
 ---

@@ -15,14 +15,14 @@ tags: [stealer, golang, dll, github, github-pages, gta6, malware-distribution, t
 > - The `install.exe` process accessed the browser's cookie, autofill and history files and uploaded **656 KB** to `vibhe0[.]tattoo`.
 > - It dropped a second executable that runs from the **Startup folder**.
 
-**Contents:** [Summary](#summary) · [Infection chain](#infection-chain) · [Status (rechecked November 30, 2026, 03:33 UTC)](#status-rechecked-november-30-2026-0333-utc) · [Indicators of Compromise](#indicators-of-compromise) · [Sources](#sources)
+**Contents:** [Summary](#summary) · [Infection chain](#infection-chain) · [Status (rechecked December 8, 2026, 19:50 UTC)](#status-rechecked-december-8-2026-1950-utc) · [Indicators of Compromise](#indicators-of-compromise) · [Sources](#sources)
 
 **TL;DR:** A GitHub organization page advertising a 209 GB "GTA 6 CyberLeek Full Build" sends visitors through three redirects, one of them a GitHub Pages site, to a ZIP file. The ZIP contains a legitimate copy of the 3D modeling program **PotterDraw** renamed `install.exe`, and a malicious `d3dx9_26.dll` placed next to it. The DLL is a Go file that 38 of 67 antivirus engines detect, several of them as a stealer; no specific family is named. In the sandbox, the `install.exe` process accessed the browser's cookie, autofill and history files, uploaded about 650 KB to a server behind Cloudflare, and dropped a second executable that is run from the Startup folder.
 
 > [!CAUTION]
 > **There is no PC download of GTA 6.** Any "full build", "installer" or "launcher" for it is malware or a scam.
 
-> **Campaign:** GitHub organization "GTA 6 CyberLeek Full Build" (images in `images/gta6-github-cyberleek/`). This is a separate campaign from the YouTube lures (campaigns A to E) in [YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer](youtube-gta6-lures-go-stealer.md); that write-up compares the two in its section A7.
+> **Campaign:** GitHub organization "GTA 6 CyberLeek Full Build" (images in [`images/gta6-github-cyberleek/`](images/gta6-github-cyberleek/)). This is a separate campaign from the YouTube lures (campaigns A to E) in [YouTube "GTA 6 PC Download" Videos Lead to a Go Stealer](youtube-gta6-lures-go-stealer.md); that write-up compares the two in its section A7.
 
 ---
 

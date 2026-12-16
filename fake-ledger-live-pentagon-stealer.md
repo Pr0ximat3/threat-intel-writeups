@@ -113,14 +113,14 @@ wscript.exe %TEMP%\r.vbs  →  python %TEMP%\svc.py      ← Pentagon stealer
 ### 1. Delivery: a "LARP wallet" on GitHub
 The repository borrows the name of Ledger Live, the desktop app for Ledger hardware wallets, but sells something different. Its description is stuffed with the phrase *"ledger live larp wallet … fake ledger balance, transactions"*, repeated over and over to rank in search. It targets people looking for a tool that shows a fake crypto balance, whether to show off or to back up a scam. The README calls it a "Virtual Portfolio Manager", a "risk-free demo environment" in which you "configure your virtual crypto amounts". That lowers the guard of anyone who stops to wonder whether it's safe.
 
-Alongside `Ledger Live.exe` the repository contains other files (`LedgersLive.dll`, `Ledgers.pdb`, language folders). It was created on 2026-01-03 and was online until at least 2026-11-26, with 34 stars and 9 forks; by 2026-11-30 it returned "not found". All 9 forks also carry `Ledger Live.exe` (a tenth fork has since disappeared), and most were created within days of the original. The executable is **unsigned**: Windows shows an *“Unknown Publisher”* warning, and the user has to click **Run**. Network detections fired for *“EXE downloaded from GitHub”* and *“Packed Executable Download”*.
+Alongside `Ledger Live.exe` the repository contains other files (`LedgersLive.dll`, `Ledgers.pdb`, language folders). It was created on 2026-01-03 and was online until at least 2026-11-26, with 34 stars and 9 forks; by 2026-11-30 it returned "not found". All 9 forks also carry `Ledger Live.exe` (a tenth fork has since disappeared), and most were created within days of the original. Captures of each repository page are in [`images/ledger-pentagon/github-repos/`](images/ledger-pentagon/github-repos/). The executable is **unsigned**: Windows shows an *“Unknown Publisher”* warning, and the user has to click **Run**. Network detections fired for *“EXE downloaded from GitHub”* and *“Packed Executable Download”*.
 
 Attackers like GitHub because it is trusted and repositories can be recreated in minutes.
 
-![The malicious repository immemtary/ledger-larp-wallet hosting a 1.91 MB "Ledger Live.exe"](images/01-github-repo.jpg)
+![The malicious repository immemtary/ledger-larp-wallet hosting a 1.91 MB "Ledger Live.exe"](images/ledger-pentagon/01-github-repo.jpg)
 *Figure 1: The repository `immemtary/ledger-larp-wallet` hosting the 1.91 MB `Ledger Live.exe`, with language folders that make it look like a real build. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
-![Windows "Open File - Security Warning" showing Unknown Publisher for Ledger Live.exe](images/02-unknown-publisher.jpg)
+![Windows "Open File - Security Warning" showing Unknown Publisher for Ledger Live.exe](images/ledger-pentagon/02-unknown-publisher.jpg)
 *Figure 2: The downloaded file is unsigned. Windows warns "The publisher could not be verified", and the victim has to click **Run**. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 ### 2. Loader: a hidden Python environment
@@ -152,19 +152,19 @@ During the sandbox session, the analyst visited `marsalek[.]cy` directly. Anyone
 
 Pages from this panel triggered the *“ClickFix PowerShell Delivery Page”* and *“PowerShell commands sent Base64”* signatures.
 
-![MARSALEK panel login page at marsalek[.]cy](images/03-marsalek-login.jpg)
+![MARSALEK panel login page at marsalek[.]cy](images/ledger-pentagon/03-marsalek-login.jpg)
 *Figure 3: The login page at `marsalek[.]cy`, with a link to sign up. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
-![MARSALEK System Dashboard with build menu and data tabs](images/04-panel-dashboard.jpg)
+![MARSALEK System Dashboard with build menu and data tabs](images/ledger-pentagon/04-panel-dashboard.jpg)
 *Figure 4: The dashboard menu offers Python, PowerShell, EXE and FakeCaptcha builds, and tabs for stolen Passwords, Discord (“DC”) Tokens and Files. The username shown is the sandbox analyst's throwaway account. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
-![PowerShell Stealer Builder generating an encoded PowerShell payload](images/05-powershell-builder.jpg)
+![PowerShell Stealer Builder generating an encoded PowerShell payload](images/ledger-pentagon/05-powershell-builder.jpg)
 *Figure 5: The PowerShell Stealer Builder produces a `powershell -encodedCommand` one-liner. Its instructions say the payload “will auto-install required dependencies”, which matches the pip-install behavior seen in this infection. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
-![FakeCaptcha Builder offering a Download HTML button](images/06-fakecaptcha-builder.jpg)
+![FakeCaptcha Builder offering a Download HTML button](images/ledger-pentagon/06-fakecaptcha-builder.jpg)
 *Figure 6: The FakeCaptcha Builder outputs a ClickFix lure page, and “each build is uniquely linked to your user ID for log tracking”. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
-![EXE Stealer Builder compiling a build](images/07-exe-builder.jpg)
+![EXE Stealer Builder compiling a build](images/ledger-pentagon/07-exe-builder.jpg)
 *Figure 7: The EXE Stealer Builder compiles a Windows executable tied to the customer's ID. Source: [ANY.RUN](https://app.any.run/tasks/f733c933-82b9-428b-b4b0-a9231cbe5362/).*
 
 The panel shows builders for EXE, PowerShell and ClickFix payloads, all reporting to the same backend.
