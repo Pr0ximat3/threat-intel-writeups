@@ -1,5 +1,5 @@
 ---
-title: "YouTube \"Rob Run Cheat\" Video Sideloads a Payload Vendors Label MopsStealer (Published December 3, 2026)"
+title: "Highjacked YouTube Channel - \"Rob Run Cheat\" Video Sideloads a Payload Vendors Label MopsStealer (Published December 3, 2026)"
 date: 2026-12-03
 tags: [malware, stealer, mopsstealer, youtube, game-cheat, dll-sideloading, mediafire, threat-intel]
 ---
